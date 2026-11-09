@@ -44,7 +44,7 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
       - name: Set up Python for Scrapling
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Install Scrapling HTTP fetcher

@@ -24,7 +24,7 @@ jobs:
           node-version: 24
           cache: npm
       - name: Set up Python for Scrapling
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: python -m pip install --disable-pip-version-check --no-input -r requirements-scraping.txt
