@@ -12,6 +12,10 @@ updates:
     labels:
       - dependencies
       - maintenance
+    ignore:
+      # Major upgrades need a deliberate migration; propose them by hand.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -24,3 +28,7 @@ updates:
     labels:
       - github-actions
       - maintenance
+    ignore:
+      # Major upgrades need a deliberate migration; propose them by hand.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
