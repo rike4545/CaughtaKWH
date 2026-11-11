@@ -11,3 +11,13 @@ caughtakwh-agents.patch
 !.claude/skills/
 !.claude/commands/
 !.claude/agents/
+
+# Secrets and signing material: never commit
+*.p12
+*.p8
+*.mobileprovision
+*.jks
+*.keystore
+*.pem
+.env.*
+!.env.example
