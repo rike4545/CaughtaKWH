@@ -24,6 +24,7 @@
   label.fieldlbl{display:block;font-weight:600;margin:18px 0 6px}
   label.fieldlbl small{font-weight:400;color:var(--muted)}
   .pricein{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+  .pricein:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
   .pricein span{color:var(--muted);font-size:1.2rem}
   .pricein input{flex:1;border:0;background:transparent;color:var(--fg);font-size:1.5rem;padding:14px 0;width:100%;outline:none;font-variant-numeric:tabular-nums}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -48,7 +49,7 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>Report a Supercharger price ⚡</h1>
+  <h1>Report a Supercharger price</h1>
   <p class="sub">Enter the price you see on the Tesla app, the car screen, or the website. Takes about 15 seconds.</p>
 
   <div id="stationBox" class="station" hidden></div>
