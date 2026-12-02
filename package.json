@@ -60,7 +60,7 @@
     "recharts": "latest",
     "synaptic": "^1.1.4",
     "typescript": "latest",
-    "undici": "^8.10.2",
+    "undici": "^8.12.4",
     "vite": "latest"
   },
   "engines": {
