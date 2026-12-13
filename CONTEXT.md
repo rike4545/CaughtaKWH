@@ -21,9 +21,9 @@ Expected: every test script exits 0 and the build succeeds; same steps as `ci.ym
 
 ## Open questions / deferred
 - Issues #12 (drift detector), #13 (weekly backlog), #14 and #60 (self-heal needs attention).
-- Nine open dependency PRs (#77–#93).
+- Dependency PRs #77–#82 and #98 are merged. Light mode is not honoured yet: the site renders dark even under a light colour scheme.
 
 ## Pick up here
-Look at self-heal issue #60, then check the dependency PRs pass CI so the owner can merge them.
+Look at self-heal issues #60 and #14, then decide whether light mode should be supported or the dark-only design should be stated as intentional.
 
-_Last updated: 2026-12-06_
+_Last updated: 2026-12-13_
