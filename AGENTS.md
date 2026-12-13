@@ -4,6 +4,9 @@ Guidance for AI agents (Claude Code, Cursor, Codex, etc.) working in this repo.
 Read this first — it captures conventions and non-obvious gotchas that will bite
 you otherwise. Keep it updated when you learn something the hard way.
 
+Also read `CONTEXT.md` (current focus, verify commands, open questions) and
+`CLAUDE.md` (standing rules and the session-handoff step) before starting.
+
 ## What this is
 
 CaughtaKWH is a public Tesla Supercharger **price-transparency** dashboard (US
