@@ -21,9 +21,10 @@ Expected: every test script exits 0 and the build succeeds; same steps as `ci.ym
 
 ## Open questions / deferred
 - Issues #12 (drift detector), #13 (weekly backlog), #14 and #60 (self-heal needs attention).
-- Dependency PRs #77–#82 and #98 are merged. Light mode is not honoured yet: the site renders dark even under a light colour scheme.
+- Dependency PRs #77–#82 and #98 are merged.
+- Dark-only by design: `src/tesla-app.css` locks the canvas dark regardless of OS appearance. A light theme is an open product decision, not a bug.
 
 ## Pick up here
-Look at self-heal issues #60 and #14, then decide whether light mode should be supported or the dark-only design should be stated as intentional.
+Look at self-heal issues #60 and #14.
 
 _Last updated: 2026-12-13_
