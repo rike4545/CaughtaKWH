@@ -701,3 +701,19 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .statIcon { width:34px; height:34px; flex:0 0 auto; }
   .stat strong { font-size:21px; }
 }
+
+/* Phone widths: the four view tabs fit one even row, and long labels wrap onto two lines
+   instead of being clipped mid-word ("System healtl") by the horizontal scroller. */
+@media (max-width: 480px) {
+  .viewTabs { display: grid !important; grid-template-columns: repeat(4, auto) !important; justify-content: space-between; overflow: visible !important; width: 100%; }
+  .viewTabs button { flex: initial !important; min-width: 0; justify-content: center; }
+  .viewTabs .tabText strong { white-space: normal !important; text-align: center; line-height: 1.15; }
+  .viewTabs button > svg { display: none; }
+  .viewTabs button { padding: 0 4px !important; }
+}
+
+/* Very narrow phones (about 320px): trim the label size and cell padding so "Transparency" fits whole. */
+@media (max-width: 360px) {
+  .viewTabs .tabText strong { font-size: 10px !important; letter-spacing: 0 !important; }
+  .viewTabs button { padding: 0 2px !important; }
+}
