@@ -831,7 +831,8 @@ h1 {
   font-weight: 720;
   letter-spacing: .055em;
   text-transform: uppercase;
-  color: #757b85;
+  /* Use the theme token instead of a fixed grey: #757b85 measured 4.36:1 on the dark card. */
+  color: var(--muted);
 }
 
 /* Station list cards */

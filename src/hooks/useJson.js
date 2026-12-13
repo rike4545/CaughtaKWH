@@ -21,7 +21,11 @@ export function useJson(url, fallback, refreshMs = 300000) {
           setData(json);
           setFetchedAt(new Date().toISOString());
         })
-        .catch(error => { if (live) { setError(error.message); setData(fallback); } });
+        // Keep the last good payload on a failed refresh: a transient 5xx during the
+        // 5-minute poll should not blank the dashboard. The effect start already resets
+        // to `fallback` when the URL changes, so a new station's 404 still never shows
+        // the previous station's data.
+        .catch(error => { if (live) setError(error.message); });
     };
     load();
     const timer = refreshMs ? window.setInterval(load, refreshMs) : null;

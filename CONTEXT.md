@@ -1,0 +1,29 @@
+# CONTEXT
+
+Short working state for the next session (person or AI). Read this first, then `README.md`.
+Keep it under ~40 lines. Update it at the end of every working session. This repo is public: keep this file technical — no credentials, business plans or private notes.
+
+## Current focus
+- Tesla Supercharger pricing tracker, US first, while the scraper is hardened. Live on GitHub Pages.
+
+## Decisions locked
+- Working notes live in `AGENTS.md` (commands, gotchas, scrape scope).
+- Data refresh, self-heal and social posts run on scheduled workflows.
+
+## Verify (run before calling anything done)
+```bash
+npm ci
+npm test            # core, station search, scrape policy/transport/health/parser, scrapling
+npm run build
+npm run test:e2e    # Playwright; needs browsers installed
+```
+Expected: every test script exits 0 and the build succeeds; same steps as `ci.yml`. Scrape and data-refresh scripts hit live sites — don't run them as a routine check.
+
+## Open questions / deferred
+- Issues #12 (drift detector), #13 (weekly backlog), #14 and #60 (self-heal needs attention).
+- Nine open dependency PRs (#77–#93).
+
+## Pick up here
+Look at self-heal issue #60, then check the dependency PRs pass CI so the owner can merge them.
+
+_Last updated: 2026-12-06_
