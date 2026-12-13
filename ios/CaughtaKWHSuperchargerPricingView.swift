@@ -837,7 +837,7 @@ private struct StationDetail: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(label).font(.caption.weight(.heavy)).textCase(.uppercase).foregroundStyle(Theme.muted)
             if let off {
-                Text(currency(off)).font(.system(size: 30, weight: .heavy)).monospacedDigit().foregroundStyle(fresh ? color : Theme.ink)
+                Text(currency(off)).font(.system(.title, weight: .heavy)).monospacedDigit().foregroundStyle(fresh ? color : Theme.ink)
                 Text(peak.map { "to \(currency($0)) at peak" } ?? "flat rate, all day").font(.caption2).foregroundStyle(Theme.muted)
             } else {
                 Text("Hidden").font(.title3.weight(.heavy)).foregroundStyle(Theme.muted)

@@ -305,6 +305,9 @@ a { color: inherit; }
 .btnPrimary, .heroZip button, .zipRow button, .nearMeButton { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 15px; border:1px solid transparent; border-radius:9px; background:#f4f5f6; color:#101114; font-size:12px; font-weight:800; text-transform:none; box-shadow:none; cursor:pointer; }
 .btnPrimary:hover, .heroZip button:hover, .zipRow button:hover, .nearMeButton:hover { background:#fff; }
 .btnPrimary:disabled, .heroZip button:disabled, .zipRow button:disabled, .nearMeButton:disabled { opacity:.55; cursor:wait; }
+/* The button's background is light (#f4f5f6) in every theme, so its sub-label must use the
+   dark button text colour. Earlier rules set a light tint here, which failed WCAG AA contrast. */
+.nearMeButton small { color:#101114; }
 .heroZip { display:flex; gap:7px; }
 .heroZip input, .zipRow input { min-width:0; width:130px; min-height:44px; padding:0 12px; border:1px solid var(--line-strong); border-radius:9px; background:rgba(7,8,10,.55); color:var(--text); }
 .heroZip input::placeholder, .zipRow input::placeholder { color:#777e88; }

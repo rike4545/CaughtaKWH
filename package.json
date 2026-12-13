@@ -51,17 +51,16 @@
     "test:scrapling": "node --check scripts/scraplingClient.mjs && node --check scripts/proxyDoctor.mjs && node --check scripts/proxyPool.mjs && python3 -c \"import ast,pathlib; ast.parse(pathlib.Path('scripts/scraplingFetcher.py').read_text()); ast.parse(pathlib.Path('scripts/scraplingSpider.py').read_text())\" && python3 scripts/testScraplingToolkit.py"
   },
   "dependencies": {
-    "@playwright/test": "latest",
-    "@vitejs/plugin-react": "latest",
-    "leaflet": "latest",
-    "lucide-react": "latest",
-    "react": "latest",
-    "react-dom": "latest",
-    "recharts": "latest",
+    "@playwright/test": "^1.64.1",
+    "@vitejs/plugin-react": "^6.3.0",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.70.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.10.1",
     "synaptic": "^1.1.4",
-    "typescript": "latest",
-    "undici": "^8.10.2",
-    "vite": "latest"
+    "undici": "^8.12.4",
+    "vite": "^8.3.8"
   },
   "engines": {
     "node": ">=24"
