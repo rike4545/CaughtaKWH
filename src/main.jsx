@@ -1,7 +1,6 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Activity, AlertTriangle, ArrowRight, BatteryCharging, ChevronRight, Clock3, Compass, Eye, EyeOff, Flag, Heart, MapPin, Navigation, RefreshCw, Scale, Search, ShieldCheck, Target, TrendingDown, Users, Zap } from 'lucide-react';
-import { Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { geocodeZip, nearestStations } from './zipSearch.js';
 import { coverageKpis, currentPricingStats, isCurrentPrediction, pricingStats } from './kpis.js';
 import { ErrorBoundary } from './ErrorBoundary.jsx';
@@ -10,6 +9,9 @@ import { EV_PRICE_LAWS, commercialBenchmarks } from './data/referenceData.js';
 import { useJson } from './hooks/useJson.js';
 import { usePersistentList } from './hooks/usePersistentList.js';
 import { Mascot } from './components/Mascot.jsx';
+const ModelPriceChart = lazy(() => import('./components/ChargeCharts.jsx').then(m => ({ default: m.ModelPriceChart })));
+const OccupancyChart = lazy(() => import('./components/ChargeCharts.jsx').then(m => ({ default: m.OccupancyChart })));
+const PriceHistoryChart = lazy(() => import('./components/ChargeCharts.jsx').then(m => ({ default: m.PriceHistoryChart })));
 import { Card, ChartTooltip, EmptyState, Stat } from './components/ui.jsx';
 import { ChargeCostCalculator, PriceMatrix } from './components/ChargeCostCalculator.jsx';
 import { PriceTruthNotice, manualCheckFromCurrentData, priceState, stationCountText, statusText, usableHistoryState } from './components/pricingState.jsx';
@@ -382,7 +384,7 @@ function App() {
 
       <section className="layout">
       <Card className="sidebar">
-        <div className="nearbyBox betterNearby"><div><strong>Find chargers nearby</strong><small>Enter a ZIP or use your location to find the 5 closest chargers.</small></div><form onSubmit={findZip}><div className="zipRow"><input placeholder="ZIP code" value={zip} onChange={event => setZip(event.target.value)} inputMode="numeric" maxLength={5}/><button disabled={geoLoading}>Find 5</button></div></form><button className="nearMeButton" onClick={useMyLocation} disabled={geoLoading}><Compass size={18}/><span>{geoLoading ? 'Finding…' : 'Use my location'}</span><small>Closest 5</small></button>{origin && <small>{originMode === 'near-me' ? 'Showing the closest 5 chargers to you. This same area can be used for a focused refresh run.' : `Showing 5 chargers near ${origin.zip} — ${origin.city}, ${origin.state}. This ZIP can be used for a focused refresh run.`}</small>}{geoError && <small className="errorText"><AlertTriangle size={12}/> {geoError}</small>}{origin && <button className="linkButton" onClick={() => { setOrigin(null); setOriginMode('browse'); }}>Clear nearby mode</button>}</div>
+        <div className="nearbyBox betterNearby"><div><strong>Find chargers nearby</strong><small>Enter a ZIP or use your location to find the 5 closest chargers.</small></div><form onSubmit={findZip}><div className="zipRow"><input aria-label="ZIP code" autoComplete="postal-code" placeholder="ZIP code" value={zip} onChange={event => setZip(event.target.value)} inputMode="numeric" maxLength={5}/><button disabled={geoLoading}>Find 5</button></div></form><button className="nearMeButton" onClick={useMyLocation} disabled={geoLoading}><Compass size={18}/><span>{geoLoading ? 'Finding…' : 'Use my location'}</span><small>Closest 5</small></button>{origin && <small>{originMode === 'near-me' ? 'Showing the closest 5 chargers to you. This same area can be used for a focused refresh run.' : `Showing 5 chargers near ${origin.zip} — ${origin.city}, ${origin.state}. This ZIP can be used for a focused refresh run.`}</small>}{geoError && <small className="errorText"><AlertTriangle size={12}/> {geoError}</small>}{origin && <button className="linkButton" onClick={() => { setOrigin(null); setOriginMode('browse'); }}>Clear nearby mode</button>}</div>
         {(favorites.items.length > 0 || recents.items.length > 0) && <div className="savedStations">
           {favorites.items.length > 0 && <div className="savedGroup"><div className="savedGroupTitle"><span><Heart size={14}/> Favorites</span><small>{favorites.items.length}</small></div>{favorites.items.slice(0, 4).map(id => {
             const station = stationById.get(id);
@@ -545,7 +547,7 @@ function App() {
           return <>
             <div className="sectionTitle"><div><p>Cheaper times</p><h2>{prediction ? `Best window: ${slotLabel(bestSlot ?? 0)}` : 'Not enough prices yet'}</h2></div><span className="badge">Estimate range</span></div>
             <p className="muted">Green = cheaper, yellow = mid, red = pricier. Use this for planning, then check Tesla before you charge.</p>
-            <ResponsiveContainer width="100%" height={260}><BarChart data={modelRows} barCategoryGap="10%"><CartesianGrid strokeDasharray="3 3" vertical={false}/><XAxis dataKey="slotLabel" interval={5} tick={{ fill: 'var(--muted)', fontSize: 12 }}/><YAxis tickFormatter={money} tick={{ fill: 'var(--muted)', fontSize: 12 }} width={48}/><Tooltip content={<ChartTooltip formatter={money}/>}/>{bestSlot != null && <ReferenceLine x={slotLabel(bestSlot)} stroke="#53e0a3" strokeDasharray="4 3" label={{ value: 'Best', fill: '#53e0a3', fontSize: 11 }}/>}<Bar dataKey="expectedPrice" name="Expected $/kWh" radius={[4,4,0,0]}>{modelRows.map((row, i) => <Cell key={i} fill={getBarColor(row.expectedPrice)}/>)}</Bar></BarChart></ResponsiveContainer>
+            <Suspense fallback={<div className="chartPlaceholder" aria-hidden="true" style={{ height: 260 }}/>}><ModelPriceChart rows={modelRows} bestSlot={bestSlot} slotLabel={slotLabel} money={money} getBarColor={getBarColor}/></Suspense>
           </>;
         })()}</Card>
 
@@ -574,7 +576,7 @@ function App() {
               <div><span>Right now</span><strong>{av.latestAvailabilityLabel ? titleCase(av.latestAvailabilityLabel) : '—'}</strong><small>{av.latestAvailableStalls != null ? `${av.latestAvailableStalls}/${av.latestTotalStalls || selected?.stalls || '—'} open · ${av.latestAgeHours != null ? `${av.latestAgeHours.toFixed(1)}h ago` : 'recent'}` : 'no recent snapshot'}</small></div>
               <div><span>Typical occupancy</span><strong>{pctOf(av.overallOccupancyPct)}</strong><small>across all observed times</small></div>
             </div>
-            <ResponsiveContainer width="100%" height={220}><BarChart data={occRows} barCategoryGap="10%"><CartesianGrid strokeDasharray="3 3" vertical={false}/><XAxis dataKey="slotLabel" interval={5} tick={{ fill: 'var(--muted)', fontSize: 12 }}/><YAxis tickFormatter={v => `${v}%`} domain={[0, 100]} tick={{ fill: 'var(--muted)', fontSize: 12 }} width={40}/><Tooltip content={<ChartTooltip formatter={v => `${v}% full`}/>}/>{q && <ReferenceLine x={slotLabel(q.slot)} stroke="#53e0a3" strokeDasharray="4 3" label={{ value: 'Open', fill: '#53e0a3', fontSize: 11 }}/>}<Bar dataKey="occupancy" name="Typical occupancy" radius={[4, 4, 0, 0]}>{occRows.map((row, i) => <Cell key={i} fill={barColor(row.occupancy)}/>)}</Bar></BarChart></ResponsiveContainer>
+            <Suspense fallback={<div className="chartPlaceholder" aria-hidden="true" style={{ height: 220 }}/>}><OccupancyChart rows={occRows} q={q} slotLabel={slotLabel} barColor={barColor}/></Suspense>
           </>;
         })()}</Card>
 
@@ -587,7 +589,7 @@ function App() {
           congestion={rateCongestion}
         />
 
-        <Card><div className="sectionTitle"><div><p>Price history</p><h2>{historyRows.length ? `${historyRows.length} recent checks` : 'No prices saved yet'}</h2></div><span className="badge">{historyRows.length ? shortDate(latestHistory?.capturedAt) : 'Waiting'}</span></div>{historyRows.length ? <ResponsiveContainer width="100%" height={260}><LineChart data={historyRows}><CartesianGrid strokeDasharray="3 3" vertical={false}/><XAxis dataKey="capturedLabel" hide/><YAxis tickFormatter={money} tick={{ fill: 'var(--muted)', fontSize: 12 }} width={48}/><Tooltip content={<ChartTooltip formatter={money}/>}/><Legend wrapperStyle={{ fontSize: 13, paddingTop: 8 }}/><Line type="monotone" dataKey="member" name="Tesla / member" dot={false} stroke="#53e0a3" strokeWidth={2}/><Line type="monotone" dataKey="nonMember" name="Non-Tesla" dot={false} stroke="#65a9ff" strokeWidth={2}/></LineChart></ResponsiveContainer> : <EmptyState title="No saved prices yet">We either have not checked this charger, or Tesla did not show a public price when we looked.</EmptyState>}</Card>
+        <Card><div className="sectionTitle"><div><p>Price history</p><h2>{historyRows.length ? `${historyRows.length} recent checks` : 'No prices saved yet'}</h2></div><span className="badge">{historyRows.length ? shortDate(latestHistory?.capturedAt) : 'Waiting'}</span></div>{historyRows.length ? <Suspense fallback={<div className="chartPlaceholder" aria-hidden="true" style={{ height: 260 }}/>}><PriceHistoryChart rows={historyRows} money={money}/></Suspense> : <EmptyState title="No saved prices yet">We either have not checked this charger, or Tesla did not show a public price when we looked.</EmptyState>}</Card>
       </div>
     </section>
 
