@@ -341,7 +341,7 @@ a { color: inherit; }
 .heroPanelMark { display:grid; place-items:center; width:62px; height:62px; border-radius:16px; background:#e82127; color:white; }
 .crowdsourceLink { display:inline-flex; align-items:center; gap:7px; color:#f2f3f5; font-size:12px; }
 .quickActions { display:flex; gap:9px; margin:0 0 27px; }
-.quickActions > * { display:inline-flex; align-items:center; gap:9px; min-height:42px; padding:0 13px; border:1px solid var(--line); border-radius:10px; background:rgba(255,255,255,.025); color:#c8cdd5; font-size:12px; font-weight:650; cursor:pointer; }
+.quickActions > * { display:inline-flex; flex-direction:row; align-items:center; justify-content:center; gap:9px; min-height:44px; padding:0 13px; border:1px solid var(--line); border-radius:10px; background:rgba(255,255,255,.025); color:#c8cdd5; font-size:12px; font-weight:650; cursor:pointer; }
 .quickActions > * svg { width:17px; height:17px; color:#e4e7eb; }
 .quickActions > *:hover { background:rgba(255,255,255,.06); border-color:var(--line-strong); }
 .statsGrid { gap:12px; margin:0 0 28px; background:none; border:0; }
@@ -528,10 +528,10 @@ body {
   background-repeat:no-repeat !important;
   background-size:100% 760px !important;
 }
-#main-content { width:100%; max-width:none; overflow:visible; padding:0; }
+#main-content { max-width:none; overflow:visible; padding:0; }
 .appTopbar {
   min-height:72px;
-  padding:0 clamp(20px,5vw,80px);
+  padding:0;
   background:rgba(8,9,11,.88) !important;
   border-bottom:1px solid rgba(255,255,255,.12) !important;
 }
@@ -542,7 +542,7 @@ body {
   width:min(1440px,100%) !important;
   max-width:1440px;
   margin:0 auto !important;
-  padding:0 clamp(20px,5vw,80px) 72px !important;
+  padding:0 0 72px !important;
 }
 .homeMain { min-width:0; width:100%; }
 .viewTabs {
@@ -647,7 +647,7 @@ body {
   gap:18px !important;
 }
 .sidebar { top:86px !important; height:calc(100vh - 104px) !important; }
-.content { min-width:0; }
+.content { min-width:0; grid-template-columns:minmax(0,1fr); }
 .card, .panel, .sidebar, .stationCard, .comparisonCard, .lawCard, .dashboardPulse, .dashboardOps > *, .healthView > *, .transparencyView > *, .compareView > * {
   border-radius:16px !important;
 }

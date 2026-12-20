@@ -5,6 +5,7 @@ Keep it under ~40 lines. Update it at the end of every working session. This rep
 
 ## Current focus
 - Tesla Supercharger pricing tracker, US first, while the scraper is hardened. Live on GitHub Pages.
+- GUI polish: one content column on desktop (a stray `#main-content` width override had made it edge-to-edge), no horizontal overflow on phones.
 
 ## Decisions locked
 - Working notes live in `AGENTS.md` (commands, gotchas, scrape scope).
@@ -27,4 +28,4 @@ Expected: every test script exits 0 and the build succeeds; same steps as `ci.ym
 ## Pick up here
 Look at self-heal issues #60 and #14.
 
-_Last updated: 2026-12-13_
+_Last updated: 2026-12-20_

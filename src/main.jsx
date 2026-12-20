@@ -373,7 +373,6 @@ function App() {
       <a href={CONTRIBUTE_URL}><Heart size={22}/><span>Contribute</span></a>
     </div>}
     </div>
-    </div>
     {(isTesla || activeView === 'chargers') && <>
       {!isTesla && <section className="statsGrid">
         <Stat icon={<MapPin/>} label="US Supercharger stations" value={stations.length.toLocaleString()} note={`${coverage.coordsPct}% with coordinates`} />
@@ -726,6 +725,7 @@ function App() {
         </Card>
       </section>
     </section>}
+    </div>
   </main>;
 }
 
