@@ -717,3 +717,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .viewTabs .tabText strong { font-size: 10px !important; letter-spacing: 0 !important; }
   .viewTabs button { padding: 0 2px !important; }
 }
+
+/* ── Polish pass: flatten nested boxes and align stat rows ── */
+/* The "Find chargers nearby" box sits inside the sidebar card, so it drops its own
+   border and fill and keeps only a divider. */
+.sidebar .nearbyBox { padding:0 0 16px; margin-bottom:16px; border:0; border-bottom:1px solid var(--line); border-radius:0; background:transparent; }
+/* Stat labels can wrap to two lines; reserve that height so values sit on one line across each row. */
+@media (min-width:621px) {
+  .statsGrid > .stat { align-items:flex-start; }
+  .statsGrid > .stat > div:last-child { display:flex; flex-direction:column; justify-content:flex-start; }
+  .statsGrid > .stat > div:last-child > p { min-height:2lh; display:flex; align-items:flex-end; }
+}
