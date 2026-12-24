@@ -667,7 +667,7 @@ function App() {
             </ul>
           </div>
         </div>
-        <p className="muted compactNote">Submitted prices are reviewed before being added to the dataset. CaughtaKWH does not collect personal information from reports.</p>
+        <p className="muted compactNote">Submitted prices are checked automatically before being added, and unusual ones are held for review. Reports are public GitHub issues, credited to your GitHub username.</p>
       </Card>
 
       <Card>
