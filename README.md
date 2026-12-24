@@ -475,7 +475,7 @@ npm run import:nlr-afdc   # set NLR_STATES=NY,NJ to limit it to some states
 - Before replacing a prior snapshot, saves it to `data/backups/nlr-afdc-stations-previous.json`.
 - Writes only when something changed, and archives the price list by date in `data/history/listed-prices/`. (`data/history/nlr-afdc-stations/` holds older full-snapshot archives.)
 - Lists only plain “$X per kWh” prices at open sites; per-minute or free-text prices are skipped. AFDC does not say which Tesla rate applies.
-- Matches records only to existing CaughtaKWH stations one-to-one by nearest coordinates within 0.5 miles (by unique name if coordinates are missing); it does not add unmatched stations or delete stations missing from a feed.
+- Matches records only to existing CaughtaKWH stations one-to-one by nearest coordinates within 0.5 miles (by unique name if coordinates are missing); the import itself does not add or delete stations. New stations come from supercharge.info through `npm run discover:new`, which the weekly workflow runs first.
 - Fails closed on HTTP/auth/schema errors or zero matches so the last valid snapshot remains intact.
 - Preserves NLR/AFDC status codes and source dates as reported. A status or missing record is a signal to investigate, not automatic proof that a charger has closed.
 - Keeps the API key server-side; it is never written to the snapshot or frontend.

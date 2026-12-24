@@ -1,7 +1,8 @@
 name: Listed Prices (US Department of Energy)
 
-# Weekly AFDC import for all US states. Kept apart from the Tesla price refresh, which stops
-# before committing anything whenever Tesla blocks it. Needs the NLR_API_KEY secret.
+# Weekly: adds newly opened stations from supercharge.info, then imports AFDC prices for all US
+# states. Kept apart from the Tesla price refresh, which stops before committing anything whenever
+# Tesla blocks it. Needs the NLR_API_KEY secret.
 on:
   workflow_dispatch:
   schedule:
@@ -25,18 +26,21 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - name: Import AFDC stations and listed prices
+      - run: npm ci --no-audit --no-fund
+      - name: Add new stations and import listed prices
         env:
           NLR_API_KEY: ${{ secrets.NLR_API_KEY }}
         run: |
+          npm run discover:new || echo "::warning::Could not check for new stations; importing prices for the existing directory."
           npm run import:nlr-afdc
+          npm run community:rollup
           npm run validate:data
           npm run sync:public
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data public/data
+          git add data public/data CONTRIBUTORS.md
           if git diff --cached --quiet; then echo "No listed-price changes."; exit 0; fi
           git commit -m "Refresh listed prices from AFDC"
           for attempt in 1 2 3; do

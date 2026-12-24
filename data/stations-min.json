@@ -1,5 +1,11 @@
 [
   {
+    "id": "472652",
+    "name": "[5420 Sunset] Los Angeles, CA - W Sunset Blvd",
+    "city": "Los Angeles",
+    "state": "CA"
+  },
+  {
     "id": "403969",
     "name": "[AC Customs] Belleville, KS",
     "city": "Belleville",
@@ -24,6 +30,30 @@
     "state": "IL"
   },
   {
+    "id": "495491",
+    "name": "[Car Charging Pros] Garden City, UT",
+    "city": "Garden City",
+    "state": "UT"
+  },
+  {
+    "id": "499110",
+    "name": "[Cathcart Crossing] Snohomish, WA",
+    "city": "Snohomish",
+    "state": "WA"
+  },
+  {
+    "id": "490203",
+    "name": "[Charge & Go] El Cajon, CA - S Marshall Ave",
+    "city": "El Cajon",
+    "state": "CA"
+  },
+  {
+    "id": "496829",
+    "name": "[ChargedEV] Morrisville, NC - Morrisville Square",
+    "city": "Morrisville",
+    "state": "NC"
+  },
+  {
     "id": "487103",
     "name": "[ChargedEV] Norcross, GA - Jimmy Carter Blvd",
     "city": "Norcross",
@@ -36,16 +66,76 @@
     "state": "FL"
   },
   {
+    "id": "486904",
+    "name": "[Eagle Travel Center] West, TX",
+    "city": "West",
+    "state": "TX"
+  },
+  {
+    "id": "490457",
+    "name": "[ElectricSon] Houston, TX - W Sam Houston Pkwy N",
+    "city": "Houston",
+    "state": "TX"
+  },
+  {
+    "id": "490806",
+    "name": "[EV Auto] Brentwood, TN - Moores Ln",
+    "city": "Brentwood",
+    "state": "TN"
+  },
+  {
+    "id": "504763",
+    "name": "[EV Auto] Jacksonville, FL - Arlington Expy",
+    "city": "Jacksonville",
+    "state": "FL"
+  },
+  {
+    "id": "505011",
+    "name": "[EV Auto] Pensacola, FL - Bayou Blvd",
+    "city": "Pensacola",
+    "state": "FL"
+  },
+  {
+    "id": "58992",
+    "name": "[EVGo] Chicago, IL - S Ashland Ave",
+    "city": "Chicago",
+    "state": "IL"
+  },
+  {
+    "id": "26634",
+    "name": "[EVGo] Katy, TX - Spring Green Blvd",
+    "city": "Katy",
+    "state": "TX"
+  },
+  {
     "id": "487202",
     "name": "[EVIO] Nanuet, NY",
     "city": "Nanuet",
     "state": "NY"
   },
   {
+    "id": "495704",
+    "name": "[EVIO] Suffern, NY",
+    "city": "Suffern",
+    "state": "NY"
+  },
+  {
+    "id": "499626",
+    "name": "[EVODS] East Wenatchee, WA",
+    "city": "East Wenatchee",
+    "state": "WA"
+  },
+  {
     "id": "481359",
     "name": "[FBGTX] Fredericksburg, TX",
     "city": "Fredericksburg",
     "state": "TX"
+  },
+  {
+    "id": "501402",
+    "name": "[Fort Scott DQ] Fort Scott, KS",
+    "city": "Fort Scott",
+    "state": "KS"
   },
   {
     "id": "492964",
@@ -66,6 +156,12 @@
     "state": "OK"
   },
   {
+    "id": "493014",
+    "name": "[Francis Energy] Chickasha, OK",
+    "city": "Chickasha",
+    "state": "OK"
+  },
+  {
     "id": "487153",
     "name": "[Francis Energy] Davis, OK",
     "city": "Davis",
@@ -78,6 +174,24 @@
     "state": "OK"
   },
   {
+    "id": "494962",
+    "name": "[Francis Energy] Elk City, OK",
+    "city": "Elk City",
+    "state": "OK"
+  },
+  {
+    "id": "493069",
+    "name": "[Francis Energy] Enid, OK",
+    "city": "Enid",
+    "state": "OK"
+  },
+  {
+    "id": "496854",
+    "name": "[Francis Energy] Henryetta, OK - Hornbeam Rd",
+    "city": "Henryetta",
+    "state": "OK"
+  },
+  {
     "id": "487104",
     "name": "[Francis Energy] Jenks, OK",
     "city": "Jenks",
@@ -87,6 +201,24 @@
     "id": "421525",
     "name": "[Francis Energy] Lawton, OK",
     "city": "Lawton",
+    "state": "OK"
+  },
+  {
+    "id": "499853",
+    "name": "[Francis Energy] Midwest City, OK",
+    "city": "Midwest City",
+    "state": "OK"
+  },
+  {
+    "id": "499656",
+    "name": "[Francis Energy] Midwest City, OK - E Reno Ave",
+    "city": "Midwest City",
+    "state": "OK"
+  },
+  {
+    "id": "495487",
+    "name": "[Francis Energy] Moore, OK",
+    "city": "Moore",
     "state": "OK"
   },
   {
@@ -120,6 +252,24 @@
     "state": "OK"
   },
   {
+    "id": "490205",
+    "name": "[Francis Energy] Oklahoma City, OK - NW 23rd St",
+    "city": "Oklahoma City",
+    "state": "OK"
+  },
+  {
+    "id": "495390",
+    "name": "[Francis Energy] Oklahoma City, OK - S May Ave",
+    "city": "Oklahoma City",
+    "state": "OK"
+  },
+  {
+    "id": "493160",
+    "name": "[Francis Energy] Owasso, OK",
+    "city": "Owasso",
+    "state": "OK"
+  },
+  {
     "id": "491011",
     "name": "[Francis Energy] Sand Springs, OK",
     "city": "Sand Springs",
@@ -150,6 +300,24 @@
     "state": "OK"
   },
   {
+    "id": "507321",
+    "name": "[Francis Energy] Yukon, OK",
+    "city": "Yukon",
+    "state": "OK"
+  },
+  {
+    "id": "494859",
+    "name": "[Frontier Travel] Presidio, TX",
+    "city": "Presidio",
+    "state": "TX"
+  },
+  {
+    "id": "487102",
+    "name": "[G & P Development] Jonesboro, AR - E Highland Dr",
+    "city": "Jonesboro",
+    "state": "AR"
+  },
+  {
     "id": "463680",
     "name": "[Genoa Golf Club] Carson City, NV",
     "city": "Carson City",
@@ -162,10 +330,130 @@
     "state": "NH"
   },
   {
+    "id": "35467",
+    "name": "[Hertz] Gypsum, CO - Eldon Wilson Rd",
+    "city": "Gypsum",
+    "state": "CO"
+  },
+  {
+    "id": "493159",
+    "name": "[HiON EV] Clarksville, TN - International Blvd",
+    "city": "Clarksville",
+    "state": "TN"
+  },
+  {
+    "id": "481259",
+    "name": "[HiON EV] Greenwood Village, CO - E Orchard Blvd",
+    "city": "Greenwood Village",
+    "state": "CO"
+  },
+  {
+    "id": "489204",
+    "name": "[Huff Energy] Modesto, CA - Healthcare Way",
+    "city": "Modesto",
+    "state": "CA"
+  },
+  {
+    "id": "499203",
+    "name": "[Island Center] Isle of Palms, SC",
+    "city": "Isle of Palms",
+    "state": "SC"
+  },
+  {
+    "id": "412611",
+    "name": "[JINYA Ramen Bar] Oklahoma City, OK - N Western Ave",
+    "city": "Oklahoma City",
+    "state": "OK"
+  },
+  {
+    "id": "495013",
+    "name": "[KP Market] Sterling, MA",
+    "city": "Sterling",
+    "state": "MA"
+  },
+  {
+    "id": "496877",
+    "name": "[Lakh Enterprises] Prattville, AL - Hwy 31 N",
+    "city": "Prattville",
+    "state": "AL"
+  },
+  {
+    "id": "489205",
+    "name": "[Little General] Columbia, MO - Interstate 70 Dr SE",
+    "city": "Columbia",
+    "state": "MO"
+  },
+  {
+    "id": "496565",
+    "name": "[M-59 Enterprises] Macomb, MI",
+    "city": "Macomb",
+    "state": "MI"
+  },
+  {
+    "id": "416952",
+    "name": "[Manolo Market] San Diego, CA - Coronado Ave",
+    "city": "San Diego",
+    "state": "CA"
+  },
+  {
+    "id": "462768",
+    "name": "[Medina Ventures] Medina, MN",
+    "city": "Medina",
+    "state": "MN"
+  },
+  {
+    "id": "493954",
+    "name": "[Pioneer Coffee] Dalton, OH",
+    "city": "Dalton",
+    "state": "OH"
+  },
+  {
+    "id": "488570",
+    "name": "[Pure Energy] Grand Island, NY",
+    "city": "Grand Island",
+    "state": "NY"
+  },
+  {
+    "id": "494780",
+    "name": "[Quick Pantry] Orangeburg, SC - Five Chop Rd",
+    "city": "Orangeburg",
+    "state": "SC"
+  },
+  {
+    "id": "490529",
+    "name": "[Resound Energy] Redmond, WA - 170th Ave NE",
+    "city": "Redmond",
+    "state": "WA"
+  },
+  {
+    "id": "507509",
+    "name": "[Roam Energy] Dahlonega, GA",
+    "city": "Dahlonega",
+    "state": "GA"
+  },
+  {
+    "id": "491102",
+    "name": "[Roam Energy] Statesville, NC - Garner Bagnal Blvd",
+    "city": "Statesville",
+    "state": "NC"
+  },
+  {
+    "id": "462510",
+    "name": "[Saini Charge] Sandy, UT",
+    "city": "Sandy",
+    "state": "UT"
+  },
+  {
     "id": "486854",
     "name": "[Solsource] Tulsa, OK - E Virgin Ct",
     "city": "Tulsa",
     "state": "OK"
+  },
+  {
+    "id": "490555",
+    "name": "[Stealth Group] Houston, TX - S Texas 6",
+    "city": "Houston",
+    "state": "TX"
   },
   {
     "id": "472503",
@@ -180,10 +468,46 @@
     "state": "FL"
   },
   {
+    "id": "33923",
+    "name": "[The EVThing] Cuero, TX",
+    "city": "Cuero",
+    "state": "TX"
+  },
+  {
     "id": "481210",
     "name": "[The Pie Safe] Deary, ID",
     "city": "Deary",
     "state": "ID"
+  },
+  {
+    "id": "490708",
+    "name": "[US Charging] Fairburn, GA",
+    "city": "Fairburn",
+    "state": "GA"
+  },
+  {
+    "id": "495401",
+    "name": "[Victron Energy] Bowie, TX",
+    "city": "Bowie",
+    "state": "TX"
+  },
+  {
+    "id": "495681",
+    "name": "[Victron Energy] Cleburne, TX",
+    "city": "Cleburne",
+    "state": "TX"
+  },
+  {
+    "id": "507316",
+    "name": "[Victron Energy] Dallas, TX - S Saint Augustine Dr",
+    "city": "Dallas",
+    "state": "TX"
+  },
+  {
+    "id": "495547",
+    "name": "[Victron Energy] Midlothian, TX",
+    "city": "Midlothian",
+    "state": "TX"
   },
   {
     "id": "498706",
@@ -192,10 +516,28 @@
     "state": "TX"
   },
   {
+    "id": "496254",
+    "name": "[Victron Energy] Van, TX",
+    "city": "Van",
+    "state": "TX"
+  },
+  {
     "id": "59214",
     "name": "[Wawa] Alachua, FL - NW US Hwy 441",
     "city": "Alachua",
     "state": "FL"
+  },
+  {
+    "id": "19543",
+    "name": "[Wawa] Gainesville, VA",
+    "city": "Gainesville",
+    "state": "VA"
+  },
+  {
+    "id": "490761",
+    "name": "[Welch's] Caledonia, WI",
+    "city": "Franksville",
+    "state": "WI"
   },
   {
     "id": "abbotttxsupercharger",
@@ -274,6 +616,12 @@
     "name": "Adairsville, GA - Union Grove Rd",
     "city": "Adairsville",
     "state": "GA"
+  },
+  {
+    "id": "417913",
+    "name": "Addison, IL",
+    "city": "Addison",
+    "state": "IL"
   },
   {
     "id": "AddisonTXQ322",
@@ -366,8 +714,26 @@
     "state": "NY"
   },
   {
+    "id": "408023",
+    "name": "Albany, OR",
+    "city": "Albany",
+    "state": "OR"
+  },
+  {
+    "id": "albertleatrailssupercharger",
+    "name": "Albert Lea, MN - Happy Trails Ln",
+    "city": "Albert Lea",
+    "state": "MN"
+  },
+  {
     "id": "albuquerquesupercharger",
     "name": "Albuquerque, NM",
+    "city": "Albuquerque",
+    "state": "NM"
+  },
+  {
+    "id": "32661",
+    "name": "Albuquerque, NM - 12th St NW",
     "city": "Albuquerque",
     "state": "NM"
   },
@@ -400,6 +766,12 @@
     "name": "Alexandria, MN",
     "city": "Alexandria",
     "state": "MN"
+  },
+  {
+    "id": "26894",
+    "name": "Alexandria, VA",
+    "city": "Alexandria",
+    "state": "VA"
   },
   {
     "id": "AlgonquinILSupercharger",
@@ -444,6 +816,12 @@
     "state": "TX"
   },
   {
+    "id": "408255",
+    "name": "Allen, TX - Garden Park Dr",
+    "city": "Allen",
+    "state": "TX"
+  },
+  {
     "id": "allentownsupercharger",
     "name": "Allentown, PA",
     "city": "Allentown",
@@ -468,8 +846,20 @@
     "state": "AR"
   },
   {
+    "id": "miomi",
+    "name": "Alpena Township, MI",
+    "city": "Alpena",
+    "state": "MI"
+  },
+  {
     "id": "alpharettagasupercharger",
     "name": "Alpharetta, GA",
+    "city": "Alpharetta",
+    "state": "GA"
+  },
+  {
+    "id": "58952",
+    "name": "Alpharetta, GA - Alpharetta Hwy",
     "city": "Alpharetta",
     "state": "GA"
   },
@@ -708,6 +1098,18 @@
     "state": "TX"
   },
   {
+    "id": "489356",
+    "name": "Arlington, TX - E Lamar Blvd",
+    "city": "Arlington",
+    "state": "TX"
+  },
+  {
+    "id": "482157",
+    "name": "Arlington, TX - W Arbrook Blvd",
+    "city": "Arlington",
+    "state": "TX"
+  },
+  {
     "id": "arlingtonvasupercharger",
     "name": "Arlington, VA",
     "city": "Arlington",
@@ -884,6 +1286,12 @@
   {
     "id": "2251",
     "name": "Atlanta, GA",
+    "city": "Atlanta",
+    "state": "GA"
+  },
+  {
+    "id": "58912",
+    "name": "Atlanta, GA - 11th St NW",
     "city": "Atlanta",
     "state": "GA"
   },
@@ -1278,6 +1686,12 @@
     "state": "MD"
   },
   {
+    "id": "59304",
+    "name": "Baltimore, MD - Eastern Ave",
+    "city": "Baltimore",
+    "state": "MD"
+  },
+  {
     "id": "baltimoremdmchenrysupercharger",
     "name": "Baltimore, MD - McHenry Row",
     "city": "Baltimore",
@@ -1322,6 +1736,12 @@
   {
     "id": "26996",
     "name": "Barstow, CA - 1503 E Main St",
+    "city": "Barstow",
+    "state": "CA"
+  },
+  {
+    "id": "401329",
+    "name": "Barstow, CA - 1540 E Main St",
     "city": "Barstow",
     "state": "CA"
   },
@@ -1376,6 +1796,12 @@
   {
     "id": "27026",
     "name": "Baton Rouge, LA - Highland Rd",
+    "city": "Baton Rouge",
+    "state": "LA"
+  },
+  {
+    "id": "464253",
+    "name": "Baton Rouge, LA - Millerville Rd",
     "city": "Baton Rouge",
     "state": "LA"
   },
@@ -1500,10 +1926,22 @@
     "state": "OR"
   },
   {
+    "id": "439002",
+    "name": "Beaverton, OR - SW Beaverton Hillsdale Hwy",
+    "city": "Beaverton",
+    "state": "OR"
+  },
+  {
     "id": "412666",
     "name": "Bedford, VA",
     "city": "Bedford",
     "state": "VA"
+  },
+  {
+    "id": "439417",
+    "name": "Bedminster, NJ",
+    "city": "Bedminster",
+    "state": "NJ"
   },
   {
     "id": "BeeCaveTXSupercharger",
@@ -1560,8 +1998,20 @@
     "state": "WA"
   },
   {
+    "id": "3652",
+    "name": "Bellingham, WA",
+    "city": "Bellingham",
+    "state": "WA"
+  },
+  {
     "id": "59145",
     "name": "Bellmawr, NJ",
+    "city": "Bellmawr",
+    "state": "NJ"
+  },
+  {
+    "id": "462857",
+    "name": "Bellmawr, NJ - Creek Rd",
     "city": "Bellmawr",
     "state": "NJ"
   },
@@ -1632,6 +2082,12 @@
     "state": "MI"
   },
   {
+    "id": "492515",
+    "name": "Benton, AR",
+    "city": "Benton",
+    "state": "AR"
+  },
+  {
     "id": "36222",
     "name": "Berkeley Heights, NJ",
     "city": "Berkeley Heights",
@@ -1678,6 +2134,12 @@
     "name": "Bettendorf, IA",
     "city": "Bettendorf",
     "state": "IA"
+  },
+  {
+    "id": "440504",
+    "name": "Biddeford, ME",
+    "city": "Biddeford",
+    "state": "ME"
   },
   {
     "id": "25868",
@@ -2030,6 +2492,12 @@
   {
     "id": "bozemansupercharger",
     "name": "Bozeman, MT",
+    "city": "Bozeman",
+    "state": "MT"
+  },
+  {
+    "id": "33461",
+    "name": "Bozeman, MT - Max Ave",
     "city": "Bozeman",
     "state": "MT"
   },
@@ -2538,6 +3006,12 @@
     "state": "MI"
   },
   {
+    "id": "27226",
+    "name": "Calexico, CA",
+    "city": "Calexico",
+    "state": "CA"
+  },
+  {
     "id": "CaliforniaMDsupercharger",
     "name": "California, MD",
     "city": "California",
@@ -2586,8 +3060,20 @@
     "state": "MD"
   },
   {
+    "id": "19009",
+    "name": "Camp Verde, AZ",
+    "city": "Camp Verde",
+    "state": "AZ"
+  },
+  {
     "id": "412904",
     "name": "Campbell, CA",
+    "city": "Campbell",
+    "state": "CA"
+  },
+  {
+    "id": "436457",
+    "name": "Campbell, CA - E Hamilton Ave",
     "city": "Campbell",
     "state": "CA"
   },
@@ -2632,6 +3118,12 @@
     "name": "Capitola, CA - 41st Ave",
     "city": "Capitola",
     "state": "CA"
+  },
+  {
+    "id": "407670",
+    "name": "Carbondale, CO",
+    "city": "Carbondale",
+    "state": "CO"
   },
   {
     "id": "CarlePlaceNYsupercharger",
@@ -2766,6 +3258,18 @@
     "state": "CA"
   },
   {
+    "id": "26213",
+    "name": "Castaic, CA - 31783 Castaic Rd",
+    "city": "Castaic",
+    "state": "CA"
+  },
+  {
+    "id": "424903",
+    "name": "Castaic, CA - Castaic Rd",
+    "city": "Castaic",
+    "state": "CA"
+  },
+  {
     "id": "26628",
     "name": "Castle Rock, CO",
     "city": "Castle Rock",
@@ -2782,6 +3286,12 @@
     "name": "Catoosa, OK",
     "city": "Catoosa",
     "state": "OK"
+  },
+  {
+    "id": "412853",
+    "name": "Cave City, KY",
+    "city": "Cave City",
+    "state": "KY"
   },
   {
     "id": "27201",
@@ -2850,10 +3360,22 @@
     "state": "TX"
   },
   {
+    "id": "13962",
+    "name": "Central Valley, NY",
+    "city": "Central Valley",
+    "state": "NY"
+  },
+  {
     "id": "centraliasupercharger",
     "name": "Centralia, WA",
     "city": "Centralia",
     "state": "WA"
+  },
+  {
+    "id": "460704",
+    "name": "Centreville, VA",
+    "city": "Centreville",
+    "state": "VA"
   },
   {
     "id": "cerritoscaliforniasupercharger",
@@ -2900,6 +3422,12 @@
   {
     "id": "404015",
     "name": "Chandler, AZ - N 54th St",
+    "city": "Chandler",
+    "state": "AZ"
+  },
+  {
+    "id": "458735",
+    "name": "Chandler, AZ - W Frye Rd",
     "city": "Chandler",
     "state": "AZ"
   },
@@ -3054,6 +3582,12 @@
     "state": "OR"
   },
   {
+    "id": "407707",
+    "name": "Cherokee, NC",
+    "city": "Cherokee",
+    "state": "NC"
+  },
+  {
     "id": "cherryhillnjhaddonfieldroadsupercharger",
     "name": "Cherry Hill, NJ - Haddonfield Rd",
     "city": "Cherry Hill",
@@ -3174,6 +3708,12 @@
     "state": "IL"
   },
   {
+    "id": "412368",
+    "name": "Chicago, IL - W Peterson Ave",
+    "city": "Chicago",
+    "state": "IL"
+  },
+  {
     "id": "chicocaliforniasupercharger",
     "name": "Chico, CA",
     "city": "Chico",
@@ -3206,6 +3746,12 @@
   {
     "id": "31523",
     "name": "Chino, CA",
+    "city": "Chino",
+    "state": "CA"
+  },
+  {
+    "id": "29355",
+    "name": "Chino, CA - 12423 Central Ave",
     "city": "Chino",
     "state": "CA"
   },
@@ -3372,6 +3918,12 @@
     "state": "FL"
   },
   {
+    "id": "462403",
+    "name": "Clearwater, FL - Gulf to Bay Blvd",
+    "city": "Clearwater",
+    "state": "FL"
+  },
+  {
     "id": "18931",
     "name": "Clearwater, FL - US Hwy 19 N",
     "city": "Clearwater",
@@ -3426,6 +3978,12 @@
     "state": "NJ"
   },
   {
+    "id": "459852",
+    "name": "Cloverdale, CA",
+    "city": "Cloverdale",
+    "state": "CA"
+  },
+  {
     "id": "ClovisCAsupercharger",
     "name": "Clovis, CA",
     "city": "Clovis",
@@ -3466,6 +4024,18 @@
     "name": "Colby, KS",
     "city": "Colby",
     "state": "KS"
+  },
+  {
+    "id": "401833",
+    "name": "Cold Springs, CA",
+    "city": "Cold Springs",
+    "state": "CA"
+  },
+  {
+    "id": "4008861",
+    "name": "Colfax, CA",
+    "city": "Colfax",
+    "state": "CA"
   },
   {
     "id": "ColfaxNCsupercharger",
@@ -3660,6 +4230,12 @@
     "state": "GA"
   },
   {
+    "id": "16219",
+    "name": "Compton, CA",
+    "city": "Compton",
+    "state": "CA"
+  },
+  {
     "id": "concordcaliforniasupercharger",
     "name": "Concord, CA",
     "city": "Concord",
@@ -3672,6 +4248,12 @@
     "state": "CA"
   },
   {
+    "id": "456455",
+    "name": "Concord, CA - Ygnacio Valley Rd",
+    "city": "Concord",
+    "state": "CA"
+  },
+  {
     "id": "417922",
     "name": "Concord, NC",
     "city": "Concord",
@@ -3680,6 +4262,12 @@
   {
     "id": "ConcordNHSupercharger",
     "name": "Concord, NH",
+    "city": "Concord",
+    "state": "NH"
+  },
+  {
+    "id": "481454",
+    "name": "Concord, NH - Manchester St",
     "city": "Concord",
     "state": "NH"
   },
@@ -3788,6 +4376,12 @@
   {
     "id": "coronacasupercharger",
     "name": "Corona, CA",
+    "city": "Corona",
+    "state": "CA"
+  },
+  {
+    "id": "9452",
+    "name": "Corona, CA - Green River Rd",
     "city": "Corona",
     "state": "CA"
   },
@@ -4092,10 +4686,22 @@
     "state": "TX"
   },
   {
+    "id": "458785",
+    "name": "Dallas, TX - Skillman St",
+    "city": "Dallas",
+    "state": "TX"
+  },
+  {
     "id": "dallasntxsupercharger",
     "name": "Dallas, TX - The Hill",
     "city": "Dallas",
     "state": "TX"
+  },
+  {
+    "id": "458610",
+    "name": "Dalton, GA",
+    "city": "Dalton",
+    "state": "GA"
   },
   {
     "id": "dalycitysupercharger",
@@ -4114,6 +4720,18 @@
     "name": "Danbury, CT",
     "city": "Danbury",
     "state": "CT"
+  },
+  {
+    "id": "426856",
+    "name": "Danbury, CT - Newtown Rd",
+    "city": "Danbury",
+    "state": "CT"
+  },
+  {
+    "id": "34112",
+    "name": "Dania Beach, FL",
+    "city": "Fort Lauderdale",
+    "state": "FL"
   },
   {
     "id": "19601",
@@ -4188,8 +4806,20 @@
     "state": "FL"
   },
   {
+    "id": "davieflsw64thavewawa",
+    "name": "Davie, FL - S State Rd 7",
+    "city": "Davie",
+    "state": "FL"
+  },
+  {
     "id": "59134",
     "name": "Davie, FL - Stirling Rd",
+    "city": "Davie",
+    "state": "FL"
+  },
+  {
+    "id": "400610",
+    "name": "Davie, FL - SW 64th Ave",
     "city": "Davie",
     "state": "FL"
   },
@@ -4266,8 +4896,20 @@
     "state": "MA"
   },
   {
+    "id": "477611",
+    "name": "Deer Lodge, MT",
+    "city": "Deer Lodge",
+    "state": "MT"
+  },
+  {
     "id": "deerfieldbeachsupercharger",
     "name": "Deerfield Beach, FL",
+    "city": "Deerfield Beach",
+    "state": "FL"
+  },
+  {
+    "id": "35619",
+    "name": "Deerfield Beach, FL - W Hillsboro Blvd",
     "city": "Deerfield Beach",
     "state": "FL"
   },
@@ -4380,6 +5022,12 @@
     "state": "NJ"
   },
   {
+    "id": "18393",
+    "name": "Depew, NY",
+    "city": "Depew",
+    "state": "NY"
+  },
+  {
     "id": "deptfordnjsupercharger",
     "name": "Deptford, NJ",
     "city": "Deptford",
@@ -4390,6 +5038,12 @@
     "name": "Des Moines, IA",
     "city": "Des Moines",
     "state": "IA"
+  },
+  {
+    "id": "18732",
+    "name": "Des Peres, MO",
+    "city": "Des Peres",
+    "state": "MO"
   },
   {
     "id": "58957",
@@ -4454,6 +5108,12 @@
   {
     "id": "17301",
     "name": "District Heights, MD",
+    "city": "District Heights",
+    "state": "MD"
+  },
+  {
+    "id": "452652",
+    "name": "District Heights, MD - Donnell Dr",
     "city": "District Heights",
     "state": "MD"
   },
@@ -4590,6 +5250,12 @@
     "state": "CA"
   },
   {
+    "id": "21179",
+    "name": "Dublin, CA - Amador Valley Blvd",
+    "city": "Dublin",
+    "state": "CA"
+  },
+  {
     "id": "DublinCAsupercharger",
     "name": "Dublin, CA - Dublin Blvd",
     "city": "Dublin",
@@ -4630,6 +5296,12 @@
     "name": "Duluth, MN",
     "city": "Duluth",
     "state": "MN"
+  },
+  {
+    "id": "439414",
+    "name": "Dumfries, VA",
+    "city": "Dumfries",
+    "state": "VA"
   },
   {
     "id": "428652",
@@ -4684,6 +5356,12 @@
     "name": "East Brunswick, NJ - State Route 18",
     "city": "East Brunswick",
     "state": "NJ"
+  },
+  {
+    "id": "4003106",
+    "name": "East Ellijay, GA",
+    "city": "East Ellijay",
+    "state": "GA"
   },
   {
     "id": "eastgreenwichsupercharger",
@@ -4920,6 +5598,12 @@
     "state": "CA"
   },
   {
+    "id": "439871",
+    "name": "El Dorado Hills, CA - Vine St",
+    "city": "Folsom",
+    "state": "CA"
+  },
+  {
     "id": "ElDoradoKSSupercharger",
     "name": "El Dorado, KS",
     "city": "Towanda",
@@ -5064,6 +5748,12 @@
     "state": "ME"
   },
   {
+    "id": "476404",
+    "name": "Elma, WA",
+    "city": "Elma",
+    "state": "WA"
+  },
+  {
     "id": "400167",
     "name": "Elmira, NY",
     "city": "Elmira",
@@ -5106,6 +5796,12 @@
     "state": "CA"
   },
   {
+    "id": "20997",
+    "name": "Emigrant Gap, CA",
+    "city": "Emigrant Gap",
+    "state": "CA"
+  },
+  {
     "id": "emporiakssupercharger",
     "name": "Emporia, KS",
     "city": "Emporia",
@@ -5116,6 +5812,18 @@
     "name": "Emporia, VA",
     "city": "Emporia",
     "state": "VA"
+  },
+  {
+    "id": "440413",
+    "name": "Encinitas, CA",
+    "city": "Encinitas",
+    "state": "CA"
+  },
+  {
+    "id": "439102",
+    "name": "Encinitas, CA - Birmingham Dr",
+    "city": "Cardiff",
+    "state": "CA"
   },
   {
     "id": "35408",
@@ -5196,6 +5904,12 @@
     "state": "CA"
   },
   {
+    "id": "406612",
+    "name": "Escondido, CA - E Via Rancho Pkwy",
+    "city": "Escondido",
+    "state": "CA"
+  },
+  {
     "id": "59071",
     "name": "Essington, PA",
     "city": "Essington",
@@ -5222,6 +5936,12 @@
   {
     "id": "407774",
     "name": "Eugene, OR",
+    "city": "Eugene",
+    "state": "OR"
+  },
+  {
+    "id": "456414",
+    "name": "Eugene, OR - Chad Dr",
     "city": "Eugene",
     "state": "OR"
   },
@@ -5556,6 +6276,12 @@
     "state": "IN"
   },
   {
+    "id": "457909",
+    "name": "Fishers, IN - Commercial Dr",
+    "city": "Fishers",
+    "state": "IN"
+  },
+  {
     "id": "fishkillnysupercharger",
     "name": "Fishkill, NY",
     "city": "Fishkill",
@@ -5602,6 +6328,12 @@
     "name": "Florence, KY - Houston Rd",
     "city": "Florence",
     "state": "KY"
+  },
+  {
+    "id": "450215",
+    "name": "Florence, OR",
+    "city": "Florence",
+    "state": "OR"
   },
   {
     "id": "florencescsupercharger",
@@ -5680,6 +6412,12 @@
     "name": "Fort Bragg, CA",
     "city": "Fort Bragg",
     "state": "CA"
+  },
+  {
+    "id": "402000",
+    "name": "Fort Collins, CO",
+    "city": "Fort Collins",
+    "state": "CO"
   },
   {
     "id": "fortdrumsupercharger",
@@ -5820,6 +6558,12 @@
     "state": "TX"
   },
   {
+    "id": "462002",
+    "name": "Fort Worth, TX - Tehama Ridge Pkwy",
+    "city": "Fort Worth",
+    "state": "TX"
+  },
+  {
     "id": "fortworthtxsupercharger",
     "name": "Fort Worth, TX - Whitmore St",
     "city": "Fort Worth",
@@ -5946,6 +6690,12 @@
     "state": "VA"
   },
   {
+    "id": "32901",
+    "name": "Fredericksburg, VA - Warrenton Rd",
+    "city": "Fredericksburg",
+    "state": "VA"
+  },
+  {
     "id": "FredoniaNYQ322",
     "name": "Fredonia, NY",
     "city": "Fredonia",
@@ -5990,6 +6740,12 @@
   {
     "id": "35702",
     "name": "Fremont, CA - 47966 Warm Springs Blvd",
+    "city": "Fremont",
+    "state": "CA"
+  },
+  {
+    "id": "436158",
+    "name": "Fremont, CA - Blacow Rd",
     "city": "Fremont",
     "state": "CA"
   },
@@ -6048,6 +6804,12 @@
     "state": "CA"
   },
   {
+    "id": "405803",
+    "name": "Fresno, CA - W Clinton Ave",
+    "city": "Fresno",
+    "state": "CA"
+  },
+  {
     "id": "58349",
     "name": "Frisco, CO - Frontage Rd",
     "city": "Frisco",
@@ -6078,8 +6840,20 @@
     "state": "CA"
   },
   {
+    "id": "479856",
+    "name": "Fulton, MS",
+    "city": "Fulton",
+    "state": "MS"
+  },
+  {
     "id": "4002052",
     "name": "Gaffney, SC",
+    "city": "Gaffney",
+    "state": "SC"
+  },
+  {
+    "id": "451254",
+    "name": "Gaffney, SC - Lemmons Ln",
     "city": "Gaffney",
     "state": "SC"
   },
@@ -6180,6 +6954,12 @@
     "state": "CA"
   },
   {
+    "id": "455604",
+    "name": "Garden Grove, CA - Valley View St",
+    "city": "Garden Grove",
+    "state": "CA"
+  },
+  {
     "id": "31898",
     "name": "Gardena, CA",
     "city": "Gardena",
@@ -6252,6 +7032,12 @@
     "state": "TX"
   },
   {
+    "id": "58845",
+    "name": "Germantown, MD",
+    "city": "Germantown",
+    "state": "MD"
+  },
+  {
     "id": "gettysburgpasupercharger",
     "name": "Gettysburg, PA",
     "city": "Gettysburg",
@@ -6268,6 +7054,12 @@
     "name": "Giddings, TX",
     "city": "Giddings",
     "state": "TX"
+  },
+  {
+    "id": "462158",
+    "name": "Gig Harbor, WA",
+    "city": "Gig Harbor",
+    "state": "WA"
   },
   {
     "id": "gilabendsupercharger",
@@ -6336,6 +7128,12 @@
     "state": "VA"
   },
   {
+    "id": "26134",
+    "name": "Glen Burnie, MD",
+    "city": "Glen Burnie",
+    "state": "MD"
+  },
+  {
     "id": "glenmillspasupercharger",
     "name": "Glen Mills, PA",
     "city": "Glen Mills",
@@ -6376,6 +7174,12 @@
     "name": "Glendale, CA - N Glendale Ave",
     "city": "Glendale",
     "state": "CA"
+  },
+  {
+    "id": "412836",
+    "name": "Glendale, CO",
+    "city": "Glendale",
+    "state": "CO"
   },
   {
     "id": "glendalenycoopersupercharger",
@@ -6696,6 +7500,12 @@
     "state": "IN"
   },
   {
+    "id": "19375",
+    "name": "Greenwood, SC",
+    "city": "Greenwood",
+    "state": "SC"
+  },
+  {
     "id": "grenadasupercharger",
     "name": "Grenada, MS",
     "city": "Grenada",
@@ -6812,6 +7622,18 @@
   {
     "id": "hagerstownsupercharger",
     "name": "Hagerstown, MD",
+    "city": "Hagerstown",
+    "state": "MD"
+  },
+  {
+    "id": "438546",
+    "name": "Hagerstown, MD - Cole Rd",
+    "city": "Hagerstown",
+    "state": "MD"
+  },
+  {
+    "id": "412310",
+    "name": "Hagerstown, MD - French Ln",
     "city": "Hagerstown",
     "state": "MD"
   },
@@ -7064,6 +7886,12 @@
   {
     "id": "hayssupercharger",
     "name": "Hays, KS",
+    "city": "Hays",
+    "state": "KS"
+  },
+  {
+    "id": "463369",
+    "name": "Hays, KS - Vine St",
     "city": "Hays",
     "state": "KS"
   },
@@ -7428,6 +8256,12 @@
     "state": "TX"
   },
   {
+    "id": "456509",
+    "name": "Houston, TX - FM 1960",
+    "city": "Houston",
+    "state": "TX"
+  },
+  {
     "id": "4003236",
     "name": "Houston, TX - Franklin St",
     "city": "Houston",
@@ -7436,6 +8270,18 @@
   {
     "id": "hustontxhempsteadroadsupercharger",
     "name": "Houston, TX - Hempstead Rd (SC)",
+    "city": "Houston",
+    "state": "TX"
+  },
+  {
+    "id": "412026",
+    "name": "Houston, TX - Hwy 6 S",
+    "city": "Houston",
+    "state": "TX"
+  },
+  {
+    "id": "453133",
+    "name": "Houston, TX - Katy Fwy",
     "city": "Houston",
     "state": "TX"
   },
@@ -7476,8 +8322,20 @@
     "state": "TX"
   },
   {
+    "id": "32650",
+    "name": "Houston, TX - S Sam Houston Pkwy W",
+    "city": "Houston",
+    "state": "TX"
+  },
+  {
     "id": "36231",
     "name": "Houston, TX - Telephone Rd",
+    "city": "Houston",
+    "state": "TX"
+  },
+  {
+    "id": "58750",
+    "name": "Houston, TX - W 34th St",
     "city": "Houston",
     "state": "TX"
   },
@@ -7552,6 +8410,12 @@
     "name": "Humble, TX",
     "city": "Humble",
     "state": "TX"
+  },
+  {
+    "id": "459470",
+    "name": "Hummelstown, PA",
+    "city": "Hummelstown",
+    "state": "PA"
   },
   {
     "id": "4005755",
@@ -7770,6 +8634,18 @@
     "state": "WA"
   },
   {
+    "id": "436310",
+    "name": "Issaquah, WA - Klahanie Dr SE",
+    "city": "Issaquah",
+    "state": "WA"
+  },
+  {
+    "id": "26482",
+    "name": "Issaquah, WA - NW Gilman Blvd",
+    "city": "Issaquah",
+    "state": "WA"
+  },
+  {
     "id": "italytexassupercharger",
     "name": "Italy, TX",
     "city": "Italy",
@@ -7848,6 +8724,12 @@
     "state": "FL"
   },
   {
+    "id": "438562",
+    "name": "Jacksonville, FL - Commonwealth Ave",
+    "city": "Jacksonville",
+    "state": "FL"
+  },
+  {
     "id": "jacksonvilleflcountyrdsupercharger",
     "name": "Jacksonville, FL - County Road",
     "city": "St. Johns",
@@ -7898,6 +8780,12 @@
   {
     "id": "JanesvilleWISupercharger",
     "name": "Janesville, WI",
+    "city": "Janesville",
+    "state": "WI"
+  },
+  {
+    "id": "441175",
+    "name": "Janesville, WI - US-14",
     "city": "Janesville",
     "state": "WI"
   },
@@ -8076,6 +8964,12 @@
     "state": "MT"
   },
   {
+    "id": "463628",
+    "name": "Kanab, UT",
+    "city": "Kanab",
+    "state": "UT"
+  },
+  {
     "id": "30781",
     "name": "Kane, PA",
     "city": "Kane",
@@ -8136,6 +9030,12 @@
     "state": "OR"
   },
   {
+    "id": "412918",
+    "name": "Kellogg, ID",
+    "city": "Kellogg",
+    "state": "ID"
+  },
+  {
     "id": "kelsowasupercharger",
     "name": "Kelso, WA",
     "city": "Kelso",
@@ -8172,6 +9072,12 @@
     "state": "GA"
   },
   {
+    "id": "58945",
+    "name": "Kennesaw, GA - Ernest W Barrett Pkwy NW",
+    "city": "Kennesaw",
+    "state": "GA"
+  },
+  {
     "id": "32887",
     "name": "Kennett Square, PA",
     "city": "Kennett Square",
@@ -8186,6 +9092,12 @@
   {
     "id": "KenoshaWIsupercharger",
     "name": "Kenosha, WI",
+    "city": "Kenosha",
+    "state": "WI"
+  },
+  {
+    "id": "464505",
+    "name": "Kenosha, WI - 29th St",
     "city": "Kenosha",
     "state": "WI"
   },
@@ -8232,6 +9144,12 @@
     "state": "CA"
   },
   {
+    "id": "438858",
+    "name": "King City, CA - Broadway St",
+    "city": "King City",
+    "state": "CA"
+  },
+  {
     "id": "KingGeorgeVAsupercharger",
     "name": "King George, VA - Owens Drive",
     "city": "King George",
@@ -8246,6 +9164,12 @@
   {
     "id": "kingmansupercharger",
     "name": "Kingman, AZ",
+    "city": "Kingman",
+    "state": "AZ"
+  },
+  {
+    "id": "412230",
+    "name": "Kingman, AZ - E Fire Grounds Rd",
     "city": "Kingman",
     "state": "AZ"
   },
@@ -8310,6 +9234,12 @@
     "state": "FL"
   },
   {
+    "id": "428910",
+    "name": "Kissimmee, FL - 5400 W Irlo Bronson Memorial Hwy",
+    "city": "Kissimmee",
+    "state": "FL"
+  },
+  {
     "id": "59202",
     "name": "Kissimmee, FL - Vineland Rd",
     "city": "Kissimmee",
@@ -8366,6 +9296,18 @@
   {
     "id": "KnoxvilleTNSupercharger",
     "name": "Knoxville, TN - Brookview Centre Way",
+    "city": "Knoxville",
+    "state": "TN"
+  },
+  {
+    "id": "32548",
+    "name": "Knoxville, TN - Central Ave Pike",
+    "city": "Knoxville",
+    "state": "TN"
+  },
+  {
+    "id": "463587",
+    "name": "Knoxville, TN - Cracker Barrel Ln",
     "city": "Knoxville",
     "state": "TN"
   },
@@ -8496,6 +9438,12 @@
     "state": "CA"
   },
   {
+    "id": "418216",
+    "name": "Laguna Niguel, CA",
+    "city": "Laguna Niguel",
+    "state": "CA"
+  },
+  {
     "id": "LakeArrowheadCASupercharger",
     "name": "Lake Arrowhead, CA",
     "city": "Lake Arrowhead",
@@ -8510,6 +9458,12 @@
   {
     "id": "lakecitysupercharger",
     "name": "Lake City, FL",
+    "city": "Lake City",
+    "state": "FL"
+  },
+  {
+    "id": "459165",
+    "name": "Lake City, FL - SW Commerce Dr",
     "city": "Lake City",
     "state": "FL"
   },
@@ -8550,6 +9504,12 @@
     "state": "CA"
   },
   {
+    "id": "404959",
+    "name": "Lake Forest, CA - Rockfield Blvd",
+    "city": "Lake Forest",
+    "state": "CA"
+  },
+  {
     "id": "lakegenevawisupercharger",
     "name": "Lake Geneva, WI",
     "city": "Lake Geneva",
@@ -8560,6 +9520,12 @@
     "name": "Lake Grove, NY",
     "city": "Lake Grove",
     "state": "NY"
+  },
+  {
+    "id": "461702",
+    "name": "Lake Havasu City, AZ",
+    "city": "Lake Havasu City",
+    "state": "AZ"
   },
   {
     "id": "27309",
@@ -8596,6 +9562,12 @@
     "name": "Lakemoor, IL",
     "city": "Lakemoor",
     "state": "IL"
+  },
+  {
+    "id": "26500",
+    "name": "Lakeville, MN",
+    "city": "Lakeville",
+    "state": "MN"
   },
   {
     "id": "LakewoodCASupercharger",
@@ -8638,6 +9610,12 @@
     "name": "Lamont, FL",
     "city": "Lamont",
     "state": "FL"
+  },
+  {
+    "id": "437116",
+    "name": "Lampasas, TX",
+    "city": "Lampasas",
+    "state": "TX"
   },
   {
     "id": "2619",
@@ -8868,6 +9846,12 @@
     "state": "NV"
   },
   {
+    "id": "415357",
+    "name": "Las Vegas, NV - W Skye Canyon Park Dr",
+    "city": "Las Vegas",
+    "state": "NV"
+  },
+  {
     "id": "LasVegasNVSupercharger22",
     "name": "Las Vegas, NV - W Tropical Pkwy",
     "city": "Las Vegas",
@@ -8876,6 +9860,12 @@
   {
     "id": "26640",
     "name": "Latham, NY",
+    "city": "Latham",
+    "state": "NY"
+  },
+  {
+    "id": "19596",
+    "name": "Latham, NY - Troy Schenectady Rd",
     "city": "Latham",
     "state": "NY"
   },
@@ -8997,6 +9987,12 @@
     "id": "58505",
     "name": "Lebec, CA",
     "city": "Lebec",
+    "state": "CA"
+  },
+  {
+    "id": "405053",
+    "name": "Lee Vining, CA",
+    "city": "Lee Vining",
     "state": "CA"
   },
   {
@@ -9192,6 +10188,12 @@
     "state": "NE"
   },
   {
+    "id": "462443",
+    "name": "Lincoln, NE - SW 48th St",
+    "city": "Lincoln",
+    "state": "NE"
+  },
+  {
     "id": "18688",
     "name": "Lincoln, NE - West O St",
     "city": "Lincoln",
@@ -9232,6 +10234,12 @@
     "name": "Little Ferry, NJ",
     "city": "Little Ferry",
     "state": "NJ"
+  },
+  {
+    "id": "littlerocksupercharger",
+    "name": "Little Rock, AR",
+    "city": "Little Rock",
+    "state": "AR"
   },
   {
     "id": "LittletonMAsupercharger",
@@ -9318,6 +10326,12 @@
     "state": "IL"
   },
   {
+    "id": "417407",
+    "name": "Lomita, CA",
+    "city": "Lomita",
+    "state": "CA"
+  },
+  {
     "id": "57598",
     "name": "Lompoc, CA - 3734 Constellation Rd",
     "city": "Lompoc",
@@ -9348,6 +10362,12 @@
     "state": "CA"
   },
   {
+    "id": "4006026",
+    "name": "Long Beach, CA - Bixby Village Dr",
+    "city": "Long Beach",
+    "state": "CA"
+  },
+  {
     "id": "27048",
     "name": "Long Beach, CA - E Anaheim St",
     "city": "Long Beach",
@@ -9364,6 +10384,12 @@
     "name": "Longmont, CO",
     "city": "Longmont",
     "state": "CO"
+  },
+  {
+    "id": "33913",
+    "name": "Longview, TX",
+    "city": "Longview",
+    "state": "TX"
   },
   {
     "id": "58956",
@@ -9388,6 +10414,12 @@
     "name": "Lorena, TX",
     "city": "Lorena",
     "state": "TX"
+  },
+  {
+    "id": "26896",
+    "name": "Lorton, VA",
+    "city": "Lorton",
+    "state": "VA"
   },
   {
     "id": "429467",
@@ -9478,6 +10510,12 @@
     "name": "Lost Hills, CA - Tesla Oasis",
     "city": "Lost Hills",
     "state": "CA"
+  },
+  {
+    "id": "407568",
+    "name": "Louisville, CO",
+    "city": "Louisville",
+    "state": "CO"
   },
   {
     "id": "louisvillesupercharger",
@@ -9578,6 +10616,12 @@
   {
     "id": "lynchburgvasupercharger",
     "name": "Lynchburg, VA",
+    "city": "Lynchburg",
+    "state": "VA"
+  },
+  {
+    "id": "457264",
+    "name": "Lynchburg, VA - Timberlake Rd",
     "city": "Lynchburg",
     "state": "VA"
   },
@@ -9756,6 +10800,12 @@
     "state": "CA"
   },
   {
+    "id": "19458",
+    "name": "Malibu, CA - Pacific Coast Hwy",
+    "city": "Malibu",
+    "state": "CA"
+  },
+  {
     "id": "malibucaliforniasupercharger",
     "name": "Malibu, CA - Whole Foods and the Park",
     "city": "Malibu",
@@ -9822,8 +10872,20 @@
     "state": "NH"
   },
   {
+    "id": "451177",
+    "name": "Manchester, NH - South Willow St",
+    "city": "Manchester",
+    "state": "NH"
+  },
+  {
     "id": "manchestertnsupercharger",
     "name": "Manchester, TN",
+    "city": "Manchester",
+    "state": "TN"
+  },
+  {
+    "id": "458738",
+    "name": "Manchester, TN - Campground Rd",
     "city": "Manchester",
     "state": "TN"
   },
@@ -9856,6 +10918,12 @@
     "name": "Manning, SC",
     "city": "Manning",
     "state": "SC"
+  },
+  {
+    "id": "437211",
+    "name": "Manor, TX",
+    "city": "Manor",
+    "state": "TX"
   },
   {
     "id": "ManorvilleNYsupercharger",
@@ -9968,6 +11036,12 @@
   {
     "id": "marinacasupercharger",
     "name": "Marina, CA",
+    "city": "Marina",
+    "state": "CA"
+  },
+  {
+    "id": "459224",
+    "name": "Marina, CA - Reservation Rd",
     "city": "Marina",
     "state": "CA"
   },
@@ -10168,6 +11242,12 @@
     "name": "McKees Rocks, PA",
     "city": "McKees Rocks",
     "state": "PA"
+  },
+  {
+    "id": "455413",
+    "name": "McKinleyville, CA",
+    "city": "McKinleyville",
+    "state": "CA"
   },
   {
     "id": "McKinneyTX2Q42022",
@@ -10374,6 +11454,12 @@
     "state": "CT"
   },
   {
+    "id": "469204",
+    "name": "Meridian, ID",
+    "city": "Meridian",
+    "state": "ID"
+  },
+  {
     "id": "meridiansupercharger",
     "name": "Meridian, MS",
     "city": "Meridian",
@@ -10512,6 +11598,12 @@
     "state": "FL"
   },
   {
+    "id": "33769",
+    "name": "Miami, FL - SW 127th Ave",
+    "city": "Miami",
+    "state": "FL"
+  },
+  {
     "id": "26440",
     "name": "Miami, FL - SW 136th St",
     "city": "Miami",
@@ -10520,6 +11612,12 @@
   {
     "id": "32843",
     "name": "Miami, FL - SW 177th Ave",
+    "city": "Miami",
+    "state": "FL"
+  },
+  {
+    "id": "441324",
+    "name": "Miami, FL - SW 17th Ave",
     "city": "Miami",
     "state": "FL"
   },
@@ -10650,6 +11748,12 @@
     "state": "CA"
   },
   {
+    "id": "441166",
+    "name": "Millbrae, CA",
+    "city": "Millbrae",
+    "state": "CA"
+  },
+  {
     "id": "18031",
     "name": "Millen, GA",
     "city": "Millen",
@@ -10704,6 +11808,12 @@
     "state": "CA"
   },
   {
+    "id": "437972",
+    "name": "Milpitas, CA - W Calaveras Blvd",
+    "city": "Milpitas",
+    "state": "CA"
+  },
+  {
     "id": "26773",
     "name": "Milton, PA",
     "city": "Milton",
@@ -10724,6 +11834,12 @@
   {
     "id": "minneapolissupercharger",
     "name": "Minneapolis, MN",
+    "city": "Minneapolis",
+    "state": "MN"
+  },
+  {
+    "id": "27027",
+    "name": "Minneapolis, MN - Nicollet Ave",
     "city": "Minneapolis",
     "state": "MN"
   },
@@ -10780,6 +11896,12 @@
     "name": "Mission, KS",
     "city": "Mission",
     "state": "KS"
+  },
+  {
+    "id": "505507",
+    "name": "Mission, TX",
+    "city": "Mission",
+    "state": "TX"
   },
   {
     "id": "missoulasupercharger",
@@ -11070,6 +12192,12 @@
     "state": "WA"
   },
   {
+    "id": "476708",
+    "name": "Mount Crawford, VA",
+    "city": "Mt Crawford",
+    "state": "VA"
+  },
+  {
     "id": "410455",
     "name": "Mount Dora, FL",
     "city": "Mt Dora",
@@ -11092,6 +12220,12 @@
     "name": "Mount Pleasant, IA",
     "city": "Mount Pleasant",
     "state": "IA"
+  },
+  {
+    "id": "450455",
+    "name": "Mount Pleasant, SC",
+    "city": "Mt Pleasant",
+    "state": "SC"
   },
   {
     "id": "mtvernonsupercharger",
@@ -11204,6 +12338,12 @@
   {
     "id": "404083",
     "name": "Murfreesboro, TN",
+    "city": "Murfreesboro",
+    "state": "TN"
+  },
+  {
+    "id": "408752",
+    "name": "Murfreesboro, TN - Elam Rd",
     "city": "Murfreesboro",
     "state": "TN"
   },
@@ -11418,6 +12558,12 @@
     "state": "MO"
   },
   {
+    "id": "18701",
+    "name": "New Albany, IN",
+    "city": "New Albany",
+    "state": "IN"
+  },
+  {
     "id": "18646",
     "name": "New Albany, OH",
     "city": "New Albany",
@@ -11456,6 +12602,12 @@
   {
     "id": "NewCastleDESupercharger",
     "name": "New Castle, DE",
+    "city": "New Castle",
+    "state": "DE"
+  },
+  {
+    "id": "476459",
+    "name": "New Castle, DE - 1515 North Dupont Hwy",
     "city": "New Castle",
     "state": "DE"
   },
@@ -11748,6 +12900,12 @@
     "state": "GA"
   },
   {
+    "id": "482768",
+    "name": "Norcross, GA - McDonough Dr NW",
+    "city": "Norcross",
+    "state": "GA"
+  },
+  {
     "id": "33525",
     "name": "Norfolk, NE",
     "city": "Norfolk",
@@ -11794,6 +12952,12 @@
     "name": "Normal, IL - W Raab Rd",
     "city": "Normal",
     "state": "IL"
+  },
+  {
+    "id": "462621",
+    "name": "Norman, OK - 24th Avenue Northwest",
+    "city": "Norman",
+    "state": "OK"
   },
   {
     "id": "27227",
@@ -11862,6 +13026,12 @@
     "state": "NJ"
   },
   {
+    "id": "457204",
+    "name": "North Brunswick Township, NJ - Milltown Rd",
+    "city": "North Brunswick Township",
+    "state": "NJ"
+  },
+  {
     "id": "northbrunswicksupercharger",
     "name": "North Brunswick, NJ",
     "city": "North Brunswick",
@@ -11888,6 +13058,12 @@
   {
     "id": "NorthConwayNHsupercharger",
     "name": "North Conway, NH",
+    "city": "North Conway",
+    "state": "NH"
+  },
+  {
+    "id": "463470",
+    "name": "North Conway, NH - White Mountain Hwy",
     "city": "North Conway",
     "state": "NH"
   },
@@ -11934,6 +13110,24 @@
     "state": "NV"
   },
   {
+    "id": "463490",
+    "name": "North Las Vegas, NV - Las Vegas Blvd N",
+    "city": "North Las Vegas",
+    "state": "NV"
+  },
+  {
+    "id": "415505",
+    "name": "North Las Vegas, NV - N Rancho Dr",
+    "city": "North Las Vegas",
+    "state": "NV"
+  },
+  {
+    "id": "4006709",
+    "name": "North Lauderdale, FL",
+    "city": "North Lauderdale",
+    "state": "FL"
+  },
+  {
     "id": "59152",
     "name": "North Little Rock, AR",
     "city": "North Little Rock",
@@ -11943,6 +13137,12 @@
     "id": "NorthMiamiBeachFLSupercharger",
     "name": "North Miami Beach, FL",
     "city": "North Miami Beac",
+    "state": "FL"
+  },
+  {
+    "id": "407629",
+    "name": "North Miami, FL",
+    "city": "Miami",
     "state": "FL"
   },
   {
@@ -11988,6 +13188,12 @@
     "state": "PA"
   },
   {
+    "id": "459663",
+    "name": "North Wales, PA - Bethlehem Pike",
+    "city": "North Wales",
+    "state": "PA"
+  },
+  {
     "id": "northbrookilsupercharger",
     "name": "Northbrook, IL",
     "city": "Northbrook",
@@ -12006,6 +13212,12 @@
     "state": "CA"
   },
   {
+    "id": "35506",
+    "name": "Northridge, CA - Reseda Blvd",
+    "city": "Northridge",
+    "state": "CA"
+  },
+  {
     "id": "northvillemisupercharger",
     "name": "Northville, MI",
     "city": "Northville",
@@ -12020,6 +13232,12 @@
   {
     "id": "35154",
     "name": "Norwalk, CA",
+    "city": "Norwalk",
+    "state": "CA"
+  },
+  {
+    "id": "58220",
+    "name": "Norwalk, CA - Rosecrans Ave",
     "city": "Norwalk",
     "state": "CA"
   },
@@ -12048,6 +13266,12 @@
     "state": "CA"
   },
   {
+    "id": "459166",
+    "name": "Novato, CA - San Marin Dr",
+    "city": "Novato",
+    "state": "CA"
+  },
+  {
     "id": "oacomacsupercharger",
     "name": "Oacoma, SD",
     "city": "Oacoma",
@@ -12064,6 +13288,12 @@
     "name": "Oak Creek, WI",
     "city": "Oak Creek",
     "state": "WI"
+  },
+  {
+    "id": "27295",
+    "name": "Oak Grove, MO",
+    "city": "Oak Grove",
+    "state": "MO"
   },
   {
     "id": "oakdalesupercharger",
@@ -12132,6 +13362,12 @@
     "state": "FL"
   },
   {
+    "id": "59034",
+    "name": "Ocala, FL - SW Hwy 484",
+    "city": "Ocala",
+    "state": "FL"
+  },
+  {
     "id": "OcalaFLSupercharger",
     "name": "Ocala, FL - W. Silver Springs Blvd",
     "city": "Ocala",
@@ -12146,6 +13382,12 @@
   {
     "id": "18952",
     "name": "Ocean City, MD - Ocean Gateway",
+    "city": "Ocean City",
+    "state": "MD"
+  },
+  {
+    "id": "487470",
+    "name": "Ocean City, MD - Stephen Decatur Hwy",
     "city": "Ocean City",
     "state": "MD"
   },
@@ -12196,6 +13438,12 @@
     "name": "Odessa, FL",
     "city": "Odessa",
     "state": "FL"
+  },
+  {
+    "id": "26972",
+    "name": "Odessa, TX",
+    "city": "Odessa",
+    "state": "TX"
   },
   {
     "id": "ogallalasupercharger",
@@ -12296,6 +13544,12 @@
   {
     "id": "ontariocaliforniasupercharger",
     "name": "Ontario, CA",
+    "city": "Ontario",
+    "state": "CA"
+  },
+  {
+    "id": "34792",
+    "name": "Ontario, CA - Inland Empire Blvd",
     "city": "Ontario",
     "state": "CA"
   },
@@ -12528,6 +13782,12 @@
     "state": "KS"
   },
   {
+    "id": "417426",
+    "name": "Oviedo, FL",
+    "city": "Oviedo",
+    "state": "FL"
+  },
+  {
     "id": "26501",
     "name": "Owatonna, MN",
     "city": "Owatonna",
@@ -12558,6 +13818,12 @@
     "state": "CA"
   },
   {
+    "id": "20522",
+    "name": "Oxnard, CA - W Pleasant Valley Rd",
+    "city": "Oxnard",
+    "state": "CA"
+  },
+  {
     "id": "clarksvillesupercharger",
     "name": "Ozark, AR",
     "city": "Ozark",
@@ -12582,10 +13848,22 @@
     "state": "CA"
   },
   {
+    "id": "PacificPalisadesCAsupercharger",
+    "name": "Pacific Palisades, CA",
+    "city": "Pacific Palisades",
+    "state": "CA"
+  },
+  {
     "id": "401506",
     "name": "Pacifica, CA",
     "city": "Pacifica",
     "state": "CA"
+  },
+  {
+    "id": "473755",
+    "name": "Paducah, KY",
+    "city": "Paducah",
+    "state": "KY"
   },
   {
     "id": "pagearizonasupercharger",
@@ -12615,6 +13893,12 @@
     "id": "25796",
     "name": "Palm Beach Gardens, FL",
     "city": "Palm Beach Gardens",
+    "state": "FL"
+  },
+  {
+    "id": "440806",
+    "name": "Palm City, FL",
+    "city": "Palm City",
     "state": "FL"
   },
   {
@@ -12663,6 +13947,12 @@
     "id": "destinfloridasupercharger",
     "name": "Panama City Beach, FL",
     "city": "Panama City Beach",
+    "state": "FL"
+  },
+  {
+    "id": "26962",
+    "name": "Panama City, FL",
+    "city": "Panama City",
     "state": "FL"
   },
   {
@@ -12720,6 +14010,12 @@
     "state": "WV"
   },
   {
+    "id": "412959",
+    "name": "Parksley, VA",
+    "city": "Parksley",
+    "state": "VA"
+  },
+  {
     "id": "33580",
     "name": "Parma, OH",
     "city": "Parma",
@@ -12734,6 +14030,12 @@
   {
     "id": "pasadenasupercharger",
     "name": "Pasadena, CA",
+    "city": "Pasadena",
+    "state": "CA"
+  },
+  {
+    "id": "453457",
+    "name": "Pasadena, CA - 3121 E Colorado Blvd",
     "city": "Pasadena",
     "state": "CA"
   },
@@ -12912,6 +14214,12 @@
     "state": "IL"
   },
   {
+    "id": "468152",
+    "name": "Percival, IA",
+    "city": "Percival",
+    "state": "IA"
+  },
+  {
     "id": "PerrisCAQ12024",
     "name": "Perris, CA",
     "city": "Perris",
@@ -13032,6 +14340,12 @@
     "state": "AZ"
   },
   {
+    "id": "409134",
+    "name": "Phoenix, AZ - E Indian School Rd",
+    "city": "Phoenix",
+    "state": "AZ"
+  },
+  {
     "id": "PhoenixAZsupercharger",
     "name": "Phoenix, AZ - E Mayo Blvd",
     "city": "Phoenix",
@@ -13054,6 +14368,12 @@
     "name": "Phoenix, AZ - W Peoria Ave",
     "city": "Phoenix",
     "state": "AZ"
+  },
+  {
+    "id": "450566",
+    "name": "Phoenixville, PA",
+    "city": "Schuylkill Township",
+    "state": "PA"
   },
   {
     "id": "PiedmontSCSupercharger",
@@ -13350,6 +14670,12 @@
     "state": "MI"
   },
   {
+    "id": "14438",
+    "name": "Port Jefferson Station, NY",
+    "city": "Port Jefferson Station",
+    "state": "NY"
+  },
+  {
     "id": "portorangesupercharger",
     "name": "Port Orange, FL",
     "city": "Port Orange",
@@ -13364,6 +14690,12 @@
   {
     "id": "portstluciesupercharger",
     "name": "Port St. Lucie, FL",
+    "city": "Port St. Lucie",
+    "state": "FL"
+  },
+  {
+    "id": "27088",
+    "name": "Port St. Lucie, FL - SW Tradition Pkwy",
     "city": "Port St. Lucie",
     "state": "FL"
   },
@@ -13494,6 +14826,12 @@
     "state": "AL"
   },
   {
+    "id": "456317",
+    "name": "Prattville, AL - Business Park Dr",
+    "city": "Prattville",
+    "state": "AL"
+  },
+  {
     "id": "26963",
     "name": "Prescott, AZ",
     "city": "Prescott",
@@ -13510,6 +14848,12 @@
     "name": "Primm, NV",
     "city": "Primm",
     "state": "NV"
+  },
+  {
+    "id": "45408",
+    "name": "Princeton, NJ",
+    "city": "Princeton",
+    "state": "NJ"
   },
   {
     "id": "princetonwvsupercharger",
@@ -13770,6 +15114,12 @@
     "state": "OR"
   },
   {
+    "id": "14757",
+    "name": "Redmond, WA",
+    "city": "Redmond",
+    "state": "WA"
+  },
+  {
     "id": "redondobeachcasupercharger",
     "name": "Redondo Beach, CA",
     "city": "Redondo Beach",
@@ -13878,6 +15228,12 @@
     "state": "TX"
   },
   {
+    "id": "487316",
+    "name": "Richardson, TX - N Jupiter Rd",
+    "city": "Richardson",
+    "state": "TX"
+  },
+  {
     "id": "455657",
     "name": "Richburg, SC",
     "city": "Richburg",
@@ -13964,6 +15320,12 @@
   {
     "id": "26853",
     "name": "Richmond, VA - N Arthur Ashe Blvd",
+    "city": "Richmond",
+    "state": "VA"
+  },
+  {
+    "id": "RichmondVASupercharger2",
+    "name": "Richmond, VA - S Providence Rd",
     "city": "Richmond",
     "state": "VA"
   },
@@ -14088,6 +15450,12 @@
     "state": "TX"
   },
   {
+    "id": "439816",
+    "name": "Rochelle Park, NJ",
+    "city": "Rochelle Park",
+    "state": "NJ"
+  },
+  {
     "id": "RochelleILsupercharger",
     "name": "Rochelle, IL",
     "city": "Rochelle",
@@ -14110,6 +15478,12 @@
     "name": "Rochester, NH",
     "city": "Rochester",
     "state": "NH"
+  },
+  {
+    "id": "20475",
+    "name": "Rochester, NY",
+    "city": "Rochester",
+    "state": "NY"
   },
   {
     "id": "34723",
@@ -14400,6 +15774,12 @@
     "state": "CA"
   },
   {
+    "id": "16981",
+    "name": "Sacramento, CA - 4320 Arden Way",
+    "city": "Sacramento",
+    "state": "CA"
+  },
+  {
     "id": "sacramento1689casupercharger",
     "name": "Sacramento, CA - Arden Way",
     "city": "Sacramento",
@@ -14580,6 +15960,12 @@
     "state": "UT"
   },
   {
+    "id": "474603",
+    "name": "Salt Lake City, UT - California Ave",
+    "city": "Salt Lake City",
+    "state": "UT"
+  },
+  {
     "id": "SaltLakeCityUTSupercharger2",
     "name": "Salt Lake City, UT - S 300 W",
     "city": "Salt Lake City",
@@ -14630,6 +16016,12 @@
   {
     "id": "45391",
     "name": "San Antonio, TX - Horizon Hill Blvd",
+    "city": "San Antonio",
+    "state": "TX"
+  },
+  {
+    "id": "26975",
+    "name": "San Antonio, TX - I-35 Access Rd",
     "city": "San Antonio",
     "state": "TX"
   },
@@ -15078,6 +16470,12 @@
     "state": "CA"
   },
   {
+    "id": "415404",
+    "name": "San Marcos, CA - S Las Posas Rd",
+    "city": "San Marcos",
+    "state": "CA"
+  },
+  {
     "id": "sanmarcossupercharger",
     "name": "San Marcos, TX",
     "city": "San Marcos",
@@ -15314,6 +16712,12 @@
   {
     "id": "santarosacasupercharger",
     "name": "Santa Rosa, CA",
+    "city": "Santa Rosa",
+    "state": "CA"
+  },
+  {
+    "id": "435202",
+    "name": "Santa Rosa, CA - Cleveland Ave",
     "city": "Santa Rosa",
     "state": "CA"
   },
@@ -15654,6 +17058,12 @@
     "state": "CA"
   },
   {
+    "id": "456807",
+    "name": "Sherman, TX",
+    "city": "Sherman",
+    "state": "TX"
+  },
+  {
     "id": "33736",
     "name": "Shiloh, IL",
     "city": "Shiloh",
@@ -15714,6 +17124,12 @@
     "state": "NC"
   },
   {
+    "id": "452453",
+    "name": "Silver Spring, MD",
+    "city": "Silver Spring",
+    "state": "MD"
+  },
+  {
     "id": "26377",
     "name": "Silverdale, WA",
     "city": "Silverdale",
@@ -15735,6 +17151,12 @@
     "id": "27603",
     "name": "Simi Valley, CA",
     "city": "Simi Valley",
+    "state": "CA"
+  },
+  {
+    "id": "58350",
+    "name": "Simi Valley, CA - Cochran St",
+    "city": "San Diego",
     "state": "CA"
   },
   {
@@ -15972,6 +17394,12 @@
     "state": "TX"
   },
   {
+    "id": "409107",
+    "name": "South Padre Island, TX - Padre Blvd",
+    "city": "South Padre Island",
+    "state": "TX"
+  },
+  {
     "id": "4004054",
     "name": "South Pasadena, CA",
     "city": "South Pasadena",
@@ -15998,6 +17426,12 @@
   {
     "id": "southsfsupercharger",
     "name": "South San Francisco, CA",
+    "city": "South San Francisco",
+    "state": "CA"
+  },
+  {
+    "id": "437602",
+    "name": "South San Francisco, CA - El Camino Real",
     "city": "South San Francisco",
     "state": "CA"
   },
@@ -16044,6 +17478,12 @@
     "state": "TX"
   },
   {
+    "id": "412656",
+    "name": "Spanish Fort, AL",
+    "city": "Spanish Fort",
+    "state": "AL"
+  },
+  {
     "id": "19194",
     "name": "Sparks, NV",
     "city": "Sparks",
@@ -16052,6 +17492,12 @@
   {
     "id": "20800",
     "name": "Spartanburg, SC",
+    "city": "Spartanburg",
+    "state": "SC"
+  },
+  {
+    "id": "404552",
+    "name": "Spartanburg, SC - Simuel Rd",
     "city": "Spartanburg",
     "state": "SC"
   },
@@ -16110,6 +17556,12 @@
     "state": "TX"
   },
   {
+    "id": "482152",
+    "name": "Springdale, UT",
+    "city": "Springdale",
+    "state": "UT"
+  },
+  {
     "id": "springfieldilsupercharger",
     "name": "Springfield, IL",
     "city": "Springfield",
@@ -16158,6 +17610,12 @@
     "state": "VA"
   },
   {
+    "id": "18703",
+    "name": "St Clair, MO",
+    "city": "St Clair",
+    "state": "MO"
+  },
+  {
     "id": "StAugustineFLSupercharger",
     "name": "St. Augustine, FL - 2222 FL-16",
     "city": "St. Augustine",
@@ -16196,6 +17654,12 @@
   {
     "id": "405264",
     "name": "St. George, UT - S Convention Center Dr",
+    "city": "St. George",
+    "state": "UT"
+  },
+  {
+    "id": "460453",
+    "name": "St. George, UT - S Pioneer Rd",
     "city": "St. George",
     "state": "UT"
   },
@@ -16272,10 +17736,22 @@
     "state": "FL"
   },
   {
+    "id": "413880",
+    "name": "St. Petersburg, FL - 4th St N",
+    "city": "St. Petersburg",
+    "state": "FL"
+  },
+  {
     "id": "33470",
     "name": "St. Regis, MT",
     "city": "St Regis",
     "state": "MT"
+  },
+  {
+    "id": "456315",
+    "name": "Stafford Township, NJ",
+    "city": "Stafford Township",
+    "state": "NJ"
   },
   {
     "id": "StaffordVAsupercharger",
@@ -16542,6 +18018,12 @@
     "state": "WA"
   },
   {
+    "id": "19156",
+    "name": "Surprise, AZ",
+    "city": "Surprise",
+    "state": "AZ"
+  },
+  {
     "id": "SusanvilleCAsupercharger",
     "name": "Susanville, CA",
     "city": "Susanville",
@@ -16698,8 +18180,20 @@
     "state": "FL"
   },
   {
+    "id": "408057",
+    "name": "Tampa, FL - N 30th St",
+    "city": "Tampa",
+    "state": "FL"
+  },
+  {
     "id": "TampaFLSupercharger5",
     "name": "Tampa, FL - N Dale Mabry Hwy",
+    "city": "Tampa",
+    "state": "FL"
+  },
+  {
+    "id": "407155",
+    "name": "Tampa, FL - US-301",
     "city": "Tampa",
     "state": "FL"
   },
@@ -16752,6 +18246,12 @@
     "state": "FL"
   },
   {
+    "id": "tarrytownsupercharger",
+    "name": "Tarrytown, NY",
+    "city": "Tarrytown",
+    "state": "NY"
+  },
+  {
     "id": "26733",
     "name": "Taylor, MI",
     "city": "Taylor",
@@ -16794,6 +18294,12 @@
     "state": "CA"
   },
   {
+    "id": "4006159",
+    "name": "Temecula, CA - CA-79",
+    "city": "Temecula",
+    "state": "CA"
+  },
+  {
     "id": "20036",
     "name": "Temecula, CA - Margarita Rd",
     "city": "Temecula",
@@ -16822,6 +18328,12 @@
     "name": "Tempe, AZ - W Elliot Rd",
     "city": "Tempe",
     "state": "AZ"
+  },
+  {
+    "id": "399957",
+    "name": "Temple City, CA",
+    "city": "Temple City",
+    "state": "CA"
   },
   {
     "id": "19206",
@@ -16854,10 +18366,34 @@
     "state": "TX"
   },
   {
+    "id": "59087",
+    "name": "Thatcher, AZ",
+    "city": "Thatcher",
+    "state": "AZ"
+  },
+  {
+    "id": "58725",
+    "name": "The Colony, TX",
+    "city": "The Colony",
+    "state": "TX"
+  },
+  {
     "id": "thedallessupercharger",
     "name": "The Dalles, OR",
     "city": "The Dalles",
     "state": "OR"
+  },
+  {
+    "id": "467853",
+    "name": "The Dalles, OR - W 6th St",
+    "city": "The Dalles",
+    "state": "OR"
+  },
+  {
+    "id": "19209",
+    "name": "Thermopolis, WY",
+    "city": "Thermopolis",
+    "state": "WY"
   },
   {
     "id": "ThomasvilleNCSupercharger",
@@ -16910,6 +18446,12 @@
   {
     "id": "tigardoregonsupercharger",
     "name": "Tigard, OR",
+    "city": "Tigard",
+    "state": "OR"
+  },
+  {
+    "id": "470567",
+    "name": "Tigard, OR - SW Pacific Hwy",
     "city": "Tigard",
     "state": "OR"
   },
@@ -17012,6 +18554,12 @@
   {
     "id": "TorranceCAsupercharger",
     "name": "Torrance, CA",
+    "city": "Torrance",
+    "state": "CA"
+  },
+  {
+    "id": "29059",
+    "name": "Torrance, CA - Rolling Hills Rd",
     "city": "Torrance",
     "state": "CA"
   },
@@ -17256,6 +18804,12 @@
     "state": "CA"
   },
   {
+    "id": "402614",
+    "name": "Turlock, CA - Hotel Dr",
+    "city": "Turlock",
+    "state": "CA"
+  },
+  {
     "id": "tusayanazsupercharger",
     "name": "Tusayan, AZ",
     "city": "Grand Canyon Village",
@@ -17270,6 +18824,12 @@
   {
     "id": "tustincaliforniasupercharger",
     "name": "Tustin, CA",
+    "city": "Tustin",
+    "state": "CA"
+  },
+  {
+    "id": "442158",
+    "name": "Tustin, CA - El Camino Real",
     "city": "Tustin",
     "state": "CA"
   },
@@ -17322,6 +18882,12 @@
     "state": "TX"
   },
   {
+    "id": "437915",
+    "name": "Tyler, TX - S SW Loop 323",
+    "city": "Tyler",
+    "state": "TX"
+  },
+  {
     "id": "TyngsboroughMAsupercharger",
     "name": "Tyngsborough, MA",
     "city": "Tyngsborough",
@@ -17366,6 +18932,12 @@
   {
     "id": "19245",
     "name": "Union, NJ",
+    "city": "Union",
+    "state": "NJ"
+  },
+  {
+    "id": "453158",
+    "name": "Union, NJ - US-22",
     "city": "Union",
     "state": "NJ"
   },
@@ -17448,8 +19020,20 @@
     "state": "CA"
   },
   {
+    "id": "440303",
+    "name": "Vacaville, CA - Peabody Rd",
+    "city": "Vacaville",
+    "state": "CA"
+  },
+  {
     "id": "valdostagasupercharger",
     "name": "Valdosta, GA",
+    "city": "Valdosta",
+    "state": "GA"
+  },
+  {
+    "id": "461104",
+    "name": "Valdosta, GA - N St Augustine Rd",
     "city": "Valdosta",
     "state": "GA"
   },
@@ -17544,6 +19128,12 @@
     "state": "WA"
   },
   {
+    "id": "467854",
+    "name": "Vancouver, WA - NE Hwy 99",
+    "city": "Vancouver",
+    "state": "WA"
+  },
+  {
     "id": "vancouverwanevancouvermalldrivesupercharger",
     "name": "Vancouver, WA - NE Vancouver Mall Dr",
     "city": "Vancouver",
@@ -17578,6 +19168,12 @@
     "name": "Ventura, CA - S Ann St",
     "city": "Ventura",
     "state": "CA"
+  },
+  {
+    "id": "437877",
+    "name": "Veradale, WA",
+    "city": "Veradale",
+    "state": "WA"
   },
   {
     "id": "402609",
@@ -17766,6 +19362,12 @@
     "state": "SD"
   },
   {
+    "id": "481407",
+    "name": "Walla Walla, WA",
+    "city": "Walla Walla",
+    "state": "WA"
+  },
+  {
     "id": "wallacencsupercharger",
     "name": "Wallace, NC",
     "city": "Wallace",
@@ -17842,6 +19444,12 @@
     "name": "Warwick, RI - Division St",
     "city": "Warwick",
     "state": "RI"
+  },
+  {
+    "id": "19528",
+    "name": "Washington, DC - 2438 Market St NE",
+    "city": "Washington",
+    "state": "DC"
   },
   {
     "id": "12484",
@@ -17958,6 +19566,12 @@
     "state": "TX"
   },
   {
+    "id": "469704",
+    "name": "Waxahachie, TX - N Hwy 77",
+    "city": "Waxahachie",
+    "state": "TX"
+  },
+  {
     "id": "401410",
     "name": "Waynesburg, PA",
     "city": "Waynesburg",
@@ -18024,6 +19638,18 @@
     "state": "NV"
   },
   {
+    "id": "26817",
+    "name": "Wellton, AZ",
+    "city": "Wellton",
+    "state": "AZ"
+  },
+  {
+    "id": "438121",
+    "name": "Wenatchee, WA",
+    "city": "Wenatchee",
+    "state": "WA"
+  },
+  {
     "id": "26960",
     "name": "Wesley Chapel, FL",
     "city": "Wesley Chapel",
@@ -18072,6 +19698,12 @@
     "state": "IA"
   },
   {
+    "id": "428613",
+    "name": "West Greenwich, RI",
+    "city": "West Greenwich",
+    "state": "RI"
+  },
+  {
     "id": "westhartfordsupercharger",
     "name": "West Hartford, CT",
     "city": "West Hartford",
@@ -18100,6 +19732,12 @@
     "name": "West Melbourne, FL",
     "city": "West Melbourne",
     "state": "FL"
+  },
+  {
+    "id": "27185",
+    "name": "West Memphis, AR",
+    "city": "West Memphis",
+    "state": "AR"
   },
   {
     "id": "459905",
@@ -18228,6 +19866,12 @@
     "state": "CA"
   },
   {
+    "id": "19812",
+    "name": "Westminster, CA - Westminster Blvd",
+    "city": "Westminster",
+    "state": "CA"
+  },
+  {
     "id": "WestminsterCOsupercharger",
     "name": "Westminster, CO",
     "city": "Westminster",
@@ -18294,6 +19938,12 @@
     "state": "CA"
   },
   {
+    "id": "32728",
+    "name": "Wichita Falls, TX",
+    "city": "Wichita Falls",
+    "state": "TX"
+  },
+  {
     "id": "wichitakssupercharger",
     "name": "Wichita, KS",
     "city": "Wichita",
@@ -18315,6 +19965,12 @@
     "id": "19231",
     "name": "Wickenburg, AZ - W Wickenburg Wy",
     "city": "Wickenburg",
+    "state": "AZ"
+  },
+  {
+    "id": "461962",
+    "name": "Wikieup, AZ",
+    "city": "Wikieup",
     "state": "AZ"
   },
   {
@@ -18486,6 +20142,12 @@
     "state": "MA"
   },
   {
+    "id": "405054",
+    "name": "Woodbridge Township, NJ - Woodbridge Center Dr",
+    "city": "Woodbridge Township",
+    "state": "NJ"
+  },
+  {
     "id": "woodbridgesupercharger",
     "name": "Woodbridge, NJ",
     "city": "Woodbridge",
@@ -18602,6 +20264,12 @@
   {
     "id": "wythevillesupercharger",
     "name": "Wytheville, VA",
+    "city": "Wytheville",
+    "state": "VA"
+  },
+  {
+    "id": "439213",
+    "name": "Wytheville, VA - Lithia Rd",
     "city": "Wytheville",
     "state": "VA"
   },

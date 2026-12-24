@@ -1,10 +1,14 @@
 import { chromium } from '@playwright/test';
 import path from 'node:path';
 import { dataDir, readJson, writeJson, dedupeBy, nowIso } from './lib.mjs';
+import { stationsToAdd } from './newStations.mjs';
 
 const TESLA_LIST_URL = process.env.TESLA_SUPERCHARGER_LIST_URL || 'https://www.tesla.com/findus/list/superchargers/United%20States';
 const SUPERCHARGE_URL = process.env.SUPERCHARGE_INFO_URL || 'https://supercharge.info/service/supercharge/allSites';
-const MAX_STATIONS = Number(process.env.MAX_STATIONS || 2500);
+// Separate from MAX_STATIONS, which is the per-run scrape limit: sharing it silently cut discovery to 100 sites.
+const DISCOVERY_MAX_STATIONS = Number(process.env.DISCOVERY_MAX_STATIONS || 10000);
+// Append stations we don't have yet and leave existing records untouched. Skips the Tesla list page.
+const ADD_ONLY = ['1', 'true', 'yes'].includes(String(process.env.DISCOVERY_ADD_ONLY || '').toLowerCase());
 const COUNTRY_NAMES = new Map([
   ['us', 'United States'],
   ['usa', 'United States'],
@@ -117,6 +121,7 @@ function normalizeSuperchargeSite(site) {
     },
     lat: Number.isFinite(lat) ? lat : null,
     lng: Number.isFinite(lng) ? lng : null,
+    superchargeInfoId: site.id ?? null,
     lastDiscoveredAt: nowIso()
   };
 }
@@ -170,12 +175,13 @@ function mergeStation(existing, discovered) {
 }
 const existing = await readJson(path.join(dataDir, 'stations.json'), []);
 const supercharge = await discoverFromSuperchargeInfo();
-const tesla = await discoverFromTeslaList();
-const discovered = dedupeBy([...supercharge, ...tesla], x => x.id).slice(0, MAX_STATIONS);
+const tesla = ADD_ONLY ? [] : await discoverFromTeslaList();
+const discovered = dedupeBy([...supercharge, ...tesla], x => x.id).slice(0, DISCOVERY_MAX_STATIONS);
 if (discovered.length <= 1) throw new Error(`Discovery returned only ${discovered.length} station(s). Refusing to overwrite dataset.`);
 const keepExisting = existing.filter(station => DISCOVERY_COUNTRIES.includes(String(station.country || 'United States').toLowerCase()));
 const byId = new Map(keepExisting.map(station => [station.id, station]));
-for (const station of discovered) byId.set(station.id, mergeStation(byId.get(station.id) || {}, station));
+const additions = stationsToAdd(keepExisting, discovered);
+for (const station of ADD_ONLY ? additions : discovered) byId.set(station.id, mergeStation(byId.get(station.id) || {}, station));
 const merged = [...byId.values()].sort((a, b) => String(a.name).localeCompare(String(b.name)));
 await writeJson(path.join(dataDir, 'stations.json'), merged);
-console.log(`Discovered ${discovered.length}; stored ${merged.length} stations.`);
+console.log(`Discovered ${discovered.length}; added ${additions.length}; stored ${merged.length} stations.`);

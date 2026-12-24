@@ -3,8 +3,16 @@
   "source": "U.S. Department of Energy Alternative Fuels Data Center (AFDC) via NLR Developer Network",
   "sourceUrl": "https://afdc.energy.gov/stations/",
   "note": "Prices as listed by AFDC. Not live, and the source does not say which Tesla rate (member or non-member) applies.",
-  "generatedAt": "2026-12-24T13:21:32.674Z",
+  "generatedAt": "2026-12-24T14:50:10.481Z",
   "prices": {
+    "3652": {
+      "pricePerKwh": 0.63,
+      "confirmedOn": "2026-12-11"
+    },
+    "9452": {
+      "pricePerKwh": 0.76,
+      "confirmedOn": "2026-10-13"
+    },
     "11286": {
       "pricePerKwh": 0.59,
       "confirmedOn": "2026-10-13"
@@ -17,12 +25,28 @@
       "pricePerKwh": 0.66,
       "confirmedOn": "2026-07-15"
     },
+    "14438": {
+      "pricePerKwh": 0.46,
+      "confirmedOn": "2026-10-13"
+    },
+    "14757": {
+      "pricePerKwh": 0.69,
+      "confirmedOn": "2026-10-13"
+    },
     "15015": {
       "pricePerKwh": 0.59,
       "confirmedOn": "2026-10-13"
     },
+    "16219": {
+      "pricePerKwh": 0.67,
+      "confirmedOn": "2026-10-13"
+    },
     "16415": {
       "pricePerKwh": 0.74,
+      "confirmedOn": "2026-10-13"
+    },
+    "16981": {
+      "pricePerKwh": 0.7,
       "confirmedOn": "2026-10-13"
     },
     "17696": {
@@ -37,13 +61,33 @@
       "pricePerKwh": 0.53,
       "confirmedOn": "2026-10-13"
     },
+    "18393": {
+      "pricePerKwh": 0.45,
+      "confirmedOn": "2026-12-11"
+    },
     "18634": {
       "pricePerKwh": 0.53,
       "confirmedOn": "2026-10-13"
     },
+    "18701": {
+      "pricePerKwh": 0.55,
+      "confirmedOn": "2026-09-14"
+    },
+    "18703": {
+      "pricePerKwh": 0.62,
+      "confirmedOn": "2026-09-14"
+    },
+    "18732": {
+      "pricePerKwh": 0.58,
+      "confirmedOn": "2026-12-11"
+    },
     "18993": {
       "pricePerKwh": 0.51,
       "confirmedOn": "2026-10-13"
+    },
+    "19009": {
+      "pricePerKwh": 0.6,
+      "confirmedOn": "2026-11-12"
     },
     "19033": {
       "pricePerKwh": 0.49,
@@ -57,6 +101,10 @@
       "pricePerKwh": 0.76,
       "confirmedOn": "2026-10-13"
     },
+    "19156": {
+      "pricePerKwh": 0.75,
+      "confirmedOn": "2026-11-12"
+    },
     "19169": {
       "pricePerKwh": 0.6,
       "confirmedOn": "2026-10-13"
@@ -65,13 +113,73 @@
       "pricePerKwh": 0.48,
       "confirmedOn": "2026-10-13"
     },
+    "19209": {
+      "pricePerKwh": 0.6,
+      "confirmedOn": "2026-10-13"
+    },
+    "19458": {
+      "pricePerKwh": 0.87,
+      "confirmedOn": "2026-07-15"
+    },
+    "19528": {
+      "pricePerKwh": 0.91,
+      "confirmedOn": "2026-11-12"
+    },
+    "19543": {
+      "pricePerKwh": 0.39,
+      "confirmedOn": "2026-07-15"
+    },
+    "19596": {
+      "pricePerKwh": 0.51,
+      "confirmedOn": "2026-11-12"
+    },
     "19741": {
       "pricePerKwh": 0.73,
       "confirmedOn": "2026-10-13"
     },
+    "19812": {
+      "pricePerKwh": 0.67,
+      "confirmedOn": "2026-10-13"
+    },
+    "20475": {
+      "pricePerKwh": 0.58,
+      "confirmedOn": "2026-12-11"
+    },
+    "20522": {
+      "pricePerKwh": 0.74,
+      "confirmedOn": "2026-10-13"
+    },
+    "20997": {
+      "pricePerKwh": 0.66,
+      "confirmedOn": "2026-12-11"
+    },
+    "26134": {
+      "pricePerKwh": 0.66,
+      "confirmedOn": "2026-10-13"
+    },
+    "26213": {
+      "pricePerKwh": 0.66,
+      "confirmedOn": "2026-12-11"
+    },
+    "26482": {
+      "pricePerKwh": 0.62,
+      "confirmedOn": "2026-08-11"
+    },
+    "26500": {
+      "pricePerKwh": 0.57,
+      "confirmedOn": "2026-09-14"
+    },
     "26521": {
       "pricePerKwh": 0.53,
       "confirmedOn": "2026-10-13"
+    },
+    "26634": {
+      "pricePerKwh": 0.39,
+      "confirmedOn": null
+    },
+    "26817": {
+      "pricePerKwh": 0.53,
+      "confirmedOn": "2026-08-11"
     },
     "26836": {
       "pricePerKwh": 0.62,
@@ -81,6 +189,14 @@
       "pricePerKwh": 0.6,
       "confirmedOn": "2026-10-13"
     },
+    "26894": {
+      "pricePerKwh": 0.6,
+      "confirmedOn": "2026-07-15"
+    },
+    "26896": {
+      "pricePerKwh": 0.66,
+      "confirmedOn": "2026-12-11"
+    },
     "26922": {
       "pricePerKwh": 0.76,
       "confirmedOn": "2026-10-13"
@@ -89,17 +205,49 @@
       "pricePerKwh": 0.55,
       "confirmedOn": "2026-10-13"
     },
+    "26962": {
+      "pricePerKwh": 0.54,
+      "confirmedOn": "2026-09-14"
+    },
+    "26972": {
+      "pricePerKwh": 0.6,
+      "confirmedOn": "2026-07-15"
+    },
+    "26975": {
+      "pricePerKwh": 0.56,
+      "confirmedOn": "2026-10-13"
+    },
     "27021": {
       "pricePerKwh": 0.51,
       "confirmedOn": "2026-10-13"
+    },
+    "27027": {
+      "pricePerKwh": 0.52,
+      "confirmedOn": "2026-07-15"
     },
     "27029": {
       "pricePerKwh": 0.53,
       "confirmedOn": "2026-11-12"
     },
+    "27088": {
+      "pricePerKwh": 0.55,
+      "confirmedOn": "2026-12-11"
+    },
     "27158": {
       "pricePerKwh": 0.65,
       "confirmedOn": "2026-10-13"
+    },
+    "27185": {
+      "pricePerKwh": 0.62,
+      "confirmedOn": "2026-12-11"
+    },
+    "27226": {
+      "pricePerKwh": 0.62,
+      "confirmedOn": "2026-09-14"
+    },
+    "27295": {
+      "pricePerKwh": 0.62,
+      "confirmedOn": "2026-07-15"
     },
     "27307": {
       "pricePerKwh": 0.47,
@@ -108,6 +256,14 @@
     "27400": {
       "pricePerKwh": 0.31,
       "confirmedOn": "2026-10-13"
+    },
+    "29059": {
+      "pricePerKwh": 0.76,
+      "confirmedOn": "2026-07-15"
+    },
+    "29355": {
+      "pricePerKwh": 0.85,
+      "confirmedOn": "2026-08-11"
     },
     "31014": {
       "pricePerKwh": 0.74,
@@ -121,8 +277,20 @@
       "pricePerKwh": 0.64,
       "confirmedOn": "2026-10-13"
     },
+    "32650": {
+      "pricePerKwh": 0.56,
+      "confirmedOn": "2026-11-12"
+    },
     "32652": {
       "pricePerKwh": 0.46,
+      "confirmedOn": "2026-10-13"
+    },
+    "32661": {
+      "pricePerKwh": 0.57,
+      "confirmedOn": "2026-07-15"
+    },
+    "32728": {
+      "pricePerKwh": 0.51,
       "confirmedOn": "2026-10-13"
     },
     "32763": {
@@ -136,6 +304,14 @@
     "32842": {
       "pricePerKwh": 0.49,
       "confirmedOn": "2026-10-13"
+    },
+    "32901": {
+      "pricePerKwh": 0.6,
+      "confirmedOn": "2026-07-15"
+    },
+    "33461": {
+      "pricePerKwh": 0.6,
+      "confirmedOn": null
     },
     "33579": {
       "pricePerKwh": 0.56,
@@ -157,6 +333,10 @@
       "pricePerKwh": 0.57,
       "confirmedOn": "2026-10-13"
     },
+    "33769": {
+      "pricePerKwh": 0.67,
+      "confirmedOn": "2026-09-14"
+    },
     "33772": {
       "pricePerKwh": 0.57,
       "confirmedOn": "2026-10-13"
@@ -169,29 +349,101 @@
       "pricePerKwh": 0.56,
       "confirmedOn": "2026-10-13"
     },
+    "33913": {
+      "pricePerKwh": 0.51,
+      "confirmedOn": "2026-07-15"
+    },
+    "33923": {
+      "pricePerKwh": 0.53,
+      "confirmedOn": "2026-10-13"
+    },
+    "34112": {
+      "pricePerKwh": 0.6,
+      "confirmedOn": "2026-08-11"
+    },
+    "34792": {
+      "pricePerKwh": 0.71,
+      "confirmedOn": "2026-09-14"
+    },
     "35123": {
       "pricePerKwh": 0.57,
       "confirmedOn": "2026-10-13"
+    },
+    "35506": {
+      "pricePerKwh": 0.98,
+      "confirmedOn": "2026-07-15"
+    },
+    "35619": {
+      "pricePerKwh": 0.55,
+      "confirmedOn": "2026-11-12"
     },
     "45391": {
       "pricePerKwh": 0.57,
       "confirmedOn": "2026-10-13"
     },
+    "45408": {
+      "pricePerKwh": 0.76,
+      "confirmedOn": "2026-09-14"
+    },
+    "58220": {
+      "pricePerKwh": 0.88,
+      "confirmedOn": null
+    },
+    "58350": {
+      "pricePerKwh": 0.57,
+      "confirmedOn": "2026-11-12"
+    },
     "58694": {
       "pricePerKwh": 0.63,
       "confirmedOn": "2026-10-13"
+    },
+    "58725": {
+      "pricePerKwh": 0.54,
+      "confirmedOn": "2026-12-11"
+    },
+    "58750": {
+      "pricePerKwh": 0.56,
+      "confirmedOn": "2026-12-11"
     },
     "58802": {
       "pricePerKwh": 0.49,
       "confirmedOn": "2026-10-13"
     },
+    "58845": {
+      "pricePerKwh": 0.66,
+      "confirmedOn": "2026-10-13"
+    },
+    "58912": {
+      "pricePerKwh": 0.62,
+      "confirmedOn": "2026-09-14"
+    },
+    "58945": {
+      "pricePerKwh": 0.74,
+      "confirmedOn": "2026-10-13"
+    },
+    "58952": {
+      "pricePerKwh": 0.67,
+      "confirmedOn": "2026-07-15"
+    },
     "58956": {
       "pricePerKwh": 0.55,
       "confirmedOn": "2026-10-13"
     },
+    "58992": {
+      "pricePerKwh": 0.35,
+      "confirmedOn": "2026-12-11"
+    },
     "58999": {
       "pricePerKwh": 0.56,
       "confirmedOn": "2026-10-13"
+    },
+    "59034": {
+      "pricePerKwh": 0.61,
+      "confirmedOn": null
+    },
+    "59087": {
+      "pricePerKwh": 0.61,
+      "confirmedOn": "2026-11-12"
     },
     "59209": {
       "pricePerKwh": 0.56,
@@ -200,6 +452,10 @@
     "59220": {
       "pricePerKwh": 0.51,
       "confirmedOn": "2026-10-13"
+    },
+    "59304": {
+      "pricePerKwh": 0.64,
+      "confirmedOn": "2026-08-11"
     },
     "59423": {
       "pricePerKwh": 0.76,
@@ -213,6 +469,14 @@
       "pricePerKwh": 0.74,
       "confirmedOn": "2026-10-13"
     },
+    "400610": {
+      "pricePerKwh": 0.64,
+      "confirmedOn": "2026-10-13"
+    },
+    "401329": {
+      "pricePerKwh": 0.66,
+      "confirmedOn": "2026-12-11"
+    },
     "401409": {
       "pricePerKwh": 0.66,
       "confirmedOn": "2026-10-13"
@@ -224,6 +488,14 @@
     "401824": {
       "pricePerKwh": 0.66,
       "confirmedOn": "2026-07-15"
+    },
+    "401833": {
+      "pricePerKwh": 0.55,
+      "confirmedOn": "2026-09-14"
+    },
+    "402000": {
+      "pricePerKwh": 0.59,
+      "confirmedOn": null
     },
     "402202": {
       "pricePerKwh": 0.54,
@@ -241,13 +513,53 @@
       "pricePerKwh": 0.43,
       "confirmedOn": "2026-10-13"
     },
+    "404552": {
+      "pricePerKwh": 0.68,
+      "confirmedOn": "2026-09-14"
+    },
+    "404959": {
+      "pricePerKwh": 0.76,
+      "confirmedOn": "2026-09-14"
+    },
+    "405053": {
+      "pricePerKwh": 0.66,
+      "confirmedOn": null
+    },
+    "405054": {
+      "pricePerKwh": 0.85,
+      "confirmedOn": "2026-12-11"
+    },
+    "405803": {
+      "pricePerKwh": 0.62,
+      "confirmedOn": "2026-09-14"
+    },
     "406267": {
       "pricePerKwh": 0.73,
+      "confirmedOn": "2026-10-13"
+    },
+    "406612": {
+      "pricePerKwh": 0.71,
       "confirmedOn": "2026-10-13"
     },
     "407260": {
       "pricePerKwh": 0.71,
       "confirmedOn": "2026-07-15"
+    },
+    "407568": {
+      "pricePerKwh": 0.57,
+      "confirmedOn": null
+    },
+    "407629": {
+      "pricePerKwh": 0.57,
+      "confirmedOn": "2026-07-15"
+    },
+    "407670": {
+      "pricePerKwh": 0.57,
+      "confirmedOn": "2026-12-11"
+    },
+    "407707": {
+      "pricePerKwh": 0.57,
+      "confirmedOn": "2026-11-12"
     },
     "407814": {
       "pricePerKwh": 0.55,
@@ -257,6 +569,14 @@
       "pricePerKwh": 0.55,
       "confirmedOn": "2026-10-13"
     },
+    "408023": {
+      "pricePerKwh": 0.57,
+      "confirmedOn": "2026-11-12"
+    },
+    "408057": {
+      "pricePerKwh": 0.56,
+      "confirmedOn": "2026-11-12"
+    },
     "408157": {
       "pricePerKwh": 0.56,
       "confirmedOn": "2026-10-13"
@@ -265,13 +585,29 @@
       "pricePerKwh": 0.5,
       "confirmedOn": "2026-10-13"
     },
+    "408255": {
+      "pricePerKwh": 0.62,
+      "confirmedOn": null
+    },
     "408852": {
       "pricePerKwh": 0.48,
       "confirmedOn": "2026-10-13"
     },
+    "409107": {
+      "pricePerKwh": 0.48,
+      "confirmedOn": "2026-12-11"
+    },
+    "409134": {
+      "pricePerKwh": 0.91,
+      "confirmedOn": "2026-12-11"
+    },
     "409159": {
       "pricePerKwh": 0.69,
       "confirmedOn": "2026-11-12"
+    },
+    "412026": {
+      "pricePerKwh": 0.6,
+      "confirmedOn": "2026-09-14"
     },
     "412110": {
       "pricePerKwh": 0.51,
@@ -281,6 +617,34 @@
       "pricePerKwh": 0.6,
       "confirmedOn": "2026-11-12"
     },
+    "412230": {
+      "pricePerKwh": 0.64,
+      "confirmedOn": "2026-12-11"
+    },
+    "412310": {
+      "pricePerKwh": 0.6,
+      "confirmedOn": "2026-08-11"
+    },
+    "412368": {
+      "pricePerKwh": 0.53,
+      "confirmedOn": "2026-12-11"
+    },
+    "412611": {
+      "pricePerKwh": 0.46,
+      "confirmedOn": "2026-09-14"
+    },
+    "412656": {
+      "pricePerKwh": 0.63,
+      "confirmedOn": "2026-12-11"
+    },
+    "412836": {
+      "pricePerKwh": 0.57,
+      "confirmedOn": "2026-11-12"
+    },
+    "412853": {
+      "pricePerKwh": 0.54,
+      "confirmedOn": "2026-07-15"
+    },
     "412860": {
       "pricePerKwh": 0.62,
       "confirmedOn": "2026-10-13"
@@ -289,21 +653,61 @@
       "pricePerKwh": 0.68,
       "confirmedOn": "2026-10-13"
     },
+    "412918": {
+      "pricePerKwh": 0.55,
+      "confirmedOn": "2026-07-15"
+    },
+    "412959": {
+      "pricePerKwh": 0.63,
+      "confirmedOn": "2026-10-13"
+    },
     "413855": {
       "pricePerKwh": 0.5,
       "confirmedOn": "2026-10-13"
+    },
+    "413880": {
+      "pricePerKwh": 0.61,
+      "confirmedOn": "2026-11-12"
     },
     "413915": {
       "pricePerKwh": 0.62,
       "confirmedOn": "2026-10-13"
     },
+    "415357": {
+      "pricePerKwh": 0.69,
+      "confirmedOn": "2026-12-11"
+    },
+    "415404": {
+      "pricePerKwh": 0.6,
+      "confirmedOn": "2026-10-13"
+    },
+    "415505": {
+      "pricePerKwh": 0.68,
+      "confirmedOn": "2026-12-11"
+    },
     "416359": {
       "pricePerKwh": 0.74,
       "confirmedOn": "2026-10-13"
     },
+    "416952": {
+      "pricePerKwh": 0.55,
+      "confirmedOn": "2026-07-15"
+    },
+    "417426": {
+      "pricePerKwh": 0.63,
+      "confirmedOn": "2026-09-14"
+    },
+    "417913": {
+      "pricePerKwh": 0.63,
+      "confirmedOn": "2026-07-15"
+    },
     "418165": {
       "pricePerKwh": 0.73,
       "confirmedOn": "2026-10-13"
+    },
+    "418216": {
+      "pricePerKwh": 0.87,
+      "confirmedOn": null
     },
     "421525": {
       "pricePerKwh": 0.44,
@@ -315,6 +719,10 @@
     },
     "424463": {
       "pricePerKwh": 0.53,
+      "confirmedOn": "2026-10-13"
+    },
+    "424903": {
+      "pricePerKwh": 0.66,
       "confirmedOn": "2026-10-13"
     },
     "425021": {
@@ -337,9 +745,17 @@
       "pricePerKwh": 0.6,
       "confirmedOn": "2026-10-13"
     },
+    "428613": {
+      "pricePerKwh": 0.57,
+      "confirmedOn": "2026-07-15"
+    },
     "428652": {
       "pricePerKwh": 0.55,
       "confirmedOn": "2026-10-13"
+    },
+    "428910": {
+      "pricePerKwh": 0.64,
+      "confirmedOn": "2026-09-14"
     },
     "429211": {
       "pricePerKwh": 0.6,
@@ -353,17 +769,93 @@
       "pricePerKwh": 0.49,
       "confirmedOn": "2026-10-13"
     },
+    "435202": {
+      "pricePerKwh": 0.72,
+      "confirmedOn": "2026-12-11"
+    },
+    "436158": {
+      "pricePerKwh": 0.84,
+      "confirmedOn": "2026-12-11"
+    },
+    "436310": {
+      "pricePerKwh": 0.66,
+      "confirmedOn": "2026-08-11"
+    },
+    "436457": {
+      "pricePerKwh": 0.69,
+      "confirmedOn": "2026-10-13"
+    },
     "437024": {
       "pricePerKwh": 0.71,
       "confirmedOn": "2026-10-13"
+    },
+    "437116": {
+      "pricePerKwh": 0.5,
+      "confirmedOn": "2026-12-11"
     },
     "437208": {
       "pricePerKwh": 0.53,
       "confirmedOn": "2026-10-13"
     },
+    "437211": {
+      "pricePerKwh": 0.58,
+      "confirmedOn": null
+    },
+    "437602": {
+      "pricePerKwh": 0.64,
+      "confirmedOn": "2026-07-15"
+    },
+    "437877": {
+      "pricePerKwh": 0.71,
+      "confirmedOn": "2026-12-11"
+    },
+    "437915": {
+      "pricePerKwh": 0.56,
+      "confirmedOn": "2026-10-13"
+    },
+    "437972": {
+      "pricePerKwh": 0.69,
+      "confirmedOn": "2026-07-15"
+    },
+    "438121": {
+      "pricePerKwh": 0.5,
+      "confirmedOn": "2026-08-11"
+    },
     "438527": {
       "pricePerKwh": 0.51,
       "confirmedOn": "2026-10-13"
+    },
+    "438546": {
+      "pricePerKwh": 0.68,
+      "confirmedOn": "2026-07-15"
+    },
+    "438562": {
+      "pricePerKwh": 0.57,
+      "confirmedOn": "2026-12-11"
+    },
+    "438858": {
+      "pricePerKwh": 0.68,
+      "confirmedOn": null
+    },
+    "439002": {
+      "pricePerKwh": 0.64,
+      "confirmedOn": "2026-07-15"
+    },
+    "439102": {
+      "pricePerKwh": 0.6,
+      "confirmedOn": "2026-10-13"
+    },
+    "439213": {
+      "pricePerKwh": 0.57,
+      "confirmedOn": "2026-10-13"
+    },
+    "439414": {
+      "pricePerKwh": 0.59,
+      "confirmedOn": "2026-09-14"
+    },
+    "439417": {
+      "pricePerKwh": 0.79,
+      "confirmedOn": "2026-11-12"
     },
     "439552": {
       "pricePerKwh": 0.71,
@@ -373,13 +865,73 @@
       "pricePerKwh": 0.67,
       "confirmedOn": "2026-10-13"
     },
+    "439816": {
+      "pricePerKwh": 0.6,
+      "confirmedOn": "2026-09-14"
+    },
+    "439871": {
+      "pricePerKwh": 0.74,
+      "confirmedOn": "2026-12-11"
+    },
+    "440303": {
+      "pricePerKwh": 0.71,
+      "confirmedOn": "2026-12-11"
+    },
+    "440413": {
+      "pricePerKwh": 0.72,
+      "confirmedOn": "2026-12-11"
+    },
+    "440504": {
+      "pricePerKwh": 0.58,
+      "confirmedOn": "2026-07-15"
+    },
+    "440806": {
+      "pricePerKwh": 0.53,
+      "confirmedOn": "2026-12-11"
+    },
+    "441166": {
+      "pricePerKwh": 0.9,
+      "confirmedOn": "2026-12-11"
+    },
+    "441175": {
+      "pricePerKwh": 0.56,
+      "confirmedOn": "2026-10-13"
+    },
+    "441324": {
+      "pricePerKwh": 0.57,
+      "confirmedOn": "2026-12-11"
+    },
     "441728": {
       "pricePerKwh": 0.66,
+      "confirmedOn": "2026-10-13"
+    },
+    "442158": {
+      "pricePerKwh": 0.55,
       "confirmedOn": "2026-10-13"
     },
     "442164": {
       "pricePerKwh": 0.55,
       "confirmedOn": "2026-10-13"
+    },
+    "450215": {
+      "pricePerKwh": 0.53,
+      "confirmedOn": "2026-07-15"
+    },
+    "450455": {
+      "pricePerKwh": 0.69,
+      "confirmedOn": "2026-07-15"
+    },
+    "450566": {
+      "pricePerKwh": 0.76,
+      "confirmedOn": "2026-07-15"
+    },
+    "451177": {
+      "pricePerKwh": 0.84,
+      "confirmedOn": "2026-12-11"
+    },
+    "451254": {
+      "pricePerKwh": 0.61,
+      "confirmedOn": null
     },
     "452068": {
       "pricePerKwh": 0.64,
@@ -389,12 +941,28 @@
       "pricePerKwh": 0.64,
       "confirmedOn": "2026-10-13"
     },
+    "452453": {
+      "pricePerKwh": 0.63,
+      "confirmedOn": "2026-12-11"
+    },
+    "452652": {
+      "pricePerKwh": 0.82,
+      "confirmedOn": "2026-07-15"
+    },
     "452966": {
       "pricePerKwh": 0.57,
       "confirmedOn": "2026-10-13"
     },
+    "453158": {
+      "pricePerKwh": 0.86,
+      "confirmedOn": "2026-12-11"
+    },
     "453302": {
       "pricePerKwh": 0.48,
+      "confirmedOn": "2026-10-13"
+    },
+    "453457": {
+      "pricePerKwh": 0.65,
       "confirmedOn": "2026-10-13"
     },
     "455315": {
@@ -405,13 +973,33 @@
       "pricePerKwh": 0.69,
       "confirmedOn": "2026-10-13"
     },
+    "455413": {
+      "pricePerKwh": 0.52,
+      "confirmedOn": "2026-07-15"
+    },
     "455465": {
       "pricePerKwh": 0.62,
       "confirmedOn": "2026-10-13"
     },
+    "455604": {
+      "pricePerKwh": 0.77,
+      "confirmedOn": "2026-07-15"
+    },
     "456166": {
       "pricePerKwh": 0.55,
       "confirmedOn": "2026-10-13"
+    },
+    "456315": {
+      "pricePerKwh": 0.7,
+      "confirmedOn": "2026-12-11"
+    },
+    "456317": {
+      "pricePerKwh": 0.64,
+      "confirmedOn": null
+    },
+    "456414": {
+      "pricePerKwh": 0.49,
+      "confirmedOn": "2026-09-14"
     },
     "456415": {
       "pricePerKwh": 0.63,
@@ -420,6 +1008,26 @@
     "456416": {
       "pricePerKwh": 0.7,
       "confirmedOn": "2026-08-11"
+    },
+    "456455": {
+      "pricePerKwh": 0.76,
+      "confirmedOn": "2026-08-11"
+    },
+    "456509": {
+      "pricePerKwh": 0.69,
+      "confirmedOn": "2026-10-13"
+    },
+    "456807": {
+      "pricePerKwh": 0.54,
+      "confirmedOn": "2026-07-15"
+    },
+    "457204": {
+      "pricePerKwh": 0.72,
+      "confirmedOn": "2026-12-11"
+    },
+    "457264": {
+      "pricePerKwh": 0.69,
+      "confirmedOn": "2026-10-13"
     },
     "457753": {
       "pricePerKwh": 0.57,
@@ -432,6 +1040,10 @@
     "457902": {
       "pricePerKwh": 0.56,
       "confirmedOn": "2026-10-13"
+    },
+    "457909": {
+      "pricePerKwh": 0.72,
+      "confirmedOn": "2026-12-11"
     },
     "458005": {
       "pricePerKwh": 0.53,
@@ -449,41 +1061,213 @@
       "pricePerKwh": 0.61,
       "confirmedOn": "2026-12-11"
     },
+    "458610": {
+      "pricePerKwh": 0.49,
+      "confirmedOn": "2026-10-13"
+    },
     "458721": {
       "pricePerKwh": 0.48,
+      "confirmedOn": "2026-10-13"
+    },
+    "458735": {
+      "pricePerKwh": 0.93,
+      "confirmedOn": "2026-12-11"
+    },
+    "458738": {
+      "pricePerKwh": 0.52,
+      "confirmedOn": "2026-11-12"
+    },
+    "458785": {
+      "pricePerKwh": 0.67,
+      "confirmedOn": "2026-07-15"
+    },
+    "459165": {
+      "pricePerKwh": 0.54,
+      "confirmedOn": "2026-09-14"
+    },
+    "459166": {
+      "pricePerKwh": 0.76,
+      "confirmedOn": "2026-11-12"
+    },
+    "459224": {
+      "pricePerKwh": 0.7,
       "confirmedOn": "2026-10-13"
     },
     "459273": {
       "pricePerKwh": 0.83,
       "confirmedOn": "2026-11-12"
     },
+    "459470": {
+      "pricePerKwh": 0.64,
+      "confirmedOn": "2026-12-11"
+    },
+    "459663": {
+      "pricePerKwh": 0.78,
+      "confirmedOn": "2026-09-14"
+    },
+    "459852": {
+      "pricePerKwh": 0.68,
+      "confirmedOn": "2026-12-11"
+    },
     "459905": {
       "pricePerKwh": 0.5,
+      "confirmedOn": "2026-10-13"
+    },
+    "460453": {
+      "pricePerKwh": 0.56,
+      "confirmedOn": "2026-07-15"
+    },
+    "460704": {
+      "pricePerKwh": 0.72,
+      "confirmedOn": "2026-12-11"
+    },
+    "461104": {
+      "pricePerKwh": 0.54,
+      "confirmedOn": "2026-09-14"
+    },
+    "461702": {
+      "pricePerKwh": 0.53,
+      "confirmedOn": "2026-12-11"
+    },
+    "461962": {
+      "pricePerKwh": 0.64,
+      "confirmedOn": "2026-11-12"
+    },
+    "462002": {
+      "pricePerKwh": 0.7,
       "confirmedOn": "2026-10-13"
     },
     "462155": {
       "pricePerKwh": 0.54,
       "confirmedOn": "2026-10-13"
     },
+    "462158": {
+      "pricePerKwh": 0.64,
+      "confirmedOn": "2026-10-13"
+    },
+    "462403": {
+      "pricePerKwh": 0.55,
+      "confirmedOn": "2026-10-13"
+    },
+    "462443": {
+      "pricePerKwh": 0.41,
+      "confirmedOn": "2026-10-13"
+    },
+    "462510": {
+      "pricePerKwh": 0.37,
+      "confirmedOn": "2026-07-15"
+    },
+    "462621": {
+      "pricePerKwh": 0.71,
+      "confirmedOn": "2026-10-13"
+    },
+    "462768": {
+      "pricePerKwh": 0.55,
+      "confirmedOn": "2026-07-15"
+    },
+    "462857": {
+      "pricePerKwh": 0.74,
+      "confirmedOn": "2026-10-13"
+    },
     "463013": {
       "pricePerKwh": 0.47,
       "confirmedOn": "2026-10-13"
+    },
+    "463369": {
+      "pricePerKwh": 0.56,
+      "confirmedOn": "2026-12-11"
+    },
+    "463470": {
+      "pricePerKwh": 0.69,
+      "confirmedOn": "2026-12-11"
+    },
+    "463490": {
+      "pricePerKwh": 0.67,
+      "confirmedOn": "2026-12-11"
+    },
+    "463628": {
+      "pricePerKwh": 0.57,
+      "confirmedOn": "2026-07-15"
     },
     "463680": {
       "pricePerKwh": 0.56,
       "confirmedOn": "2026-10-13"
     },
+    "464253": {
+      "pricePerKwh": 0.59,
+      "confirmedOn": "2026-10-13"
+    },
+    "464505": {
+      "pricePerKwh": 0.63,
+      "confirmedOn": null
+    },
     "467705": {
       "pricePerKwh": 0.56,
       "confirmedOn": "2026-11-12"
+    },
+    "467853": {
+      "pricePerKwh": 0.62,
+      "confirmedOn": "2026-12-11"
+    },
+    "467854": {
+      "pricePerKwh": 0.65,
+      "confirmedOn": "2026-12-11"
+    },
+    "468152": {
+      "pricePerKwh": 0.57,
+      "confirmedOn": "2026-07-15"
+    },
+    "469204": {
+      "pricePerKwh": 0.6,
+      "confirmedOn": "2026-09-14"
+    },
+    "469704": {
+      "pricePerKwh": 0.52,
+      "confirmedOn": null
+    },
+    "470567": {
+      "pricePerKwh": 0.81,
+      "confirmedOn": "2026-10-13"
     },
     "472555": {
       "pricePerKwh": 0.47,
       "confirmedOn": "2026-10-13"
     },
+    "472652": {
+      "pricePerKwh": 0.65,
+      "confirmedOn": "2026-07-15"
+    },
+    "473755": {
+      "pricePerKwh": 0.52,
+      "confirmedOn": "2026-12-11"
+    },
+    "474603": {
+      "pricePerKwh": 0.59,
+      "confirmedOn": "2026-12-11"
+    },
+    "476404": {
+      "pricePerKwh": 0.61,
+      "confirmedOn": "2026-10-13"
+    },
+    "476459": {
+      "pricePerKwh": 0.68,
+      "confirmedOn": "2026-12-11"
+    },
+    "476708": {
+      "pricePerKwh": 0.86,
+      "confirmedOn": "2026-12-11"
+    },
     "477554": {
       "pricePerKwh": 0.62,
       "confirmedOn": "2026-10-13"
+    },
+    "477611": {
+      "pricePerKwh": 0.56,
+      "confirmedOn": "2026-09-14"
+    },
+    "481259": {
+      "pricePerKwh": 0.46,
+      "confirmedOn": "2026-08-11"
     },
     "481260": {
       "pricePerKwh": 0.35,
@@ -492,6 +1276,26 @@
     "481359": {
       "pricePerKwh": 0.33,
       "confirmedOn": "2026-10-13"
+    },
+    "481407": {
+      "pricePerKwh": 0.74,
+      "confirmedOn": "2026-11-12"
+    },
+    "481454": {
+      "pricePerKwh": 0.69,
+      "confirmedOn": null
+    },
+    "482152": {
+      "pricePerKwh": 0.57,
+      "confirmedOn": "2026-12-11"
+    },
+    "482157": {
+      "pricePerKwh": 0.62,
+      "confirmedOn": "2026-07-15"
+    },
+    "482768": {
+      "pricePerKwh": 0.72,
+      "confirmedOn": null
     },
     "484061": {
       "pricePerKwh": 0.44,
@@ -525,9 +1329,17 @@
       "pricePerKwh": 0.46,
       "confirmedOn": "2026-10-13"
     },
+    "486904": {
+      "pricePerKwh": 0.39,
+      "confirmedOn": "2026-07-15"
+    },
     "487054": {
       "pricePerKwh": 0.44,
       "confirmedOn": "2026-10-13"
+    },
+    "487102": {
+      "pricePerKwh": 0.4,
+      "confirmedOn": "2026-12-11"
     },
     "487103": {
       "pricePerKwh": 0.37,
@@ -549,17 +1361,73 @@
       "pricePerKwh": 0.52,
       "confirmedOn": "2026-10-13"
     },
+    "487470": {
+      "pricePerKwh": 0.57,
+      "confirmedOn": "2026-10-13"
+    },
+    "488570": {
+      "pricePerKwh": 0.45,
+      "confirmedOn": "2026-07-15"
+    },
+    "489204": {
+      "pricePerKwh": 0.67,
+      "confirmedOn": "2026-07-15"
+    },
+    "489205": {
+      "pricePerKwh": 0.4,
+      "confirmedOn": "2026-07-15"
+    },
+    "489356": {
+      "pricePerKwh": 0.57,
+      "confirmedOn": "2026-12-11"
+    },
     "490113": {
       "pricePerKwh": 0.47,
       "confirmedOn": "2026-10-13"
+    },
+    "490203": {
+      "pricePerKwh": 0.69,
+      "confirmedOn": "2026-07-15"
+    },
+    "490205": {
+      "pricePerKwh": 0.49,
+      "confirmedOn": null
+    },
+    "490457": {
+      "pricePerKwh": 0.44,
+      "confirmedOn": "2026-10-13"
+    },
+    "490529": {
+      "pricePerKwh": 0.56,
+      "confirmedOn": "2026-12-11"
+    },
+    "490555": {
+      "pricePerKwh": 0.4,
+      "confirmedOn": "2026-09-14"
+    },
+    "490708": {
+      "pricePerKwh": 0.49,
+      "confirmedOn": "2026-07-15"
+    },
+    "490761": {
+      "pricePerKwh": 0.44,
+      "confirmedOn": "2026-07-15"
     },
     "490805": {
       "pricePerKwh": 0.48,
       "confirmedOn": "2026-10-13"
     },
+    "490806": {
+      "pricePerKwh": 0.48,
+      "confirmedOn": "2026-07-15"
+    },
     "491011": {
       "pricePerKwh": 0.48,
       "confirmedOn": "2026-10-13"
+    },
+    "492515": {
+      "pricePerKwh": 0.6,
+      "confirmedOn": "2026-12-11"
     },
     "492816": {
       "pricePerKwh": 0.48,
@@ -569,13 +1437,157 @@
       "pricePerKwh": 0.48,
       "confirmedOn": "2026-10-13"
     },
+    "493014": {
+      "pricePerKwh": 0.48,
+      "confirmedOn": "2026-07-15"
+    },
+    "493069": {
+      "pricePerKwh": 0.48,
+      "confirmedOn": "2026-10-13"
+    },
+    "493159": {
+      "pricePerKwh": 0.59,
+      "confirmedOn": "2026-10-13"
+    },
+    "493160": {
+      "pricePerKwh": 0.48,
+      "confirmedOn": "2026-07-15"
+    },
+    "493954": {
+      "pricePerKwh": 0.49,
+      "confirmedOn": "2026-08-11"
+    },
+    "494780": {
+      "pricePerKwh": 0.42,
+      "confirmedOn": "2026-11-12"
+    },
+    "494859": {
+      "pricePerKwh": 0.5,
+      "confirmedOn": null
+    },
+    "494962": {
+      "pricePerKwh": 0.48,
+      "confirmedOn": "2026-09-14"
+    },
+    "495013": {
+      "pricePerKwh": 0.45,
+      "confirmedOn": null
+    },
+    "495390": {
+      "pricePerKwh": 0.48,
+      "confirmedOn": "2026-12-11"
+    },
+    "495401": {
+      "pricePerKwh": 0.45,
+      "confirmedOn": "2026-10-13"
+    },
+    "495487": {
+      "pricePerKwh": 0.48,
+      "confirmedOn": "2026-10-13"
+    },
+    "495491": {
+      "pricePerKwh": 0.48,
+      "confirmedOn": "2026-07-15"
+    },
+    "495547": {
+      "pricePerKwh": 0.45,
+      "confirmedOn": "2026-08-11"
+    },
+    "495681": {
+      "pricePerKwh": 0.45,
+      "confirmedOn": "2026-08-11"
+    },
+    "495704": {
+      "pricePerKwh": 0.59,
+      "confirmedOn": "2026-10-13"
+    },
+    "496254": {
+      "pricePerKwh": 0.45,
+      "confirmedOn": "2026-10-13"
+    },
+    "496565": {
+      "pricePerKwh": 0.49,
+      "confirmedOn": "2026-11-12"
+    },
+    "496829": {
+      "pricePerKwh": 0.45,
+      "confirmedOn": "2026-12-11"
+    },
+    "496854": {
+      "pricePerKwh": 0.48,
+      "confirmedOn": "2026-07-15"
+    },
+    "496877": {
+      "pricePerKwh": 0.4,
+      "confirmedOn": "2026-09-14"
+    },
     "498706": {
       "pricePerKwh": 0.45,
       "confirmedOn": "2026-11-12"
     },
+    "499110": {
+      "pricePerKwh": 0.54,
+      "confirmedOn": "2026-12-11"
+    },
+    "499203": {
+      "pricePerKwh": 0.49,
+      "confirmedOn": "2026-09-14"
+    },
+    "499626": {
+      "pricePerKwh": 0.37,
+      "confirmedOn": "2026-11-12"
+    },
+    "499656": {
+      "pricePerKwh": 0.48,
+      "confirmedOn": "2026-10-13"
+    },
+    "499853": {
+      "pricePerKwh": 0.52,
+      "confirmedOn": "2026-09-14"
+    },
+    "501402": {
+      "pricePerKwh": 0.35,
+      "confirmedOn": "2026-12-11"
+    },
+    "504763": {
+      "pricePerKwh": 0.45,
+      "confirmedOn": "2026-12-11"
+    },
+    "505011": {
+      "pricePerKwh": 0.48,
+      "confirmedOn": null
+    },
+    "505507": {
+      "pricePerKwh": 0.58,
+      "confirmedOn": "2026-12-11"
+    },
+    "507321": {
+      "pricePerKwh": 0.49,
+      "confirmedOn": "2026-12-11"
+    },
+    "507509": {
+      "pricePerKwh": 0.54,
+      "confirmedOn": null
+    },
+    "4003106": {
+      "pricePerKwh": 0.56,
+      "confirmedOn": "2026-07-15"
+    },
+    "4006026": {
+      "pricePerKwh": 0.85,
+      "confirmedOn": "2026-10-13"
+    },
+    "4006159": {
+      "pricePerKwh": 0.69,
+      "confirmedOn": "2026-08-11"
+    },
     "4006656": {
       "pricePerKwh": 0.76,
       "confirmedOn": "2026-10-13"
+    },
+    "4006709": {
+      "pricePerKwh": 0.62,
+      "confirmedOn": "2026-07-15"
     },
     "4008704": {
       "pricePerKwh": 0.63,
@@ -585,9 +1597,21 @@
       "pricePerKwh": 0.5,
       "confirmedOn": "2026-10-13"
     },
+    "4008861": {
+      "pricePerKwh": 0.66,
+      "confirmedOn": "2026-07-15"
+    },
     "4008968": {
       "pricePerKwh": 0.59,
       "confirmedOn": "2026-10-13"
+    },
+    "davieflsw64thavewawa": {
+      "pricePerKwh": 0.64,
+      "confirmedOn": "2026-10-13"
+    },
+    "miomi": {
+      "pricePerKwh": 0.65,
+      "confirmedOn": null
     }
   }
 }

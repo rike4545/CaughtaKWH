@@ -168,7 +168,13 @@ async function probeRoute({ label, parsed }, stations) {
         else if (site.validTeslaLocation || site.hasRealContent) {
           tally.usable++;
           if (extractNextData(html)) tally.priced++;
-        } else tally.other++;
+        } else {
+          tally.other++;
+          // Say what came back, so an unrecognized page can be told apart from a challenge page.
+          const title = /<title[^>]*>([^<]*)/i.exec(html)?.[1]?.trim().slice(0, 80) || 'none';
+          const text = html.replace(/<(script|style)[\s\S]*?<\/\1>|<[^>]+>/gi, ' ').replace(/\s+/g, ' ').trim().slice(0, 160);
+          console.log(`Unrecognized page: HTTP ${status}, ${html.length} chars, title "${title}", text "${text}", scripts ${(html.match(/<script/gi) || []).length}`);
+        }
       }
       if (DELAY_MS) await sleep(DELAY_MS);
     }
