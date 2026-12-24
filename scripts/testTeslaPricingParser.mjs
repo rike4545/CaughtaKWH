@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import { classifySiteContent, deriveSchedulePriceRange, extractNextData, inferAvailability, inferPrices, inferSiteDetails, stationCandidates } from './teslaSiteParser.mjs';
 
 const fixture = `
