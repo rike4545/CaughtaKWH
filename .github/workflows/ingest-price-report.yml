@@ -12,9 +12,6 @@ on:
 permissions:
   contents: write
   issues: write
-concurrency:
-  group: caughtakwh-data-writer
-  cancel-in-progress: false
 jobs:
   ingest:
     # For issue events, run only for issues made with the price-report form.
@@ -22,6 +19,11 @@ jobs:
       github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||
       (contains(github.event.issue.body, '### Station') && (github.event_name == 'issues' ||
       (github.event.comment.user.login == github.repository_owner && startsWith(github.event.comment.body, '/approve'))))
+    # On the job, not the workflow: a run skipped by the `if` above (any other issue comment)
+    # must not join this queue, where it could cancel a waiting data job.
+    concurrency:
+      group: caughtakwh-data-writer
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
