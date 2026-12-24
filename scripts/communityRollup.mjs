@@ -8,10 +8,6 @@
 //   data/needs-price.json     prioritized stations lacking a fresh price + prefill links
 //   data/stations-min.json    lightweight {id,name,city,state,url} index for site search
 //   CONTRIBUTORS.md           human-readable credits
-//
-// When run from the ingest workflow with ISSUE_AUTHOR set, it also writes a
-// personalized `thanks=` line to $GITHUB_OUTPUT so the success comment can tell
-// the contributor their running total and rank.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -141,19 +137,6 @@ async function main() {
   log('info', 'community rollup', {
     contributors: leaderboard.length, reports: leaderboard.reduce((n, r) => n + r.reports, 0), needs: needs.length,
   });
-
-  // ---- Personalized thank-you (only when triggered by an ingest) ----------
-  const author = process.env.ISSUE_AUTHOR;
-  const out = process.env.GITHUB_OUTPUT;
-  if (author && out) {
-    const me = leaderboard.find((r) => r.login === author);
-    let thanks = '';
-    if (me) {
-      const rankNote = me.rank <= 10 ? ` — **#${me.rank}** on the leaderboard 🏆` : '';
-      thanks = `That's **${me.reports}** report${me.reports === 1 ? '' : 's'} across **${me.stations}** station${me.stations === 1 ? '' : 's'}${rankNote}. Thank you for keeping the public pricing record honest! See all contributors in CONTRIBUTORS.md.`;
-    }
-    fs.appendFileSync(out, `thanks<<THX_EOF\n${thanks}\nTHX_EOF\n`);
-  }
 }
 
 main().catch((err) => {

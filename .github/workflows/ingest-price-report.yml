@@ -1,7 +1,11 @@
-name: Ingest community price report
+name: Ingest community price reports
 on:
   issues:
-    types: [opened, edited, reopened, labeled]
+    types: [opened, edited, reopened]
+  # Every run reads all open reports, so this sweep picks up any whose own run was cancelled or failed.
+  schedule:
+    - cron: "37 * * * *"
+  workflow_dispatch:
 permissions:
   contents: write
   issues: write
@@ -10,60 +14,58 @@ concurrency:
   cancel-in-progress: false
 jobs:
   ingest:
-    # Only run for issues created from the price-report form (it auto-applies this label).
-    if: contains(join(github.event.issue.labels.*.name, ','), 'price-report')
+    # For issue events, run only for issues made with the price-report form.
+    if: github.event_name != 'issues' || contains(github.event.issue.body, '### Station')
     runs-on: ubuntu-latest
-    env:
-      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:
           ref: main
-          persist-credentials: true
           fetch-depth: 0
 
       - uses: actions/setup-node@v6
         with:
           node-version: 24
 
-      - run: npm install --no-audit --no-fund
-
-      - name: Parse and ingest the report
+      # Issue text is only ever read by the scripts. Never put it in a `run:` line.
+      - name: Read open reports
         id: ingest
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
-          ISSUE_BODY: ${{ github.event.issue.body }}
-          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          PRICE_REPORT_RESULTS: ${{ runner.temp }}/price-reports.json
         run: npm run ingest:reports
 
       - name: Rebuild predictions, credits, and public data
-        id: rollup
-        if: steps.ingest.outputs.status == 'success'
-        env:
-          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
-        run: npm run predict && npm run validate:data && npm run community:rollup && npm run sync:public
+        if: steps.ingest.outputs.added > 0
+        run: |
+          npm ci --no-audit --no-fund
+          npm run predict
+          npm run validate:data
+          npm run community:rollup
+          npm run sync:public
 
       - name: Announce new and changed prices on Mastodon
-        if: steps.ingest.outputs.status == 'success'
+        if: steps.ingest.outputs.added > 0
         env:
           MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
           MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE || 'https://mastodon.social' }}
         run: npm run social:post
 
       - name: Commit data updates
-        if: steps.ingest.outputs.status == 'success'
+        if: steps.ingest.outputs.added > 0
         run: |
           set -euo pipefail
-          git config user.name "Bryan Carroll"
-          git config user.email "carrollbh@gmail.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data public/data CONTRIBUTORS.md
           if git diff --cached --quiet; then
             echo "No data changes to commit."
             exit 0
           fi
-          git commit -m "Add community price report for issue #${{ github.event.issue.number }}"
+          git commit -m "Add community price reports"
           for attempt in 1 2 3; do
-            git fetch origin main
             if git pull --rebase --autostash origin main && git push origin HEAD:main; then
               echo "Pushed."
               exit 0
@@ -74,20 +76,10 @@ jobs:
           echo "Unable to push after rebasing."
           exit 1
 
-      - name: Comment success and close
-        if: steps.ingest.outputs.status == 'success'
+      # Last on purpose: if anything above fails, the reports stay open for the next run.
+      - name: Reply to reports
+        if: steps.ingest.outputs.replies > 0
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          BODY="✅ ${{ steps.ingest.outputs.message }}"
-          THANKS="${{ steps.rollup.outputs.thanks }}"
-          if [ -n "$THANKS" ]; then BODY="$BODY"$'\n\n'"$THANKS"; fi
-          gh issue comment "${{ github.event.issue.number }}" --body "$BODY"
-          gh issue close "${{ github.event.issue.number }}" --reason completed
-
-      - name: Comment validation error
-        if: steps.ingest.outputs.status == 'error'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh issue comment "${{ github.event.issue.number }}" --body "⚠️ ${{ steps.ingest.outputs.message }}"
+          GITHUB_TOKEN: ${{ github.token }}
+          PRICE_REPORT_RESULTS: ${{ runner.temp }}/price-reports.json
+        run: node scripts/replyPriceReports.mjs
