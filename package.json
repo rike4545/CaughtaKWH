@@ -48,7 +48,7 @@
     "test:scrape-parser": "node scripts/testTeslaPricingParser.mjs",
     "test:scrape-syntax": "node --check scripts/scrapePrices.mjs",
     "import:nlr-afdc": "node scripts/importNlrAfDcStations.mjs",
-    "test:scrapling": "node --check scripts/scraplingClient.mjs && node --check scripts/proxyDoctor.mjs && node --check scripts/proxyPool.mjs && python3 -c \"import ast,pathlib; ast.parse(pathlib.Path('scripts/scraplingFetcher.py').read_text()); ast.parse(pathlib.Path('scripts/scraplingSpider.py').read_text())\" && python3 scripts/testScraplingToolkit.py"
+    "test:scrapling": "node --check scripts/scraplingClient.mjs && node --check scripts/proxyDoctor.mjs && node --check scripts/proxyPool.mjs && python3 -c \"import ast,pathlib; ast.parse(pathlib.Path('scripts/scraplingFetcher.py').read_text()); ast.parse(pathlib.Path('scripts/scraplingSpider.py').read_text())\" && python3 scripts/testScraplingToolkit.py && python3 scripts/testCloakFetcher.py"
   },
   "dependencies": {
     "@playwright/test": "^1.66.0",

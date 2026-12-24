@@ -42,10 +42,11 @@ or already blocked:
    proxy** and the run continues, instead of stopping. The breaker only trips
    once every candidate is exhausted.
 
-Scrapling is the only pricing transport. It reuses one HTTP session, receives
+Scrapling is the default pricing transport. It reuses one HTTP session, receives
 the current proxy on each request, and preserves the existing per-station
-cooldowns, rate-limit handling, and run-level circuit breaker. No browser
-fallback or challenge-solving mode is enabled.
+cooldowns, rate-limit handling, and run-level circuit breaker. There is no automatic
+browser fallback; see [CloakBrowser transport](#cloakbrowser-transport-opt-in) for the
+opt-in alternative.
 
 Block detection, per-station cooldowns (`BLOCK_COOLDOWN_*`), and the run-level
 circuit breaker all stay in effect regardless of the proxy. The run's
@@ -98,7 +99,35 @@ npm ci
 npm run scrape:proxy-test
 ```
 
-The pricing pipeline uses Scrapling's standard HTTP `FetcherSession` only. It does not enable stealth-browser mode, CAPTCHA solving, or challenge bypass. HTTP 403/429 responses remain access-control signals and trigger the existing cooldown/circuit-breaker behavior.
+By default the pricing pipeline uses Scrapling's standard HTTP `FetcherSession`. It does not enable stealth-browser mode, CAPTCHA solving, or challenge bypass. HTTP 403/429 responses remain access-control signals and trigger the existing cooldown/circuit-breaker behavior.
+
+## CloakBrowser transport (opt-in)
+
+[CloakBrowser](https://github.com/CloakHQ/CloakBrowser) is a patched Chromium that presents
+itself as an ordinary browser to bot detection. It is off unless `SCRAPE_TRANSPORT=cloakbrowser`.
+Turning it on is an operator decision: it works around automated-access controls, so check
+Tesla's terms first.
+
+- It does not change the IP. Tesla blocks by IP reputation, so expect to need a residential
+  `SCRAPE_PROXY` as well.
+- Cooldowns, the circuit breaker and `SCRAPE_DELAY_MS` apply unchanged. A 403/429 is still
+  recorded as blocked, and challenges are not solved.
+- Each run downloads a ~200 MB browser build, and pages use more proxy bandwidth than plain HTTP.
+
+| Variable | Purpose |
+| --- | --- |
+| `SCRAPE_TRANSPORT` | `scrapling` (default) or `cloakbrowser`. In Actions, a repository **variable**. |
+| `CLOAKBROWSER_LICENSE_KEY` | Required by CloakBrowser. In Actions, a repository **secret**. |
+| `CLOAKBROWSER_HEADLESS` | `false` to show the window; needs a display. Default `true`. |
+| `CLOAKBROWSER_TIMEOUT_SECONDS` | Page-load timeout. Default `45`. |
+
+Try it with **Actions → Proxy Doctor**, transport `cloakbrowser`, before setting the repository
+variable. Locally:
+
+```bash
+python3 -m pip install -r requirements-cloakbrowser.txt
+SCRAPE_TRANSPORT=cloakbrowser CLOAKBROWSER_LICENSE_KEY=... npm run scrape:proxy-test
+```
 
 ## Verifying
 

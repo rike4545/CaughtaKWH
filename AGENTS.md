@@ -109,7 +109,10 @@ The Swift file can't be compiled in the Linux agent sandbox; say so in PRs.
 The agents/scrapers make the pipeline resilient to *legitimate* breakage
 (transient errors, page-layout drift, data corruption). They intentionally do
 **not** try to defeat anti-bot or access-control measures beyond using a
-legitimate proxy. If a page returns a sustained challenge, report BLOCKED and
+legitimate proxy, with one owner-approved exception: the CloakBrowser transport,
+which is off unless `SCRAPE_TRANSPORT=cloakbrowser` (see `docs/scrape-proxy.md`).
+Don't enable it by default or add further evasion without the owner asking.
+With either transport, if a page returns a sustained challenge, report BLOCKED and
 stop — do not escalate an evasion arms race. This keeps a public, Tesla-adjacent
 project on defensible footing.
 

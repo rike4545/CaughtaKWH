@@ -23,7 +23,7 @@
 import path from 'node:path';
 import { fetch as undiciFetch, ProxyAgent } from 'undici';
 import { dataDir, readJson } from './lib.mjs';
-import { fetchWithScrapling, closeScraplingWorker } from './scraplingClient.mjs';
+import { fetchWithScrapling, closeScraplingWorker, transport } from './scraplingClient.mjs';
 import { gatherProxyCandidates, parseProxy } from './proxyPool.mjs';
 import { classifySiteContent, extractNextData, sleep } from './teslaSiteParser.mjs';
 
@@ -223,6 +223,7 @@ const parsedProxies = rawCandidates
   .map(raw => parseProxy(raw, { username: PROXY_USERNAME, password: PROXY_PASSWORD }))
   .filter(Boolean);
 
+console.log(`Transport: ${transport.label}`);
 console.log(`Probing ${sample.length} Supercharger page(s) per route (delay ${DELAY_MS}ms).`);
 console.log(`Configured proxy candidates: ${parsedProxies.length}` + (parsedProxies.length ? ` (${parsedProxies.map(p => p.host).join(', ')})` : ''));
 
