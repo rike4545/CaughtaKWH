@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { fetchWithScrapling, closeScraplingWorker } from './scraplingClient.mjs';
+import { fetchWithScrapling, closeScraplingWorker, transport } from './scraplingClient.mjs';
 import { ProxyAgent, setGlobalDispatcher } from 'undici';
 import { dataDir, readJson, writeJson, nowIso, stationHistoryPath } from './lib.mjs';
 import { validateCapturedPrices } from './pricingNeuralNetwork.mjs';
@@ -205,7 +205,7 @@ async function scrapeOne(station) {
   for (const candidate of candidates) {
     const { url, reason } = candidate;
 
-    // Scrapling HTTP fetch: Tesla's SSR pages embed pricing in __NEXT_DATA__ JSON.
+    // Fetch through the selected transport: Tesla's SSR pages embed pricing in __NEXT_DATA__ JSON.
     const fetched = await fetchHtml(url);
     const fetchSite = classifySiteContent({ html: fetched.html, status: fetched.status, finalUrl: fetched.finalUrl });
     const fetchSignal = fetchSite.contentSignal !== 'unknown'
@@ -270,7 +270,7 @@ async function scrapeOne(station) {
           timeOfDayPricing,
           priceEvidence: {
             source: '__NEXT_DATA__',
-            scraper: 'Scrapling',
+            scraper: transport.name,
             ...nextData,
             scheduleDerived: { member: memberSchedule, nonTesla: nonMemberSchedule }
           }
@@ -293,9 +293,8 @@ async function scrapeOne(station) {
     }
     attempts.push(fetchAttempt);
 
-    // Scrapling's standard HTTP fetcher is the sole transport. Tesla's public
-    // location pages are server-rendered; if a valid page has no public price
-    // evidence, preserve its diagnostics rather than launching a stealth browser.
+    // Tesla's public location pages are server-rendered; if a valid page has no public
+    // price evidence, preserve its diagnostics rather than refetching it another way.
     if (fetchSite.validTeslaLocation && !bestValid) {
       const prices = inferPrices('', fetched.html);
       const availability = inferAvailability(fetched.html, station);
@@ -605,8 +604,8 @@ await writeJson(path.join(dataDir, 'scrape-health.json'), {
   unusableStationIds,
   transport: {
     ...summarizeTransport(runAttempts),
-    scraper: 'Scrapling FetcherSession',
-    scraperVersion: '0.5',
+    scraper: transport.label,
+    scraperVersion: transport.version,
     fetchMaxAttempts: FETCH_MAX_ATTEMPTS,
     retryDelayMs: FETCH_RETRY_DELAY_MS,
     proxyConfigured: proxyCandidates.length > 0,

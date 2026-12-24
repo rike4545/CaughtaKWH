@@ -23,7 +23,7 @@
 import path from 'node:path';
 import { fetch as undiciFetch, ProxyAgent } from 'undici';
 import { dataDir, readJson } from './lib.mjs';
-import { fetchWithScrapling, closeScraplingWorker } from './scraplingClient.mjs';
+import { fetchWithScrapling, closeScraplingWorker, transport } from './scraplingClient.mjs';
 import { gatherProxyCandidates, parseProxy } from './proxyPool.mjs';
 import { classifySiteContent, extractNextData, sleep } from './teslaSiteParser.mjs';
 
@@ -168,7 +168,13 @@ async function probeRoute({ label, parsed }, stations) {
         else if (site.validTeslaLocation || site.hasRealContent) {
           tally.usable++;
           if (extractNextData(html)) tally.priced++;
-        } else tally.other++;
+        } else {
+          tally.other++;
+          // Say what came back, so an unrecognized page can be told apart from a challenge page.
+          const title = /<title[^>]*>([^<]*)/i.exec(html)?.[1]?.trim().slice(0, 80) || 'none';
+          const text = html.replace(/<(script|style)[\s\S]*?<\/\1>|<[^>]+>/gi, ' ').replace(/\s+/g, ' ').trim().slice(0, 160);
+          console.log(`Unrecognized page: HTTP ${status}, ${html.length} chars, title "${title}", text "${text}", scripts ${(html.match(/<script/gi) || []).length}`);
+        }
       }
       if (DELAY_MS) await sleep(DELAY_MS);
     }
@@ -223,6 +229,7 @@ const parsedProxies = rawCandidates
   .map(raw => parseProxy(raw, { username: PROXY_USERNAME, password: PROXY_PASSWORD }))
   .filter(Boolean);
 
+console.log(`Transport: ${transport.label}`);
 console.log(`Probing ${sample.length} Supercharger page(s) per route (delay ${DELAY_MS}ms).`);
 console.log(`Configured proxy candidates: ${parsedProxies.length}` + (parsedProxies.length ? ` (${parsedProxies.map(p => p.host).join(', ')})` : ''));
 

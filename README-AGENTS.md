@@ -79,3 +79,6 @@ try to defeat anti-bot or access-control measures. If a page returns a challenge
 or sustained block, the agents report it and stop rather than escalate an arms
 race. That keeps a public, Tesla-adjacent project on defensible footing and
 avoids ToS/legal exposure that would threaten the project itself.
+
+One owner-approved exception exists outside these agents: the opt-in CloakBrowser scrape
+transport (`SCRAPE_TRANSPORT=cloakbrowser`, off by default). See `docs/scrape-proxy.md`.

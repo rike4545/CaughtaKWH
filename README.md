@@ -342,7 +342,7 @@ GitHub Actions automatically:
 
 CaughtaKWH does **not** require a paid DCFC Tracker API subscription or a `DCFC_API_KEY` to run its scheduled refresh. The paid DCFC Tracker API importer is not called by the workflow. Do not add a paid API secret just to make scheduled updates work.
 
-The NLR / U.S. Department of Energy Alternative Fuels Data Center (AFDC) importer is an optional station-inventory and metadata supplement. It uses the NLR Developer Network API and publishes a separate `data/nlr-afdc-stations.json` snapshot, mirrored to `public/data/`. Configure the `NLR_API_KEY` Actions secret if you want this metadata feed; it is not a pricing feed and must not be presented as live price data.
+The NLR / U.S. Department of Energy Alternative Fuels Data Center (AFDC) importer is an optional station-inventory and metadata supplement. It uses the NLR Developer Network API and publishes a separate `data/nlr-afdc-stations.json` snapshot, mirrored to `public/data/`. Configure the `NLR_API_KEY` Actions secret if you want this metadata feed; where AFDC lists a price, the importer also writes `data/listed-prices.json`, which the dashboard shows as “listed, not live”. It is never used as an observed price or in predictions.
 
 For network-specific published pricing, use public network data only where it is genuinely accessible without a paid aggregator subscription. Keep the network's source label and source-update timestamp, preserve time-of-use rates when available, and state that a published rate reflects the last sync and may differ from the price charged at the charger. If a network does not expose a free, accessible public feed, mark that network's price unavailable rather than inventing a rate or requiring a paid key. The Tesla scraper and its existing historical price observations remain independent.
 
@@ -350,13 +350,13 @@ For network-specific published pricing, use public network data only where it is
 
 1. Obtain an NLR Developer Network API key.
 2. Add it as the GitHub Actions repository secret `NLR_API_KEY`.
-3. Run the scheduled refresh, or locally run:
+3. Run the **Listed Prices** workflow, or locally run:
 
 ```bash
-NLR_STATES=NY,NJ,CT npm run import:nlr-afdc
+npm run import:nlr-afdc   # set NLR_STATES=NY,NJ to limit it to some states
 ```
 
-The importer defaults to New York, New Jersey, and Connecticut. It saves the previous snapshot to `data/backups/nlr-afdc-stations-previous.json` and UTC-hour archives under `data/history/nlr-afdc-stations/`. It only matches existing CaughtaKWH stations and does not treat missing records as proof that a charger has closed.
+The importer covers every US state, DC and Puerto Rico. It saves the previous snapshot to `data/backups/nlr-afdc-stations-previous.json` and dated price lists under `data/history/listed-prices/`. It only matches existing CaughtaKWH stations and does not treat missing records as proof that a charger has closed.
 
 **Freshness:** preserve the source timestamp on each observation. CaughtaKWH's two-hour rule still applies before calling a price “current”; older prices should be labeled historical. Always advise drivers to verify the final rate in the charging network's official app or on the charger.
 
@@ -456,25 +456,26 @@ These backups are versioned by the repository's existing automated data commit w
 
 ## NLR / AFDC station metadata and backups
 
-CaughtaKWH can use the [NLR Alternative Fuel Stations API](https://developer.nlr.gov/docs/transportation/alt-fuel-stations-v1/) to cross-check Tesla station inventory and metadata for NY, NJ, and CT. The API supplies station location, network, status, connector types, reported charging-port counts, access details, and source update/confirmation dates. It is an inventory/metadata source—not a real-time Tesla pricing feed—and must not be used to manufacture or overwrite price observations.
+CaughtaKWH can use the [NLR Alternative Fuel Stations API](https://developer.nlr.gov/docs/transportation/alt-fuel-stations-v1/) to cross-check Tesla station inventory and metadata across the US. The API supplies station location, network, status, connector types, reported charging-port counts, access details, and source update/confirmation dates. It is an inventory/metadata source—not a real-time Tesla pricing feed—and must not be used to manufacture or overwrite price observations.
 
 ### Enable the feed
 
 1. Sign up for an API key through the [NLR Developer Network](https://developer.nlr.gov/docs/).
 2. Add a GitHub Actions repository secret named `NLR_API_KEY`.
-3. The scheduled refresh runs `npm run import:nlr-afdc` when that secret is configured. Without it, the optional step is skipped.
+3. The weekly **Listed Prices** workflow runs `npm run import:nlr-afdc`. It fails if the secret is missing.
 4. To run locally, set `NLR_API_KEY` in your shell and run:
 
 ```bash
-NLR_STATES=NY,NJ,CT npm run import:nlr-afdc
+npm run import:nlr-afdc   # set NLR_STATES=NY,NJ to limit it to some states
 ```
 
 ### Source safeguards and recovery
 
 - Writes a separately attributed `data/nlr-afdc-stations.json` snapshot and mirrors it through the existing public-data sync.
 - Before replacing a prior snapshot, saves it to `data/backups/nlr-afdc-stations-previous.json`.
-- Keeps one UTC-hour archive in `data/history/nlr-afdc-stations/` to make changes auditable without writing a new archive on every 15-minute run.
-- Matches records only to existing CaughtaKWH stations by normalized name or coordinates within 0.5 miles; it does not add unmatched stations or delete stations missing from a feed.
+- Writes only when something changed, and archives the price list by date in `data/history/listed-prices/`. (`data/history/nlr-afdc-stations/` holds older full-snapshot archives.)
+- Lists only plain “$X per kWh” prices at open sites; per-minute or free-text prices are skipped. AFDC does not say which Tesla rate applies.
+- Matches records only to existing CaughtaKWH stations one-to-one by nearest coordinates within 0.5 miles (by unique name if coordinates are missing); the import itself does not add or delete stations. New stations come from supercharge.info through `npm run discover:new`, which the weekly workflow runs first. It also corrects outdated Tesla links.
 - Fails closed on HTTP/auth/schema errors or zero matches so the last valid snapshot remains intact.
 - Preserves NLR/AFDC status codes and source dates as reported. A status or missing record is a signal to investigate, not automatic proof that a charger has closed.
 - Keeps the API key server-side; it is never written to the snapshot or frontend.

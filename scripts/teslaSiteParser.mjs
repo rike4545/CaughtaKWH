@@ -566,7 +566,9 @@ export function classifySiteContent({ bodyText = '', html = '', status = 0, fina
   // block when the page rendered no real Supercharger content (i.e. the challenge bootstrap page).
   const akamaiArtifacts = /_abck|ak_bmsc|akamai[\s\S]{0,400}?bot|please enable cookies|enable javascript.*cookies/i.test(rawHtml)
     || /ray id[:\s]+[a-f0-9]{10,}/i.test(normalized);
-  const akamaiChallenge = challengeText || (akamaiArtifacts && !hasRealContent);
+  // Akamai's interstitial comes back as HTTP 200 with little more than this footer and scripts.
+  const akamaiInterstitial = /powered and protected by/i.test(normalized);
+  const akamaiChallenge = challengeText || ((akamaiArtifacts || akamaiInterstitial) && !hasRealContent);
 
   const blocked = status === 403 || rateLimited || akamaiChallenge;
   const validTeslaLocation = status >= 200 && status < 300 && !pageNotFound && !blocked && superchargerUrl && locationContent;

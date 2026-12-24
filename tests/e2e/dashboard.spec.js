@@ -73,9 +73,16 @@ const history = [
   }
 ];
 
+// Lakewood has only a listed price; Lake Grove also has a recent observation, which must win.
+const listedPrices = { prices: {
+  lakewoodco: { pricePerKwh: 0.57, confirmedOn: '2026-10-13' },
+  lakegrovenysupercharger: { pricePerKwh: 0.99, confirmedOn: '2026-10-13' }
+} };
+
 async function mockData(page) {
   await page.route('**/data/stations.json*', route => route.fulfill({ json: stations }));
   await page.route('**/data/predictions.json*', route => route.fulfill({ json: predictions }));
+  await page.route('**/data/listed-prices.json*', route => route.fulfill({ json: listedPrices }));
   await page.route('**/data/dashboard-health.json*', route => route.fulfill({ json: { summary: {}, improvementQueue: [], refreshTargets: [], statePriorities: [] } }));
   await page.route('**/data/history/lakegrovenysupercharger.json*', route => route.fulfill({ json: history }));
   await page.route('**/data/history/smithtown.json*', route => route.fulfill({ json: [] }));
@@ -181,4 +188,21 @@ test('two chargers can be compared with session-cost estimates', async ({ page }
   await page.getByLabel('Energy needed this session').fill('20');
   await expect(page.locator('.comparisonCard').filter({ hasText: 'Lake Grove Supercharger' })).toContainText('$6.00');
   await expect(page.locator('.comparisonCard').filter({ hasText: 'Smithtown Supercharger' })).toContainText('$6.80');
+});
+
+test('Department of Energy prices are shown as listed, not live', async ({ page }) => {
+  const search = page.getByLabel('Search station, city, state, address, or station ID');
+  await search.fill('Lakewood');
+  const result = page.getByRole('button', { name: /Lakewood Supercharger/ });
+  await expect(result).toContainText('Listed $0.57');
+  await result.click();
+  const notice = page.getByRole('note', { name: 'Listed price, not live' });
+  await expect(notice).toContainText('Listed, not live: $0.57/kWh');
+  await expect(notice).toContainText('Oct 13, 2026');
+  await expect(page.locator('.priceMatrix')).not.toContainText('0.57');
+
+  await search.fill('Lake Grove');
+  await page.getByRole('button', { name: /Lake Grove Supercharger/ }).click();
+  await expect(page.locator('.priceMatrix').getByText('$0.30/kWh')).toBeVisible();
+  await expect(notice).toHaveCount(0);
 });

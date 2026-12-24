@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import { classifySiteContent, deriveSchedulePriceRange, extractNextData, inferAvailability, inferPrices, inferSiteDetails, stationCandidates } from './teslaSiteParser.mjs';
 
 const fixture = `
@@ -136,3 +137,8 @@ if (nonTeslaScheduleRange.min !== 0.52 || nonTeslaScheduleRange.max !== 0.68 || 
 }
 
 console.log('Tesla pricing parser regression passed.');
+
+// Akamai's HTTP 200 interstitial must count as a block so cooldowns and the circuit breaker apply.
+const interstitial = { status: 200, finalUrl: 'https://www.tesla.com/findus/location/supercharger/1' };
+assert.equal(classifySiteContent({ ...interstitial, html: '<body><script></script>Powered and protected by <a>Privacy</a></body>' }).blocked, true);
+assert.equal(classifySiteContent({ ...interstitial, html: '<body>Tesla Supercharger, 12 stalls. Powered and protected by Privacy</body>' }).blocked, false);

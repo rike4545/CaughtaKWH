@@ -1,0 +1,5 @@
+# Optional browser transport, used only when SCRAPE_TRANSPORT=cloakbrowser.
+# The Python package is used rather than the npm one because cloakbrowser@0.8.1 on npm
+# needs playwright-core <1.66, which conflicts with this repo's @playwright/test.
+# At runtime it needs CLOAKBROWSER_LICENSE_KEY and downloads a ~200 MB signed Chromium build.
+cloakbrowser==0.8.1

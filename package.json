@@ -9,6 +9,7 @@
     "build": "npm run sync:public && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "discover": "node scripts/discoverStations.mjs",
+    "discover:new": "DISCOVERY_ADD_ONLY=true node scripts/discoverStations.mjs",
     "scrape": "node scripts/scrapePrices.mjs",
     "scrape:crawl": "python3 scripts/scraplingSpider.py",
     "scrapling:help": "scrapling --help",
@@ -43,12 +44,13 @@
     "ingest:sheet": "node scripts/ingestSheet.mjs",
     "test:core": "node scripts/testCore.mjs",
     "test:station-search": "node scripts/testStationSearch.mjs",
-    "test": "npm run test:core && npm run test:station-search && npm run test:scrape-policy && npm run test:scrape-transport && npm run test:scrape-health && npm run test:scrape-parser && npm run test:scrape-syntax && npm run test:scrapling",
+    "test": "npm run test:core && npm run test:station-search && npm run test:scrape-policy && npm run test:scrape-transport && npm run test:scrape-health && npm run test:scrape-parser && npm run test:scrape-syntax && npm run test:afdc && npm run test:scrapling",
     "test:e2e": "playwright test",
     "test:scrape-parser": "node scripts/testTeslaPricingParser.mjs",
     "test:scrape-syntax": "node --check scripts/scrapePrices.mjs",
+    "test:afdc": "node scripts/testAfdcStations.mjs && node scripts/testNewStations.mjs",
     "import:nlr-afdc": "node scripts/importNlrAfDcStations.mjs",
-    "test:scrapling": "node --check scripts/scraplingClient.mjs && node --check scripts/proxyDoctor.mjs && node --check scripts/proxyPool.mjs && python3 -c \"import ast,pathlib; ast.parse(pathlib.Path('scripts/scraplingFetcher.py').read_text()); ast.parse(pathlib.Path('scripts/scraplingSpider.py').read_text())\" && python3 scripts/testScraplingToolkit.py"
+    "test:scrapling": "node --check scripts/scraplingClient.mjs && node --check scripts/proxyDoctor.mjs && node --check scripts/proxyPool.mjs && python3 -c \"import ast,pathlib; ast.parse(pathlib.Path('scripts/scraplingFetcher.py').read_text()); ast.parse(pathlib.Path('scripts/scraplingSpider.py').read_text())\" && python3 scripts/testScraplingToolkit.py && python3 scripts/testCloakFetcher.py"
   },
   "dependencies": {
     "@playwright/test": "^1.66.0",

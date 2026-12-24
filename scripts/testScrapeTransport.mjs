@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict';
 import { fetchHtmlWithRetry, isAccessControlStatus, isTransientStatus, summarizeTransport, transportSignal } from './scrapeTransport.mjs';
+import { resolveTransport } from './scraplingClient.mjs';
+
+for (const blank of [undefined, '', ' ']) assert.equal(resolveTransport(blank).name, 'Scrapling');
+assert.equal(resolveTransport(' CloakBrowser ').name, 'CloakBrowser');
+for (const bad of ['nope', 'constructor']) assert.throws(() => resolveTransport(bad), /Unknown SCRAPE_TRANSPORT/);
 
 assert.equal(isAccessControlStatus(403), true);
 assert.equal(isAccessControlStatus(429), true);

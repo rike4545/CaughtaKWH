@@ -88,6 +88,9 @@ escalating evasion arms race. This matches the deliberate boundary in
 `README-AGENTS.md` and keeps a public, Tesla-adjacent project on defensible
 footing.
 
+The owner has approved one opt-in exception, `SCRAPE_TRANSPORT=cloakbrowser`. Proxy Doctor
+prints the active transport; use it to compare the two. See `docs/scrape-proxy.md`.
+
 ## Related
 
 - `scripts/proxyDoctor.mjs` — the diagnostic this skill drives.
