@@ -48,9 +48,8 @@ jobs:
       SCRAPE_PROXY_USERNAME: ${{ secrets.SCRAPE_PROXY_USERNAME }}
       SCRAPE_PROXY_PASSWORD: ${{ secrets.SCRAPE_PROXY_PASSWORD }}
     steps:
+      # Tests the branch the run was started from, so transport changes can be checked before merging.
       - uses: actions/checkout@v7
-        with:
-          ref: main
       - uses: actions/setup-node@v6
         with:
           node-version: 24
