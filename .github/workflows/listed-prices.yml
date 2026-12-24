@@ -9,6 +9,7 @@ on:
     - cron: '23 10 * * 1'
 
 permissions:
+  actions: write
   contents: write
 
 concurrency:
@@ -50,3 +51,10 @@ jobs:
           done
           echo "Unable to push after rebasing."
           exit 1
+
+      # Don't wait for the Pages timer, which GitHub often delays by hours.
+      - name: Deploy the site
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

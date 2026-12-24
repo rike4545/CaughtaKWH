@@ -12,6 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: write
   contents: write
   issues: write   # doubtful prices are filed as issues for review
 
@@ -57,3 +58,12 @@ jobs:
             echo "push race, retry $i"; sleep 5
           done
           echo "Could not push after retries"; exit 1
+
+      # GitHub often delays this repo's timers by hours, and a push made with GITHUB_TOKEN
+      # doesn't start other workflows, so start the deploy here.
+      - name: Deploy the site
+        if: steps.sheet.outputs.status == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

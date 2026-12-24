@@ -10,6 +10,7 @@ on:
     - cron: "37 * * * *"
   workflow_dispatch:
 permissions:
+  actions: write
   contents: write
   issues: write
 jobs:
@@ -83,6 +84,15 @@ jobs:
           done
           echo "Unable to push after rebasing."
           exit 1
+
+      # GitHub often delays this repo's timers by hours, and a push made with GITHUB_TOKEN
+      # doesn't start other workflows, so start the deploy here.
+      - name: Deploy the site
+        if: steps.ingest.outputs.added > 0
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
 
       # Last on purpose: if anything above fails, the reports stay open for the next run.
       - name: Reply to reports
