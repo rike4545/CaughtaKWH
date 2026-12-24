@@ -11,3 +11,16 @@ export function stationsToAdd(existing, discovered) {
     return true;
   });
 }
+
+const teslaId = url => /\/findus\/location\/supercharger\/([^?#/]+)/i.exec(String(url || ''))?.[1] ?? null;
+
+// Existing stations whose Tesla location ID differs from supercharge.info's for the same site.
+// Only the link changes: station.id is what price history and saved favorites refer to.
+export function teslaUrlFixes(existing, discovered) {
+  const bySuperchargeId = new Map(discovered.filter(site => site.superchargeInfoId != null).map(site => [site.superchargeInfoId, site]));
+  return existing.flatMap(station => {
+    const url = bySuperchargeId.get(station.superchargeInfoId)?.url;
+    const current = teslaId(url);
+    return current && key(current) !== key(teslaId(station.url)) ? [{ id: station.id, url }] : [];
+  });
+}

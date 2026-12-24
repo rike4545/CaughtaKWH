@@ -1,13 +1,13 @@
 import { chromium } from '@playwright/test';
 import path from 'node:path';
 import { dataDir, readJson, writeJson, dedupeBy, nowIso } from './lib.mjs';
-import { stationsToAdd } from './newStations.mjs';
+import { stationsToAdd, teslaUrlFixes } from './newStations.mjs';
 
 const TESLA_LIST_URL = process.env.TESLA_SUPERCHARGER_LIST_URL || 'https://www.tesla.com/findus/list/superchargers/United%20States';
 const SUPERCHARGE_URL = process.env.SUPERCHARGE_INFO_URL || 'https://supercharge.info/service/supercharge/allSites';
 // Separate from MAX_STATIONS, which is the per-run scrape limit: sharing it silently cut discovery to 100 sites.
 const DISCOVERY_MAX_STATIONS = Number(process.env.DISCOVERY_MAX_STATIONS || 10000);
-// Append stations we don't have yet and leave existing records untouched. Skips the Tesla list page.
+// Append stations we don't have yet and correct outdated Tesla links, nothing else. Skips the Tesla list page.
 const ADD_ONLY = ['1', 'true', 'yes'].includes(String(process.env.DISCOVERY_ADD_ONLY || '').toLowerCase());
 const COUNTRY_NAMES = new Map([
   ['us', 'United States'],
@@ -182,6 +182,9 @@ const keepExisting = existing.filter(station => DISCOVERY_COUNTRIES.includes(Str
 const byId = new Map(keepExisting.map(station => [station.id, station]));
 const additions = stationsToAdd(keepExisting, discovered);
 for (const station of ADD_ONLY ? additions : discovered) byId.set(station.id, mergeStation(byId.get(station.id) || {}, station));
+const urlFixes = ADD_ONLY ? teslaUrlFixes(keepExisting, discovered) : [];
+for (const { id, url } of urlFixes) byId.set(id, { ...byId.get(id), url });
+if (urlFixes.length) console.log(`Corrected Tesla links: ${urlFixes.map(fix => fix.id).join(', ')}.`);
 const merged = [...byId.values()].sort((a, b) => String(a.name).localeCompare(String(b.name)));
 await writeJson(path.join(dataDir, 'stations.json'), merged);
 console.log(`Discovered ${discovered.length}; added ${additions.length}; stored ${merged.length} stations.`);

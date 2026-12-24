@@ -22,7 +22,7 @@ npm run test:e2e    # Playwright; needs browsers installed
 Expected: every test script exits 0 and the build succeeds; same steps as `ci.yml`. Scrape and data-refresh scripts hit live sites — don't run them as a routine check.
 
 ## Open questions / deferred
-- `npm run discover:new` appends newly opened stations without touching existing records; the weekly Listed Prices workflow runs it.
+- `npm run discover:new` appends newly opened stations and corrects outdated Tesla links; the weekly Listed Prices workflow runs it.
 - CloakBrowser tested 2026-12-24: all 4 reachable configured proxies were blocked by Tesla; 4 others did not connect.
 - Price refresh, data update, self-heal and Pages workflows are manually disabled (last refresh failed 2026-11-11).
 - Issues #12 (drift detector), #13 (weekly backlog), #14 and #60 (self-heal needs attention).
