@@ -2,6 +2,9 @@ name: Ingest community price reports
 on:
   issues:
     types: [opened, edited, reopened]
+  # The repository owner publishes a held price by commenting /approve.
+  issue_comment:
+    types: [created]
   # Every run reads all open reports, so this sweep picks up any whose own run was cancelled or failed.
   schedule:
     - cron: "37 * * * *"
@@ -15,7 +18,10 @@ concurrency:
 jobs:
   ingest:
     # For issue events, run only for issues made with the price-report form.
-    if: github.event_name != 'issues' || contains(github.event.issue.body, '### Station')
+    if: >-
+      github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||
+      (contains(github.event.issue.body, '### Station') && (github.event_name == 'issues' ||
+      (github.event.comment.user.login == github.repository_owner && startsWith(github.event.comment.body, '/approve'))))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { evaluateReport, isPriceReport, mergeObservation, rejectionMarker } from './priceReports.mjs';
+import { evaluateReport, formReportIssue, isPriceReport, mergeObservation, replyMarker, reviewState } from './priceReports.mjs';
 
 const now = Date.parse('2026-12-24T20:00:00Z');
 const stations = [
@@ -68,5 +68,22 @@ const edited = evaluateReport(report({ 'Tesla / member price ($/kWh)': '0.45' })
 const merged = mergeObservation(mergeObservation([{ capturedAt: '2026-06-16T00:00:00Z', memberPricePerKwh: 0.43 }], first), edited);
 assert.deepEqual(merged.map(row => row.memberPricePerKwh), [0.43, 0.45]);
 
-assert.notEqual(rejectionMarker('a'), rejectionMarker('b'));
+// Only the owner's /approve, after the bot's reply to this exact text, releases a held report.
+const bot = { user: { login: 'github-actions[bot]' }, body: `held ${replyMarker('a')}` };
+const say = (login, body = '/approve') => ({ user: { login }, body });
+const approved = (body, comments) => reviewState(body, comments, 'owner').approved;
+assert.equal(approved('a', [bot, say('Owner')]), true);
+assert.equal(approved('a', [bot, say('driver')]), false);
+assert.equal(approved('a', [bot, say('owner', 'do not /approve')]), false);
+assert.equal(approved('a', [say('owner'), bot]), false);
+assert.equal(approved('edited', [bot, say('owner')]), false);
+assert.equal(reviewState('a', [say('driver', replyMarker('a'))], 'owner').replied, false);
+
+// A Google Form price survives the round trip through an issue.
+const filed = { ...formReportIssue({ ...first, congestionFeePerMinuteMax: 0.5, capturedAt: '2026-12-22T10:00:00.000Z' }, 'row'), number: 9, created_at: '2026-12-24T18:40:00Z', user: { login: 'github-actions[bot]' } };
+assert.equal(isPriceReport(filed), true);
+const back = evaluateReport(filed, stations, now).observation;
+assert.deepEqual([back.memberPricePerKwh, back.nonMemberPricePerKwh, back.congestionFeePerMinuteMax, back.capturedAt, back.source, back.reportedBy],
+  [0.43, null, 0.5, '2026-12-22T10:00:00.000Z', 'community_form', 'anonymous (Google Form)']);
+
 console.log('Price report tests passed.');

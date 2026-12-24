@@ -1,6 +1,7 @@
 // Pure helpers for community price reports (GitHub issues made with the price-report form).
 import { createHash } from 'node:crypto';
 
+const BOT = 'github-actions[bot]';
 const DAY_MS = 86400000;
 const PRICE_RANGE = { min: 0.05, max: 2.5 };
 const CONGESTION_RANGE = { min: 0.01, max: 5 };
@@ -11,9 +12,10 @@ export function isPriceReport(issue) {
   return !issue?.pull_request && /^### Station\s*$/m.test(body) && /^### .*price \(\$\/kWh\)\s*$/im.test(body);
 }
 
-// Marks a rejection reply, so the same unedited report isn't answered again on every sweep.
-export function rejectionMarker(body) {
-  return `<!-- price-report-rejected:${createHash('sha256').update(String(body || '')).digest('hex').slice(0, 16)} -->`;
+// Ties a reply to the exact text it answered, so an unedited report isn't answered again on every
+// sweep and an approval can't carry over to a later edit.
+export function replyMarker(body) {
+  return `<!-- price-report-reply:${createHash('sha256').update(String(body || '')).digest('hex').slice(0, 16)} -->`;
 }
 
 // Issue forms render each field as "### Label\n\n<value>", empty = "_No response_".
@@ -68,6 +70,34 @@ function observationTime(observedAt, createdAt, now) {
 
 const describe = (label, price, peak) => price == null ? null
   : `${label} **$${price.toFixed(2)}/kWh**${peak != null ? ` → $${peak.toFixed(2)} peak` : ''}`;
+
+// What the bot and the maintainer have said about this exact report text.
+export function reviewState(body, comments, owner) {
+  const marker = replyMarker(body);
+  const reply = comments.findIndex(comment => comment.user?.login === BOT && comment.body?.includes(marker));
+  const approved = reply >= 0 && comments.slice(reply + 1)
+    .some(comment => comment.user?.login?.toLowerCase() === owner?.toLowerCase() && /^\/approve\s*$/i.test(comment.body || ''));
+  return { replied: reply >= 0, approved };
+}
+
+// A doubtful Google Form price becomes an issue in the same format, so it is held and approved the same way.
+export function formReportIssue(observation, key) {
+  const fields = {
+    Station: observation.stationId,
+    'Tesla / member price ($/kWh)': observation.memberPricePerKwh,
+    'Non-Tesla price ($/kWh)': observation.nonMemberPricePerKwh,
+    'Congestion fee ($/min)': observation.congestionFeePerMinuteMax,
+    'When did you see this? (YYYY-MM-DD)': observation.capturedAt,
+  };
+  return {
+    title: `Price report: ${observation.stationId} (Google Form)`,
+    body: `${Object.entries(fields).map(([label, value]) => `### ${label}\n\n${value ?? '_No response_'}`).join('\n\n')}\n\n### Notes\n\nSent through the Google Form.\n\n${formMarker(key)}`,
+  };
+}
+
+export function formMarker(key) {
+  return `<!-- google-form-row:${createHash('sha256').update(key).digest('hex').slice(0, 16)} -->`;
+}
 
 // Returns { status: 'success', station, observation, message } or { status: 'error', message }.
 export function evaluateReport(issue, stations, now = Date.now()) {
@@ -125,8 +155,8 @@ export function evaluateReport(issue, stations, now = Date.now()) {
       utilizationPct: null,
       availabilityLabel: null,
       currency: 'USD',
-      source: 'community_report',
-      reportedBy: issue.user?.login || 'community',
+      source: issue.user?.login === BOT ? 'community_form' : 'community_report',
+      reportedBy: issue.user?.login === BOT ? 'anonymous (Google Form)' : issue.user?.login || 'community',
       reportIssue: issue.number,
       url: station.url || null,
     },

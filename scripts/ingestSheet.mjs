@@ -13,8 +13,9 @@
  *
  * Safety: every row is validated with the same bounds as the GitHub ingester,
  * rows are de-duplicated by content + a stored cursor, and accepted rows are
- * tagged source:'community_form'. Anonymous = higher spam risk, so we validate
- * hard and let the existing communityQA agent flag outliers downstream.
+ * tagged source:'community_form'. Each price is then reviewed (priceReview.mjs):
+ * a doubtful one is filed as a price-report issue for the maintainer to approve,
+ * not published.
  *
  * This script only READS a public CSV and writes to the repo's own history. It
  * does not expose any endpoint or hold any third-party credential.
@@ -22,6 +23,9 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { github, githubPages } from './githubIssues.mjs';
+import { formMarker, formReportIssue } from './priceReports.mjs';
+import { createPriceReviewer } from './priceReview.mjs';
 import { dataDir, readJson, writeJson, nowIso, stationHistoryPath } from './lib.mjs';
 
 const STATE_FILE = path.join(dataDir, 'sheet-ingest-state.json');
@@ -29,6 +33,7 @@ const STATIONS_FILE = path.join(dataDir, 'stations.json');
 const SHEET_URL = process.env.SHEET_CSV_URL || '';
 const LOCAL_CSV = process.env.SHEET_CSV_FILE || ''; // for local testing only
 const MAX_ROWS_PER_RUN = 500;
+const MAX_HELD_PER_RUN = 10; // limits how many issues a burst of junk rows can open
 
 function emit(status, message) {
   const out = process.env.GITHUB_OUTPUT;
@@ -135,15 +140,20 @@ async function main() {
   const state = await readJson(STATE_FILE, { lastTimestamp: null, seen: [] });
   const seen = new Set(state.seen || []);
 
-  let added = 0, skipped = 0, invalid = 0, unresolved = 0;
+  const { prices: listedPrices = {} } = await readJson(path.join(dataDir, 'listed-prices.json'), {});
+  const review = createPriceReviewer({ stations, listedPrices });
+  let filed = null; // existing issues, read only if a row needs holding
+
+  let added = 0, held = 0, processed = 0, skipped = 0, invalid = 0, unresolved = 0;
   const touched = new Map(); // stationId -> history array
   let maxTs = state.lastTimestamp ? Date.parse(state.lastTimestamp) : 0;
   const reasons = [];
 
-  for (const o of objects.slice(0, MAX_ROWS_PER_RUN)) {
+  for (const o of objects) {
     const m = mapRow(o);
     const h = rowHash(m);
     if (seen.has(h)) { skipped++; continue; }
+    if (++processed > MAX_ROWS_PER_RUN) break;
 
     const station = resolveStation(stations, m.station);
     if (!station) { unresolved++; seen.add(h); continue; }
@@ -197,8 +207,19 @@ async function main() {
     };
 
     const file = stationHistoryPath(station.id);
-    let hist = touched.get(station.id);
-    if (!hist) { hist = await readJson(file, []); touched.set(station.id, hist); }
+    const hist = touched.get(station.id) || await readJson(file, []);
+    if (review(observation, station, hist).length) {
+      if (held >= MAX_HELD_PER_RUN) continue; // left unseen, so the next run picks it up
+      if (!LOCAL_CSV) {
+        filed ??= await githubPages('/issues?state=all');
+        if (!filed.some(issue => issue.user?.login === 'github-actions[bot]' && issue.body?.includes(formMarker(h)))) {
+          await github('/issues', { method: 'POST', body: formReportIssue(observation, h) });
+        }
+      }
+      held++; seen.add(h);
+      continue;
+    }
+    touched.set(station.id, hist);
     const keyOf = x => `${x.capturedAt}-${x.memberPricePerKwh}-${x.nonMemberPricePerKwh}-${x.congestionFeePerMinuteMax}`;
     if (!hist.some(x => keyOf(x) === keyOf(observation))) { hist.push(observation); added++; }
 
@@ -222,8 +243,8 @@ async function main() {
     seen: [...seen].slice(-5000),
   });
 
-  const summary = `Sheet ingest: +${added} new observation(s), ${skipped} already seen, ${invalid} invalid, ${unresolved} unmatched station(s).`;
-  emit(added > 0 ? 'success' : 'noop', summary + (reasons.length ? ` First issues: ${reasons.slice(0, 3).join(' | ')}` : ''));
+  const summary = `Sheet ingest: +${added} new observation(s), ${held} held for review, ${skipped} already seen, ${invalid} invalid, ${unresolved} unmatched station(s).`;
+  emit(added + held > 0 ? 'success' : 'noop', summary + (reasons.length ? ` First issues: ${reasons.slice(0, 3).join(' | ')}` : ''));
 }
 
 main().catch(err => { emit('error', String(err && err.stack ? err.stack : err)); process.exit(0); });

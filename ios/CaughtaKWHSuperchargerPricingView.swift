@@ -1039,7 +1039,7 @@ private struct TransparencyTab: View {
                             Mascot(mood: .happy, size: 44)
                             SectionHeader(eyebrow: "Help grow the record", title: "Saw a price? Report it.")
                         }
-                        Text("Include the station, the Tesla/member price, the non-Tesla price if shown, the date and time, and where you saw it. Reports are checked automatically before being added. They are public GitHub issues, credited to your GitHub username.")
+                        Text("Include the station, the Tesla/member price, the non-Tesla price if shown, the date and time, and where you saw it. Reports are checked automatically before being added, and unusual ones are held for review. They are public GitHub issues, credited to your GitHub username.")
                             .font(.callout).foregroundStyle(Theme.muted)
                         Link("Submit a price observation", destination: reportURL).font(.callout.weight(.bold)).tint(Theme.brand)
                     }

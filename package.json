@@ -31,7 +31,7 @@
     "scrape:proxy-test": "node scripts/proxyDoctor.mjs",
     "rotation:today": "node scripts/rotationSchedule.mjs",
     "enrich:superchargeinfo": "node scripts/enrichFromSuperchargeInfo.mjs",
-    "test:price-reports": "node scripts/testPriceReports.mjs",
+    "test:price-reports": "node scripts/testPriceReports.mjs && node scripts/testPriceReview.mjs",
     "ingest:reports": "node scripts/ingestPriceReports.mjs",
     "social:post": "node scripts/socialBot.mjs",
     "social:summary": "node scripts/socialSummary.mjs",

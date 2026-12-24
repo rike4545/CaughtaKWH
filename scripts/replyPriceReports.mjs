@@ -8,8 +8,8 @@ const results = JSON.parse(await fs.readFile(process.env.PRICE_REPORT_RESULTS, '
 const { leaderboard = [] } = await readJson(path.join(dataDir, 'contributors.json'), {});
 
 for (const { number, status, message, marker, author, closed } of results) {
-  if (status === 'error') {
-    await github(`/issues/${number}/comments`, { method: 'POST', body: { body: `⚠️ ${message}\n\n${marker}` } });
+  if (status !== 'success') {
+    await github(`/issues/${number}/comments`, { method: 'POST', body: { body: `${status === 'held' ? '🔎' : '⚠️'} ${message}\n\n${marker}` } });
     continue;
   }
   const me = leaderboard.find(row => row.login === author);
