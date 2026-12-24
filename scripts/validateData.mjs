@@ -7,6 +7,7 @@ const neuralModel = await readJson(path.join(dataDir, 'pricing-neural-model.json
 const neuralReview = await readJson(path.join(dataDir, 'pricing-neural-review.json'), null);
 const lakeGrovePilot = await readJson(path.join(dataDir, 'pilot-lake-grove.json'), null);
 const scrapeHealth = await readJson(path.join(dataDir, 'scrape-health.json'), null);
+const listedPrices = await readJson(path.join(dataDir, 'listed-prices.json'), null);
 
 if (!Array.isArray(stations)) throw new Error('stations.json must be an array');
 if (!Array.isArray(predictions)) throw new Error('predictions.json must be an array');
@@ -29,6 +30,12 @@ if (scrapeHealth) {
 
 for (const s of stations) {
   if (!s.id || !s.name) throw new Error(`Invalid station: ${JSON.stringify(s)}`);
+}
+
+if (listedPrices) {
+  for (const [id, listed] of Object.entries(listedPrices.prices)) {
+    if (!(listed.pricePerKwh >= 0.05 && listed.pricePerKwh <= 2)) throw new Error(`Implausible listed price for station ${id}`);
+  }
 }
 
 const withTeslaUrl = stations.filter(s => typeof s.url === 'string' && s.url.includes('tesla.com/findus/location/supercharger')).length;

@@ -15,6 +15,7 @@ const PriceHistoryChart = lazy(() => import('./components/ChargeCharts.jsx').the
 import { Card, ChartTooltip, EmptyState, Stat } from './components/ui.jsx';
 import { ChargeCostCalculator, PriceMatrix } from './components/ChargeCostCalculator.jsx';
 import { PriceTruthNotice, manualCheckFromCurrentData, priceState, stationCountText, statusText, usableHistoryState } from './components/pricingState.jsx';
+import { ListedPriceNotice } from './components/ListedPrice.jsx';
 import { StationComparison } from './components/StationComparison.jsx';
 import { ageText, cents, coords, distance, freshnessLabel, money, percent, shortDate, signedCents, slotLabel, titleCase } from './utils/formatters.js';
 import './styles.css';
@@ -73,6 +74,9 @@ function App() {
   const { data: stations, fetchedAt: stationsFetchedAt } = useJson('./data/stations.json', []);
   const { data: predictions, fetchedAt: predictionsFetchedAt } = useJson('./data/predictions.json', []);
   const { data: dashboardHealth } = useJson('./data/dashboard-health.json', null);
+  const { data: listedPriceData } = useJson('./data/listed-prices.json', null);
+  const listedPrices = listedPriceData?.prices || {};
+  const listedCount = Object.keys(listedPrices).length;
   const [query, setQuery] = useState('');
   const [stateFilter, setStateFilter] = useState('All');
   const [rateType, setRateType] = useState('member');
@@ -360,7 +364,7 @@ function App() {
                 <div className="liveRate m"><span className="liveRateLbl"><span className="liveSw" aria-hidden="true"/>Tesla / member</span><div className="liveBig">{fresh && member?.latestObservedPrice != null ? money(member.latestObservedPrice) : '—'}<small>/kWh</small></div></div>
                 <div className="liveRate n"><span className="liveRateLbl"><span className="liveSw" aria-hidden="true"/>Non-Tesla</span><div className="liveBig">{fresh && non?.latestObservedPrice != null ? money(non.latestObservedPrice) : '—'}<small>/kWh</small></div>{spread != null && <div className="liveSub">{spread}% more than member</div>}</div>
               </div>
-              {yourStation && member?.latestObservedPrice == null && <p className="liveEmptyNote">No public price captured here yet. Open it to run a live check or report what you paid.</p>}
+              {yourStation && member?.latestObservedPrice == null && <p className="liveEmptyNote">No public price captured here yet.{listedPrices[st.id] ? ` Listed, not live: ${money(listedPrices[st.id].pricePerKwh)}/kWh (US Department of Energy).` : ''} Open it to run a live check or report what you paid.</p>}
               <button className="liveCardCta" onClick={() => { setSelectedId(st.id); setTimeout(() => detailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); }}>See this charger<ArrowRight size={15}/></button>
             </aside>;
           })()}
@@ -377,7 +381,7 @@ function App() {
     {(isTesla || activeView === 'chargers') && <>
       {!isTesla && <section className="statsGrid">
         <Stat icon={<MapPin/>} label="US Supercharger stations" value={stations.length.toLocaleString()} note={`${coverage.coordsPct}% with coordinates`} />
-        <Stat icon={<EyeOff/>} label="Stations with no public price on record" value={`${darkPct}%`} note={`${darkStations.toLocaleString()} of ${stations.length.toLocaleString()} have no captured public price`} />
+        <Stat icon={<EyeOff/>} label="Stations with no public price on record" value={`${darkPct}%`} note={`${darkStations.toLocaleString()} of ${stations.length.toLocaleString()} have no captured public price${listedCount ? `; ${listedCount.toLocaleString()} have a listed, not live, price` : ''}`} />
         <Stat icon={<Clock3/>} label="Prices captured" value={pricedStations} note={currentStations ? `${currentStations} current (under 2 hr)` : 'none current'} />
         <Stat icon={<TrendingDown/>} label="Lowest captured price" value={cheapest ? money(cheapest.expectedPrice) : '—'} note={cheapest?.stationId || 'no current prices'} />
       </section>}
@@ -404,7 +408,7 @@ function App() {
           const pred = predictions.find(p => p.stationId === station.id && p.membershipType === 'member');
           const hasFresh = pred && isCurrentPrediction(pred);
           return <button key={station.id} className={station.id === selected?.id ? 'active' : ''} onClick={() => { setSelectedId(station.id); setTimeout(() => detailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); }}>
-            <div className="stationRow"><strong>{station.name}</strong>{hasFresh && pred.latestObservedPrice != null && <em className="stationPrice">{money(pred.latestObservedPrice)}</em>}</div>
+            <div className="stationRow"><strong>{station.name}</strong>{hasFresh && pred.latestObservedPrice != null && <em className="stationPrice">{money(pred.latestObservedPrice)}</em>}{!hasFresh && listedPrices[station.id] && <em className="stationPrice listed">Listed {money(listedPrices[station.id].pricePerKwh)}</em>}</div>
             <span>{station.distanceMiles !== undefined ? `${distance(station.distanceMiles)} • ` : ''}{station.address || [station.city, station.state].filter(Boolean).join(', ') || station.id}</span>
           </button>;
         })}</div>
@@ -412,6 +416,7 @@ function App() {
 
       <div className="content" ref={detailRef}>
         <PriceTruthNotice selected={selected} prediction={prediction} />
+        {!pricingFresh && <ListedPriceNotice listed={listedPrices[selected?.id]} />}
         <Card>
           <div className="sectionTitle stationTitle"><div><p>Selected charger</p><h2>{selected?.name || 'Pick a charger'}</h2></div>{selected?.url && <a className="teslaPageLink" href={selected.url} target="_blank" rel="noreferrer">Open Tesla page <ArrowRight size={14}/></a>}</div>
           <p className="muted">{selected?.address || 'We do not have the street address for this one yet.'}</p>

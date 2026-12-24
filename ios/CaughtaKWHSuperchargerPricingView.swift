@@ -116,6 +116,14 @@ struct CaughtaKWHPrediction: Identifiable, Codable, Hashable {
     }
 }
 
+/// Price listed by the US Department of Energy directory. Not live, and never treated as an observation.
+struct CaughtaKWHListedPrice: Codable, Hashable {
+    let pricePerKwh: Double
+    let confirmedOn: String?
+}
+
+private struct CaughtaKWHListedPrices: Decodable { let prices: [String: CaughtaKWHListedPrice] }
+
 struct CaughtaKWHHistoryObservation: Identifiable, Codable, Hashable {
     var id: String { "\(stationId)-\(capturedAt?.timeIntervalSince1970 ?? 0)" }
     let stationId: String
@@ -203,6 +211,7 @@ final class LocationProvider: NSObject, ObservableObject, CLLocationManagerDeleg
 final class CaughtaKWHStationPricingStore: ObservableObject {
     @Published var stations: [CaughtaKWHStation] = []
     @Published var predictions: [CaughtaKWHPrediction] = []
+    @Published var listedPrices: [String: CaughtaKWHListedPrice] = [:]
     @Published var history: [CaughtaKWHHistoryObservation] = []
     @Published var selectedStationID: String = "LakeGroveNYsupercharger"
     @Published var rateType: RateType = .member
@@ -332,6 +341,8 @@ final class CaughtaKWHStationPricingStore: ObservableObject {
             async let predictionRows: [CaughtaKWHPrediction] = fetch("predictions.json")
             stations = try await stationRows
             predictions = try await predictionRows
+            // Optional extra: a missing file must not fail the whole load.
+            if let listed: CaughtaKWHListedPrices = try? await fetch("listed-prices.json") { listedPrices = listed.prices }
             if station(selectedStationID) == nil, let first = stations.first { selectedStationID = first.id }
             await loadHistoryForSelectedStation()
         } catch {
@@ -534,6 +545,7 @@ private struct WarningCard: View {
 private struct StationRow: View {
     let station: CaughtaKWHStation
     let price: Double?
+    var listed: Double? = nil
     let miles: Double?
     var body: some View {
         HStack(alignment: .firstTextBaseline) {
@@ -544,7 +556,11 @@ private struct StationRow: View {
                     .font(.caption).foregroundStyle(Theme.muted).lineLimit(1)
             }
             Spacer()
-            if let price { Text(currency(price)).font(.subheadline.weight(.heavy)).foregroundStyle(Theme.sage).monospacedDigit() }
+            if let price {
+                Text(currency(price)).font(.subheadline.weight(.heavy)).foregroundStyle(Theme.sage).monospacedDigit()
+            } else if let listed {
+                Text("Listed \(currency(listed))").font(.subheadline).foregroundStyle(Theme.muted).monospacedDigit()
+            }
         }
         .padding(.vertical, 6)
     }
@@ -676,6 +692,7 @@ private struct ChargersTab: View {
                 Button { store.select(station.id) } label: {
                     StationRow(station: station,
                                price: (prediction?.isCurrent == true) ? prediction?.latestObservedPrice : nil,
+                               listed: store.listedPrices[station.id]?.pricePerKwh,
                                miles: store.distanceMiles(to: station))
                 }
                 Divider().overlay(Theme.line)
@@ -699,6 +716,7 @@ private struct StationDetail: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             truthCard
+            if prediction?.isCurrent != true, let listed = store.listedPrices[station.id] { listedCard(listed) }
             headerCard
             priceMatrix
             insights
@@ -751,6 +769,15 @@ private struct StationDetail: View {
             return .init(title: "No price on the public page yet", message: "Last checked \(shortDate(station.lastScrapedAt)). The live rate may only be visible in the Tesla app or inside the car.", mood: .thirsty, good: false)
         }
         return .init(title: "We have not checked this one yet", message: "Until the scraper gets a clean look at this station, use Tesla for the live price.", mood: .searching, good: false)
+    }
+
+    private func listedCard(_ listed: CaughtaKWHListedPrice) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Listed, not live: \(currency(listed.pricePerKwh))/kWh").font(.headline).foregroundStyle(Theme.ink)
+            Text("From the US Department of Energy station directory, \(listed.confirmedOn.map { "last confirmed \($0)" } ?? "with no confirmation date"). It does not say whether this is the member or non-Tesla rate. Check Tesla for the price before you charge.")
+                .font(.callout).foregroundStyle(Theme.muted)
+        }
+        .cardStyle()
     }
 
     private var truthCard: some View {

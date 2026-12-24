@@ -717,3 +717,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .viewTabs .tabText strong { font-size: 10px !important; letter-spacing: 0 !important; }
   .viewTabs button { padding: 0 2px !important; }
 }
+
+/* Listed (Department of Energy) prices: deliberately neutral so they never read as an observed price. */
+.stationList .stationPrice.listed { color: var(--muted); background: transparent !important; font-weight: 500; }
+.listedNotice { display: flex; gap: 12px; align-items: flex-start; padding: 16px 20px; border: 1px dashed var(--line); border-radius: 16px; background: var(--card); color: var(--muted); }
+.listedNotice svg { flex: 0 0 auto; margin-top: 2px; }
+.listedNotice strong { color: var(--text); font-variant-numeric: tabular-nums; }
+.listedNotice p { margin: 4px 0 0; color: var(--muted); }
+.listedNotice a { color: inherit; text-decoration: underline; }

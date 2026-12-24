@@ -9,6 +9,7 @@ Keep it under ~40 lines. Update it at the end of every working session. This rep
 ## Decisions locked
 - Working notes live in `AGENTS.md` (commands, gotchas, scrape scope).
 - Scrape transport: Scrapling HTTP by default; CloakBrowser is opt-in via `SCRAPE_TRANSPORT` (`docs/scrape-proxy.md`).
+- Department of Energy (AFDC) prices are “listed, not live”: never mixed into observations, estimates or predictions.
 - Data refresh, self-heal and social posts run on scheduled workflows.
 
 ## Verify (run before calling anything done)
@@ -21,6 +22,7 @@ npm run test:e2e    # Playwright; needs browsers installed
 Expected: every test script exits 0 and the build succeeds; same steps as `ci.yml`. Scrape and data-refresh scripts hit live sites — don't run them as a routine check.
 
 ## Open questions / deferred
+- ~240 AFDC sites with a listed price (all opened in 2026) are missing from `stations.json`; the importer does not add stations.
 - CloakBrowser is untested against Tesla: needs `CLOAKBROWSER_LICENSE_KEY` and probably a residential `SCRAPE_PROXY`.
 - Price refresh, data update, self-heal and Pages workflows are manually disabled (last refresh failed 2026-11-11).
 - Issues #12 (drift detector), #13 (weekly backlog), #14 and #60 (self-heal needs attention).

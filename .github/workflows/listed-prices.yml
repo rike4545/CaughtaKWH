@@ -1,0 +1,48 @@
+name: Listed Prices (US Department of Energy)
+
+# Weekly AFDC import for all US states. Kept apart from the Tesla price refresh, which stops
+# before committing anything whenever Tesla blocks it. Needs the NLR_API_KEY secret.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 10 * * 1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: listed-prices
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Import AFDC stations and listed prices
+        env:
+          NLR_API_KEY: ${{ secrets.NLR_API_KEY }}
+        run: |
+          npm run import:nlr-afdc
+          npm run validate:data
+          npm run sync:public
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data public/data
+          if git diff --cached --quiet; then echo "No listed-price changes."; exit 0; fi
+          git commit -m "Refresh listed prices from AFDC"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git rebase --abort || true
+            sleep 5
+          done
+          echo "Unable to push after rebasing."
+          exit 1

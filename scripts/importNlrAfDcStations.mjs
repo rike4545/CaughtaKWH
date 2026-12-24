@@ -1,30 +1,32 @@
 import { readJson, writeJson, nowIso } from './lib.mjs';
-import fs from 'node:fs/promises';
 import path from 'node:path';
+import { buildListedPrices, matchStations } from './afdcStations.mjs';
 
 const API = 'https://developer.nlr.gov/api/alt-fuel-stations/v1';
 const apiKey = String(process.env.NLR_API_KEY || '').trim();
-const states = String(process.env.NLR_STATES || 'NY,NJ,CT')
+// "ALL" (the default) covers every US state plus DC and Puerto Rico.
+const states = String(process.env.NLR_STATES || 'ALL')
   .split(',').map(value => value.trim().toUpperCase()).filter(Boolean);
+const allStates = states.length === 1 && states[0] === 'ALL';
 
 if (!apiKey) {
   console.error('NLR_API_KEY is required. Add it as a GitHub Actions secret; never expose it in browser code or public JSON.');
   process.exit(1);
 }
-if (!states.length || states.some(state => !/^[A-Z]{2}$/.test(state))) {
-  throw new Error('NLR_STATES must be a comma-separated list of two-letter state codes.');
+if (!allStates && (!states.length || states.some(state => !/^[A-Z]{2}$/.test(state)))) {
+  throw new Error('NLR_STATES must be ALL or a comma-separated list of two-letter state codes.');
 }
 
 const query = new URLSearchParams({
   api_key: apiKey,
   fuel_type: 'ELEC',
   ev_network: 'Tesla',
-  state: states.join(','),
   country: 'US',
   status: 'all',
   limit: 'all'
 });
-const response = await fetch(`${API}.json?${query}`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(45000) });
+if (!allStates) query.set('state', states.join(','));
+const response = await fetch(`${API}.json?${query}`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(120000) });
 const body = await response.json().catch(() => ({}));
 if (!response.ok) {
   const message = body?.errors?.join('; ') || body?.error || response.statusText || 'Unknown NLR API error';
@@ -38,34 +40,11 @@ const appStations = await readJson('data/stations.json', []);
 if (!Array.isArray(appStations) || appStations.length === 0) {
   throw new Error('data/stations.json is empty or invalid; refusing to publish an unverified third-party station catalog.');
 }
-const normalizeName = value => String(value || '').toLowerCase()
-  .replace(/\\bsupercharger\\b/g, '')
-  .replace(/[^a-z0-9]+/g, ' ').trim();
-const milesBetween = (aLat, aLng, bLat, bLng) => {
-  const rad = value => value * Math.PI / 180;
-  const dLat = rad(bLat - aLat), dLng = rad(bLng - aLng);
-  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(aLat)) * Math.cos(rad(bLat)) * Math.sin(dLng / 2) ** 2;
-  return 3958.7613 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
-};
+const inScope = body.fuel_stations.filter(station => station.fuel_type_code === 'ELEC'
+  && String(station.ev_network || '').toLowerCase() === 'tesla'
+  && (allStates || states.includes(String(station.state || '').toUpperCase())));
 const matches = [];
-for (const station of body.fuel_stations) {
-  if (station.fuel_type_code !== 'ELEC' || String(station.ev_network || '').toLowerCase() !== 'tesla') continue;
-  if (!states.includes(String(station.state || '').toUpperCase())) continue;
-  const sourceName = normalizeName(station.station_name);
-  const matched = appStations.find(appStation => {
-    if (String(appStation.state || '').toUpperCase() !== String(station.state || '').toUpperCase()) return false;
-    const appName = normalizeName(appStation.name);
-    if (sourceName && appName && sourceName === appName) return true;
-    const numericCoordinate = value => value === null || value === undefined || value === '' ? NaN : Number(value);
-    const appLat = numericCoordinate(appStation.lat ?? appStation.latitude);
-    const appLng = numericCoordinate(appStation.lng ?? appStation.longitude);
-    const sourceLat = numericCoordinate(station.latitude), sourceLng = numericCoordinate(station.longitude);
-    if ([appLat, appLng, sourceLat, sourceLng].every(Number.isFinite)) {
-      return milesBetween(appLat, appLng, sourceLat, sourceLng) <= 0.5;
-    }
-    return false;
-  });
-  if (!matched) continue;
+for (const { app: matched, source: station } of matchStations(appStations, inScope)) {
   matches.push({
     appStationId: String(matched.id),
     nlrStationId: Number(station.id),
@@ -113,23 +92,35 @@ const snapshot = {
   stations: matches
 };
 
+const prices = buildListedPrices(matches);
+const listedPrices = {
+  schemaVersion: 1,
+  source: snapshot.source,
+  sourceUrl: 'https://afdc.energy.gov/stations/',
+  note: 'Prices as listed by AFDC. Not live, and the source does not say which Tesla rate (member or non-member) applies.',
+  generatedAt: snapshot.generatedAt,
+  prices
+};
+
 const previous = await readJson('data/nlr-afdc-stations.json', null);
-if (previous && Array.isArray(previous.stations) && previous.stations.length > 0) {
-  await writeJson('data/backups/nlr-afdc-stations-previous.json', previous);
+const previousPrices = await readJson('data/listed-prices.json', null);
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+// The national snapshot is several MB, so only write what actually changed.
+if (!same(previous?.stations, matches) || !same(previous?.states, states)) {
+  if (previous?.stations?.length > 0) await writeJson('data/backups/nlr-afdc-stations-previous.json', previous);
+  await writeJson('data/nlr-afdc-stations.json', snapshot);
 }
-const hourBucket = new Date().toISOString().slice(0, 13).replace('T', '-');
-const archivePath = path.join('data', 'history', 'nlr-afdc-stations', `${hourBucket}.json`);
-try {
-  await fs.access(archivePath);
-} catch {
-  await writeJson(archivePath, snapshot);
+if (!same(previousPrices?.prices, prices)) {
+  await writeJson('data/listed-prices.json', listedPrices);
+  // Archive the small price list rather than the whole snapshot, for the same reason.
+  await writeJson(path.join('data', 'history', 'listed-prices', `${snapshot.generatedAt.slice(0, 10)}.json`), listedPrices);
 }
-await writeJson('data/nlr-afdc-stations.json', snapshot);
 console.log(JSON.stringify({
   generatedAt: snapshot.generatedAt,
   sourceDataUpdatedAt: snapshot.sourceDataUpdatedAt,
   states,
   queryTotalResults: snapshot.queryTotalResults,
   matchedStationCount: snapshot.matchedStationCount,
+  listedPriceCount: Object.keys(prices).length,
   source: snapshot.source
 }, null, 2));
