@@ -10,6 +10,7 @@ caughtakwh-agents.patch
 # descends into the directory and honors the negation below.
 .claude/*
 !.claude/skills/
+!.claude/settings.json
 !.claude/commands/
 !.claude/agents/
 
