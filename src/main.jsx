@@ -95,6 +95,13 @@ function App() {
   const favorites = usePersistentList('caughtakwh:favorites', { maxItems: 20 });
   const recents = usePersistentList('caughtakwh:recents', { maxItems: 8 });
   const comparison = usePersistentList('caughtakwh:comparison', { maxItems: 4 });
+  // Shared comparisons take precedence only when explicitly supplied in a URL.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('view') !== 'compare' || !url.searchParams.has('stations')) return;
+    const ids = [...new Set((url.searchParams.get('stations') || '').split(',').filter(Boolean))].slice(0, 4);
+    if (ids.length) comparison.setItems(ids);
+  }, [comparison.setItems]);
   const detailRef = useRef(null);
 
   // Keep the major dashboard views addressable and make browser Back/Forward restore them.
@@ -131,7 +138,7 @@ function App() {
   const selected = stationById.get(selectedId) ?? null;
   const { data: history } = useJson(selected?.id ? `./data/history/${selected.id}.json` : './data/history/none.json', []);
   const selectedPredictions = predictionsByStation.get(selected?.id) || {};
-  const prediction = selectedPredictions[rateType] || selectedPredictions.any;
+  const prediction = selectedPredictions[rateType];
 
   useEffect(() => {
     setManualCheck({ status: 'idle' });
@@ -222,10 +229,10 @@ function App() {
   }), [prediction]);
 
   const memberPreds = predictions.filter(item => item.membershipType === 'member');
-  const currentPreds = memberPreds.filter(isCurrentPrediction);
+  const currentPreds = memberPreds.filter(p => isCurrentPrediction(p));
   const cheapest = [...currentPreds].sort((a, b) => a.expectedPrice - b.expectedPrice)[0];
   const pricedStations = new Set(predictions.map(item => item.stationId)).size;
-  const currentStations = new Set(predictions.filter(isCurrentPrediction).map(item => item.stationId)).size;
+  const currentStations = new Set(predictions.filter(p => isCurrentPrediction(p)).map(item => item.stationId)).size;
   const coverage = coverageKpis(stations, predictions);
   const priceSummary = pricingStats(predictions);
   const currentPriceSummary = currentPricingStats(predictions);
@@ -257,6 +264,7 @@ function App() {
   const rateCongestion = latestHistory?.congestionFeePerMinuteMax ?? null;
   const bestWindowSlot = prediction?.bestHour != null ? prediction.bestHour * 2 + (prediction.bestMinute >= 30 ? 1 : 0) : null;
   const bestWindowLabel = bestWindowSlot != null ? slotLabel(bestWindowSlot) : '—';
+  // Never substitute a different membership tier when the selected rate is missing.
   const calcCurrentRate = (rateType === 'member' ? rateMemberOff : rateNonOff)
     ?? (pricingFresh ? prediction?.latestObservedPrice : null)
     ?? prediction?.averageObservedPrice ?? null;
