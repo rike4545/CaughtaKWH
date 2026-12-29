@@ -58,6 +58,9 @@ export function normalizeOcpiSnapshot(snapshot, { importedAt = new Date().toISOS
       id: tariff.id, currency: tariff.currency, type: tariff.type ?? null, taxIncluded: tariff.tax_included ?? null,
       minPrice: tariff.min_price == null ? null : structuredClone(tariff.min_price),
       maxPrice: tariff.max_price == null ? null : structuredClone(tariff.max_price),
+      tariffAltText: tariff.tariff_alt_text == null ? null : structuredClone(tariff.tariff_alt_text),
+      tariffAltUrl: tariff.tariff_alt_url ?? null,
+      energyMix: tariff.energy_mix == null ? null : structuredClone(tariff.energy_mix),
       startDateTime, endDateTime, lastUpdated: asDate(tariff.last_updated, 'last_updated'),
       elements, simpleEnergyRate,
       comparableAsUnconditionalEnergyOnlyRate: simpleEnergyRate !== null && tariff.tax_included === true && !hasSessionPriceBounds
