@@ -75,12 +75,13 @@ The data pipeline order is **discover → scrape → predict → validate → sy
 
 ## Scrape scope & rotation
 
-Scheduled scrapes rotate **8 states/day** (`SCRAPE_ROTATION_COUNT` in
-`price-refresh.yml`), sliding one state/day through the alphabetical list — the
-52-region sweep is fixed by the state count. Per-run cap is `MAX_STATIONS`
-(default 100). Priority scoring (`priorityFor`) favors stations with price
-history, volatility, and thin coverage; recently Akamai-blocked ones back off via
-cooldowns.
+Scheduled scrapes run every six hours and rotate a **non-overlapping batch
+of up to 8 states per run** (`SCRAPE_ROTATION_COUNT` in
+`price-refresh.yml`). Four runs/day therefore cover up to 32 distinct regions
+before the window wraps; configured priority states are added to every run.
+Per-run cap is `MAX_STATIONS` (default 100). Priority scoring (`priorityFor`)
+favors stations with price history, volatility, and thin coverage; recently
+Akamai-blocked ones back off via cooldowns.
 
 ## Frontend conventions
 
