@@ -9,6 +9,10 @@ export function buildSourceHealth({ scrape = {}, listedPrices = {}, ocpi = {}, g
   const ocpiTariffCount = Number.isInteger(ocpi?.tariffCount) && ocpi.tariffCount >= 0 ? ocpi.tariffCount : 0;
   const ocpiConnectorLinkCount = Number.isInteger(ocpi?.connectorLinkCount) && ocpi.connectorLinkCount >= 0 ? ocpi.connectorLinkCount : 0;
   const ocpiConfigured = Boolean(ocpi?.provider?.countryCode && ocpi?.provider?.partyId);
+  const fetchedAt = ocpi?.sourceFetchedAt ? Date.parse(ocpi.sourceFetchedAt) : NaN;
+  const generatedTime = Date.parse(generatedAt);
+  const ageHours = Number.isFinite(fetchedAt) && Number.isFinite(generatedTime) ? Math.max(0, (generatedTime - fetchedAt) / 3600000) : null;
+  const freshness = ageHours == null ? 'unknown' : ageHours <= 24 ? 'fresh' : 'stale';
 
   let teslaStatus = 'not_attempted';
   if (attempted > 0 && blocked > 0 && validPages === 0) teslaStatus = 'blocked';
@@ -17,8 +21,7 @@ export function buildSourceHealth({ scrape = {}, listedPrices = {}, ocpi = {}, g
   else if (attempted > 0) teslaStatus = 'no_usable_response';
 
   return {
-    schemaVersion: 1,
-    generatedAt,
+    schemaVersion: 1, generatedAt,
     summary: { status: teslaStatus, liveTeslaPricesCaptured: savedHeadlinePrices, attemptedStations: attempted, validTeslaPages: validPages },
     sources: {
       teslaPublicPages: {
@@ -44,8 +47,10 @@ export function buildSourceHealth({ scrape = {}, listedPrices = {}, ocpi = {}, g
         provider: ocpiConfigured ? ocpi.provider : null,
         sourceFetchedAt: ocpi?.sourceFetchedAt ?? null,
         importedAt: ocpi?.importedAt ?? null,
-        tariffCount: ocpiTariffCount,
-        connectorLinkCount: ocpiConnectorLinkCount,
+        ageHours: ageHours == null ? null : Number(ageHours.toFixed(2)),
+        freshness,
+        locationCount: Number.isInteger(ocpi?.locationCount) ? ocpi.locationCount : 0,
+        tariffCount: ocpiTariffCount, connectorLinkCount: ocpiConnectorLinkCount,
         eligibleForPublishedTariffDisplay: ocpiConfigured && ocpiTariffCount > 0,
         eligibleForCurrentPriceDisplay: false,
         note: 'OCPI tariffs are provider-published terms, not independent Tesla observations. Current-price display requires a fresh authorized fetch, station identity mapping, and tariff applicability evaluation.'

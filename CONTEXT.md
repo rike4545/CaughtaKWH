@@ -10,7 +10,7 @@ Keep it under ~40 lines. Update it at the end of every working session. This rep
 - Working notes live in `AGENTS.md` (commands, gotchas, scrape scope).
 - Scrape transport: Scrapling HTTP by default; CloakBrowser is opt-in via `SCRAPE_TRANSPORT` (`docs/scrape-proxy.md`).
 - Department of Energy (AFDC) prices are “listed, not live”: never mixed into observations, estimates or predictions.
-- OCPI 2.3.0 provider snapshots are a separate published-tariff source; no public endpoint is assumed and no OCPI rate is a Tesla observation. See `docs/ocpi-integration.md`.
+- OCPI 2.3.0 authorized provider sync discovers sender endpoints, authenticates, and imports paginated Locations/Tariffs; no provider is configured by default and no OCPI rate is a Tesla observation. See `docs/ocpi-integration.md`.
 - Data refresh, self-heal and social posts run on scheduled workflows.
 - GitHub delays this repo's timers heavily (median gap ~5 h for the 20- and 30-minute jobs, Oct–Nov 2026), so jobs that must publish start `pages.yml` themselves.
 - Community price reports: `ingest-price-report.yml` reads every open report issue (hourly and on each new report), recognised by the form's headings, not a label. `priceReview.mjs` holds doubtful prices (Google Form ones become issues) until the owner comments `/approve`. Issue text must never go in a `run:` line.

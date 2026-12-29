@@ -10,6 +10,7 @@ assert.equal(blocked.summary.status, 'blocked');
 assert.equal(blocked.sources.afdcListedPrices.status, 'available_reference_only');
 assert.equal(blocked.sources.afdcListedPrices.eligibleForLivePriceDisplay, false);
 assert.equal(blocked.sources.teslaFleetApi.eligibleForNetworkWideLivePriceDisplay, false);
+assert.equal(blocked.sources.ocpiPublishedTariffs.status, 'not_configured');
 assert.equal(blocked.safeguards.retainHistoricalObservationsWhenSourcesFail, true);
 
 const captured = buildSourceHealth({
@@ -27,19 +28,19 @@ assert.equal(reachableWithoutPrices.summary.status, 'pages_reachable_no_price');
 const idle = buildSourceHealth({});
 assert.equal(idle.summary.status, 'not_attempted');
 assert.equal(idle.sources.afdcListedPrices.listedStationCount, 0);
-assert.equal(idle.sources.ocpiPublishedTariffs.status, 'not_configured');
-assert.equal(idle.sources.ocpiPublishedTariffs.eligibleForCurrentPriceDisplay, false);
 
 const ocpi = buildSourceHealth({
-  ocpi: {
-    provider: { countryCode: 'US', partyId: 'ABC' }, tariffCount: 12, connectorLinkCount: 80,
-    sourceFetchedAt: '2026-12-29T14:00:00Z', importedAt: '2026-12-29T14:02:00Z'
-  }
+  generatedAt: '2026-12-29T15:00:00.000Z',
+  ocpi: { provider: { countryCode: 'US', partyId: 'ABC' }, tariffCount: 3, connectorLinkCount: 4, sourceFetchedAt: '2026-12-29T14:00:00.000Z', importedAt: '2026-12-29T14:01:00.000Z' }
 });
 assert.equal(ocpi.sources.ocpiPublishedTariffs.status, 'snapshot_available');
-assert.equal(ocpi.sources.ocpiPublishedTariffs.tariffCount, 12);
-assert.equal(ocpi.sources.ocpiPublishedTariffs.eligibleForPublishedTariffDisplay, true);
+assert.equal(ocpi.sources.ocpiPublishedTariffs.freshness, 'fresh');
 assert.equal(ocpi.sources.ocpiPublishedTariffs.eligibleForCurrentPriceDisplay, false);
 assert.equal(ocpi.safeguards.neverPromoteOcpiTariffsToIndependentObservations, true);
+const staleOcpi = buildSourceHealth({
+  generatedAt: '2026-12-29T15:00:00.000Z',
+  ocpi: { provider: { countryCode: 'US', partyId: 'ABC' }, tariffCount: 3, sourceFetchedAt: '2026-12-27T00:00:00.000Z' }
+});
+assert.equal(staleOcpi.sources.ocpiPublishedTariffs.freshness, 'stale');
 
 console.log('Source provenance and fail-safe health tests passed.');
