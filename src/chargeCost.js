@@ -17,6 +17,7 @@ export const TESLA_BATTERY_PRESETS = [
 ];
 
 export function clampPct(value) {
+  if (value == null || (typeof value === 'string' && value.trim() === '')) return null;
   const n = Number(value);
   if (!Number.isFinite(n)) return null;
   return Math.min(100, Math.max(0, n));
@@ -25,6 +26,7 @@ export function clampPct(value) {
 // Energy added when charging from arrivalPct to targetPct on a battery of usableKwh.
 // Returns null when inputs are incomplete/invalid, 0 when target is at or below arrival.
 export function energyAddedKwh({ usableKwh, arrivalPct, targetPct }) {
+  if (usableKwh == null || (typeof usableKwh === 'string' && usableKwh.trim() === '')) return null;
   const cap = Number(usableKwh);
   const from = clampPct(arrivalPct);
   const to = clampPct(targetPct);
