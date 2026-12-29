@@ -131,7 +131,7 @@ function App() {
   const selected = stationById.get(selectedId) ?? null;
   const { data: history } = useJson(selected?.id ? `./data/history/${selected.id}.json` : './data/history/none.json', []);
   const selectedPredictions = predictionsByStation.get(selected?.id) || {};
-  const prediction = selectedPredictions[rateType] || selectedPredictions.any;
+  const prediction = selectedPredictions[rateType];
 
   useEffect(() => {
     setManualCheck({ status: 'idle' });
