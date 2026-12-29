@@ -10,7 +10,7 @@ export function dayOfYearUTC(date) {
 export function rotationRunIndex(date, runsPerDay = 4) {
   const runs = Math.max(1, Math.floor(Number(runsPerDay) || 4));
   const slot = Math.min(runs - 1, Math.floor(date.getUTCHours() / (24 / runs)));
-  return dayOfYearUTC(date) * runs + slot;
+  return (dayOfYearUTC(date) - 1) * runs + slot;
 }
 
 export function rotatedStateWindow(states, date, { rotationCount = 8, runsPerDay = 4 } = {}) {
