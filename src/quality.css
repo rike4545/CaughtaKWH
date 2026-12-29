@@ -1,0 +1,5 @@
+.qualityPanel{margin:1rem 0;padding:1rem;border:1px solid var(--border,#777);border-radius:12px}
+.qualityHeatmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:6px}
+.qualitySlot{border:2px solid #888;border-radius:6px;padding:6px;display:flex;flex-direction:column;gap:2px}
+.qualitySlot small{font-size:.75rem}.qualitySlot strong{font-size:.9rem}
+@media(prefers-reduced-motion:reduce){.qualityPanel *{scroll-behavior:auto}}
