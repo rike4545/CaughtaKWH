@@ -5,8 +5,8 @@ import { distance, freshnessLabel, money } from '../utils/formatters.js';
 import { isCurrentPrediction } from '../kpis.js';
 import { milesBetween } from '../zipSearch.js';
 
-function comparisonPrice(predictions) {
-  const member = predictions?.member || predictions?.any;
+function comparisonPrice(predictions, rateType) {
+  const member = predictions?.[rateType];
   if (!member) return { price: null, label: 'No price data', fresh: false };
   const fresh = isCurrentPrediction(member);
   const price = fresh
@@ -20,19 +20,20 @@ function comparisonPrice(predictions) {
 }
 
 export function StationComparison({ stationIds, stationById, predictionsByStation, origin, onRemove, onOpen }) {
-  const [energyKwh, setEnergyKwh] = useState(45);
+  const [energyKwh, setEnergyKwh] = useState('45');
+  const [rateType, setRateType] = useState('member');
   const rows = useMemo(() => stationIds
     .map(id => {
       const station = stationById.get(id);
       if (!station) return null;
-      const pricing = comparisonPrice(predictionsByStation.get(id));
-      const sessionCost = typeof pricing.price === 'number' ? pricing.price * Number(energyKwh || 0) : null;
+      const pricing = comparisonPrice(predictionsByStation.get(id), rateType);
+      const sessionCost = typeof pricing.price === 'number' && energyKwh.trim() !== '' && Number.isFinite(Number(energyKwh)) && Number(energyKwh) > 0 && Number(energyKwh) <= 150 ? pricing.price * Number(energyKwh) : null;
       const distanceMiles = origin && typeof station.lat === 'number' && typeof station.lng === 'number'
         ? milesBetween(origin.lat, origin.lng, station.lat, station.lng)
         : typeof station.distanceMiles === 'number' ? station.distanceMiles : null;
       return { station: { ...station, distanceMiles }, pricing, sessionCost };
     })
-    .filter(Boolean), [stationIds, stationById, predictionsByStation, origin, energyKwh]);
+    .filter(Boolean), [stationIds, stationById, predictionsByStation, origin, energyKwh, rateType]);
 
   const cheapest = rows.filter(row => row.sessionCost != null).sort((a, b) => a.sessionCost - b.sessionCost)[0]?.station.id;
   const nearest = rows.filter(row => typeof row.station.distanceMiles === 'number').sort((a, b) => a.station.distanceMiles - b.station.distanceMiles)[0]?.station.id;
@@ -41,7 +42,13 @@ export function StationComparison({ stationIds, stationById, predictionsByStatio
   return <section className="comparisonView">
     <Card className="comparisonIntro">
       <div className="sectionTitle"><div><p>Charger comparison</p><h2>Compare the stops that actually fit your session</h2></div><span className="badge">{rows.length}/4 selected</span></div>
-      <p className="muted">Compare up to four chargers using the newest usable member rate, distance, charging power, stall count, and data freshness. Price estimates are planning aids — verify Tesla before plugging in.</p>
+      <p className="muted">Compare up to four chargers using the selected rate type, distance, charging power, stall count, and data freshness. Price estimates are planning aids — verify Tesla before plugging in.</p>
+      <label className="comparisonEnergy">Rate type
+        <select value={rateType} onChange={event => setRateType(event.target.value)}>
+          <option value="member">Tesla / member</option>
+          <option value="nonMember">Non-Tesla</option>
+        </select>
+      </label>
       <label className="comparisonEnergy">Energy needed this session
         <span><input aria-label="Energy needed this session" type="number" min="1" max="150" step="1" value={energyKwh} onChange={event => setEnergyKwh(event.target.value)} /> kWh</span>
       </label>
@@ -63,7 +70,7 @@ export function StationComparison({ stationIds, stationById, predictionsByStatio
         <div className="comparisonMetric"><span><MapPin size={14}/> Distance</span><strong>{distance(station.distanceMiles) || '—'}</strong></div>
         <div className="comparisonMetric"><span><Zap size={14}/> Max power</span><strong>{station.maxKw ? `${station.maxKw} kW` : '—'}</strong></div>
         <div className="comparisonMetric"><span><Scale size={14}/> Stalls</span><strong>{station.stalls || '—'}</strong></div>
-        <div className="comparisonMetric"><span>Price freshness</span><strong>{predictionsByStation.get(station.id)?.member?.latestObservedAt ? freshnessLabel(predictionsByStation.get(station.id).member.latestObservedAt) : 'No observation'}</strong></div>
+        <div className="comparisonMetric"><span>Price freshness</span><strong>{predictionsByStation.get(station.id)?.[rateType]?.latestObservedAt ? freshnessLabel(predictionsByStation.get(station.id)[rateType].latestObservedAt) : 'No observation'}</strong></div>
         <button type="button" className="compareOpenButton" onClick={() => onOpen(station.id)}>Open charger</button>
       </Card>)}
     </div>}
