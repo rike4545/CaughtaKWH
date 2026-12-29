@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import { assessPrice, heatmapSlots } from '../src/dataQuality.js';
+const now = Date.parse('2026-01-01T12:00:00Z');
+const recent = { latestObservedPrice: 0.42, latestObservedAt: '2026-01-01T11:00:00Z' };
+assert.equal(assessPrice(recent, now).fresh, true);
+assert.deepEqual(assessPrice(recent, now).flags, []);
+assert.ok(assessPrice({ ...recent, latestObservedPrice: -1 }, now).flags.includes('Missing or invalid observed price'));
+assert.ok(assessPrice({ ...recent, latestObservedPrice: 3 }, now).flags.some(f => f.includes('Unusually high')));
+assert.ok(assessPrice({ ...recent, latestObservedAt: '2026-01-02T00:00:00Z' }, now).flags.some(f => f.includes('future')));
+assert.equal(assessPrice({ ...recent, latestObservedAt: '2025-12-30T00:00:00Z' }, now).fresh, false);
+assert.deepEqual(heatmapSlots({slots:[{slot:0,expectedPrice:0.4,sampleCount:2},{slot:48,expectedPrice:1},{slot:2,expectedPrice:null}]}), [{slot:0,price:0.4,samples:2}]);
+assert.deepEqual(heatmapSlots(null), []);
+console.log('Price quality tests passed');
