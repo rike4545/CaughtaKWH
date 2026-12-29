@@ -31,8 +31,8 @@ assert.throws(() => normalizeOcpiSnapshot({ ...snapshot, sourceEndpoint: 'https:
 assert.equal(normalized.sourceEndpoint, 'https://provider.example/ocpi/2.3.0');
 assert.throws(() => normalizeOcpiSnapshot({ ...snapshot, tariffs: [{ id: 'bad', currency: 'USD', last_updated: '2026-12-29T13:00:00Z', elements: [{ price_components: [{ type: 'ENERGY', price: -1, step_size: 1 }] }] }] }), /non-negative/);
 assert.throws(() => normalizeOcpiSnapshot({ ...snapshot, tariffs: [{ id: 'bad', currency: 'US', last_updated: '2026-12-29T13:00:00Z', elements: [{ price_components: [{ type: 'ENERGY', price: 0.4, step_size: 1 }] }] }] }), /currency/);
-assert.throws(() => normalizeOcpiSnapshot({ ...snapshot, tariffs: [{ id: 'bad', currency: 'USD', elements: [{ price_components: [{ type: 'UNKNOWN', price: 0.4, step_size: 1 }] }] }] }), /Unsupported/);
-assert.throws(() => normalizeOcpiSnapshot({ ...snapshot, tariffs: [{ id: 'bad', currency: 'USD', elements: [{ price_components: [{ type: 'ENERGY', price: 0.4, step_size: 0 }] }] }] }), /step_size/);
+assert.throws(() => normalizeOcpiSnapshot({ ...snapshot, tariffs: [{ id: 'bad', currency: 'USD', last_updated: '2026-12-29T13:00:00Z', elements: [{ price_components: [{ type: 'UNKNOWN', price: 0.4, step_size: 1 }] }] }] }), /Unsupported/);
+assert.throws(() => normalizeOcpiSnapshot({ ...snapshot, tariffs: [{ id: 'bad', currency: 'USD', last_updated: '2026-12-29T13:00:00Z', elements: [{ price_components: [{ type: 'ENERGY', price: 0.4, step_size: 0 }] }] }] }), /step_size/);
 assert.throws(() => normalizeOcpiSnapshot({ ...snapshot, fetchedAt: undefined }), /requires fetchedAt/);
 assert.throws(() => normalizeOcpiSnapshot({ ...snapshot, tariffs: [{ ...snapshot.tariffs[0], last_updated: undefined }] }), /requires last_updated/);
 assert.throws(() => normalizeOcpiSnapshot({ ...snapshot, tariffs: [snapshot.tariffs[0], snapshot.tariffs[0]] }), /Duplicate OCPI tariff id/);
