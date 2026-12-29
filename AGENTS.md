@@ -120,4 +120,5 @@ project on defensible footing.
 
 - `README-AGENTS.md` — the self-healing/improvement agent suite (`agent:*`).
 - `docs/scrape-proxy.md` — proxy setup + verification.
+- `docs/ocpi-integration.md` — authorized OCPI provider connection, tariff normalization, and evidence safeguards.
 - `.claude/skills/caughtakwh-proxy-doctor/` — the proxy-diagnosis skill.

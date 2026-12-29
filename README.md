@@ -75,6 +75,10 @@ The repository includes Scrapling's concurrent spider framework, authorized prox
 
 The Tesla production collector remains standard HTTP and fail-closed: access denials (401/403/407/429) are not retried or rotated around. Crawl exports are raw evidence only; the existing Node price-validation pipeline remains the only path to canonical published observations.
 
+## OCPI provider-published tariffs
+
+CaughtaKWH now includes an OCPI 2.3.0 snapshot importer for charging providers that explicitly authorize access. It normalizes tariffs and connector references while preserving currency, tax treatment, effective dates, source timestamps, and time-of-use restrictions. OCPI rates remain provider-published terms—not independent Tesla observations—and are never automatically matched to Tesla stations. The provider adapter discovers authorized OCPI 2.3.0 endpoints, authenticates with the provider-issued credentials token, and imports paginated Locations and Tariffs. See [OCPI integration and import instructions](docs/ocpi-integration.md).
+
 ## Predict Cheaper Charging Windows
 
 The prediction engine estimates:
