@@ -45,13 +45,14 @@ export function normalizeOcpiSnapshot(snapshot, { importedAt = new Date().toISOS
     if (startDateTime && endDateTime && Date.parse(endDateTime) <= Date.parse(startDateTime)) throw new Error('OCPI tariff ' + tariff.id + ' has an invalid effective date range.');
     const elements = tariff.elements.map(normalizeElement);
     const simpleEnergyRate = elements.length === 1 && elements[0].restrictions.length === 0 && elements[0].priceComponents.length === 1 && elements[0].priceComponents[0].type === 'ENERGY' ? elements[0].priceComponents[0].price : null;
+    const hasSessionPriceBounds = tariff.min_price != null || tariff.max_price != null;
     tariffs.set(tariff.id, {
       id: tariff.id, currency: tariff.currency, type: tariff.type ?? null, taxIncluded: tariff.tax_included ?? null,
       minPrice: tariff.min_price == null ? null : structuredClone(tariff.min_price),
       maxPrice: tariff.max_price == null ? null : structuredClone(tariff.max_price),
       startDateTime, endDateTime, lastUpdated: asDate(tariff.last_updated, 'last_updated'),
       elements, simpleEnergyRate,
-      comparableAsUnconditionalEnergyOnlyRate: simpleEnergyRate !== null && tariff.tax_included === true
+      comparableAsUnconditionalEnergyOnlyRate: simpleEnergyRate !== null && tariff.tax_included === true && !hasSessionPriceBounds
     });
   }
   const connectorLinks = [];
