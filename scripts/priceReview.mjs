@@ -17,7 +17,7 @@ const FIELDS = {
 };
 const LABELS = { member: 'Tesla/member', nonMember: 'Non-Tesla' };
 
-const isPrice = value => typeof value === 'number' && value > 0;
+const isPrice = value => Number.isFinite(value) && value > 0;
 const median = values => {
   const sorted = [...values].sort((a, b) => a - b);
   return (sorted[(sorted.length - 1) >> 1] + sorted[sorted.length >> 1]) / 2;
@@ -36,7 +36,7 @@ export function createPriceReviewer({ stations, listedPrices = {}, now = Date.no
   function reference(rate, station, history, observation) {
     // A reporter's own earlier reports can't vouch for a new one, or prices could be walked up step by step.
     const seen = history
-      .filter(row => now - Date.parse(row.capturedAt) < YEAR_MS && (!row.reportedBy || row.reportedBy !== observation.reportedBy)
+      .filter(row => now - Date.parse(row.capturedAt) >= 0 && now - Date.parse(row.capturedAt) < YEAR_MS && (!row.reportedBy || row.reportedBy !== observation.reportedBy)
         && (row.reportIssue == null || row.reportIssue !== observation.reportIssue))
       .flatMap(row => FIELDS[rate].map(field => row[field])).filter(isPrice);
     if (seen.length) return { kind: 'history', low: Math.min(...seen), high: Math.max(...seen), text: 'prices already recorded at this station' };

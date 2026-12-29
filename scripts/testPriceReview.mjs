@@ -30,3 +30,7 @@ assert.equal(doubts('ny0', 0.4, null, [], { congestionFeePerMinuteMax: 1 }), 0);
 assert.equal(doubts('ny0', 0.4, null, [], { congestionFeePerMinuteMax: 4 }), 1);
 assert.equal(createPriceReviewer({ stations, now })({ memberPricePerKwh: 0.4 }, station('ny0')).length, 1, 'nothing to compare with');
 console.log('Price review tests passed.');
+
+// Future and non-finite history must not validate a new report.
+assert.equal(doubts('ny0', 0.9, null, [row(0.6, { capturedAt: '2027-01-01T00:00:00Z' })]), 1);
+assert.equal(doubts('ny0', 0.9, null, [row(Infinity)]), 1);

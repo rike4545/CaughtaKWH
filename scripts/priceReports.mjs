@@ -109,7 +109,10 @@ export function evaluateReport(issue, stations, now = Date.now()) {
   const errors = [];
   const number = (value, { min, max }) => {
     if (value == null) return null;
-    const parsed = Number(String(value).replace(/[^0-9.]/g, '') || NaN);
+    const input = String(value).trim();
+    // Accept a plain decimal, optionally prefixed by $, but never strip signs or text.
+    const parsed = /^\$?\s*(?:\d+(?:\.\d+)?|\.\d+)$/.test(input)
+      ? Number(input.replace(/^\$\s*/, '')) : NaN;
     if (!Number.isFinite(parsed)) errors.push(`${quote(value)} is not a number`);
     else if (parsed < min || parsed > max) errors.push(`${parsed} is outside the plausible range ${min}–${max}`);
     else return Number(parsed.toFixed(3));
