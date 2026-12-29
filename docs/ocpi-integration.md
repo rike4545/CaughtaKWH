@@ -17,7 +17,7 @@ CaughtaKWH supports an **OCPI 2.3.0 snapshot ingestion format** for provider-aut
 OCPI_INPUT=/secure/path/provider-snapshot.json npm run import:ocpi
 ```
 
-The default input path is `data/ocpi/provider-snapshot.json`; the default normalized output is `data/ocpi-tariffs.json`. Do not commit access tokens, credentials objects, or private session/CDR data. Keep secrets in an authorized secret store and never include them in snapshots.
+The input is a CaughtaKWH snapshot envelope containing the provider identity, the OCPI version (`2.3.0`), a fetch timestamp, and the provider's `locations` and `tariffs` module records. The default input path is `data/ocpi/provider-snapshot.json`; the default normalized output is `data/ocpi-tariffs.json`. The optional source endpoint is stored as an HTTPS origin/path only; query strings and fragments are discarded. Do not commit access tokens, credentials objects, or private session/CDR data. Keep secrets in an authorized secret store and never include them in snapshots.
 
 Example input (trimmed):
 
