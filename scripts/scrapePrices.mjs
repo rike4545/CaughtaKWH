@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { needsPriceHistory, observationAgeHours } from './priceFreshness.mjs';
 import { fetchWithScrapling, closeScraplingWorker, transport } from './scraplingClient.mjs';
 import { ProxyAgent, setGlobalDispatcher } from 'undici';
 import { dataDir, readJson, writeJson, nowIso, stationHistoryPath } from './lib.mjs';
@@ -327,7 +328,7 @@ async function scrapeOne(station) {
 function priorityFor(station) {
   const prediction = predictions.find(p => p.stationId === station.id && p.membershipType === 'member') || predictions.find(p => p.stationId === station.id);
   const scrapeAge = hoursSince(station.lastScrapedAt);
-  const observationAge = hoursSince(prediction?.latestObservedAt);
+  const observationAge = observationAgeHours(prediction?.latestObservedAt, capturedDate);
   const volatility = Number(prediction?.volatility || 0);
   const samples = Number(prediction?.sampleCount || 0);
   let score = 0;
@@ -358,7 +359,7 @@ function priorityFor(station) {
 function needsUsableHistory(station) {
   const stationPredictions = predictions.filter(prediction => prediction.stationId === station.id);
   if (!stationPredictions.length) return true;
-  return stationPredictions.some(prediction => Number(prediction.sampleCount || 0) < 3 || Number(prediction.latestObservationAgeHours ?? Infinity) > 48);
+  return needsPriceHistory(stationPredictions, capturedDate);
 }
 
 const scope = await scrapeScope();
@@ -441,6 +442,9 @@ function summarizeAttempts(attempts) {
 }
 
 let saved = 0;
+let savedHeadlinePrices = 0;
+let savedScheduleOnly = 0;
+let savedAvailabilityOnly = 0;
 let attempted = 0;
 let blocked = 0;
 let failed = 0;
@@ -480,6 +484,9 @@ for (const station of ordered.slice(0, effectiveMaxStations)) {
       const merged = [...history.filter(x => `${x.capturedAt}-${x.memberPricePerKwh}-${x.nonMemberPricePerKwh}-${x.congestionFeePerMinuteMax}-${x.availableStalls}-${x.utilizationPct}-${JSON.stringify(x.timeOfDayPricing || {})}` !== key), observation];
       await writeJson(stationHistoryPath(station.id), merged);
       saved++;
+      if (hasPrice) savedHeadlinePrices++;
+      else if (hasSchedule) savedScheduleOnly++;
+      else if (hasAvailability) savedAvailabilityOnly++;
     }
     // Only update the stored URL if the result came from a real Tesla page, not a redirect or challenge.
     if (result.url && String(result.url).includes('/findus/location/supercharger/')) station.url = result.url;
@@ -593,6 +600,9 @@ await writeJson(path.join(dataDir, 'scrape-health.json'), {
   attempted,
   validPages,
   savedObservations: saved,
+  savedHeadlinePrices,
+  savedScheduleOnly,
+  savedAvailabilityOnly,
   blocked,
   failed,
   transientFailures,
