@@ -30,14 +30,16 @@ export function normalizeOcpiSnapshot(snapshot, { importedAt = new Date().toISOS
   if (!snapshot || typeof snapshot !== 'object' || Array.isArray(snapshot)) throw new Error('OCPI snapshot must be an object.');
   const provider = snapshot.provider;
   if (!provider || typeof provider !== 'object' || !/^[A-Z]{2}$/.test(provider.countryCode ?? '') || !/^[A-Z0-9]{3}$/.test(provider.partyId ?? '')) throw new Error('OCPI snapshot requires provider.countryCode and provider.partyId.');
-  if (!Array.isArray(snapshot.tariffs) || !Array.isArray(snapshot.locations)) throw new Error('OCPI snapshot requires tariffs and locations arrays.');\n  if (!snapshot.fetchedAt) throw new Error('OCPI snapshot requires fetchedAt so source freshness can be assessed.');
+  if (!Array.isArray(snapshot.tariffs) || !Array.isArray(snapshot.locations)) throw new Error('OCPI snapshot requires tariffs and locations arrays.');
+  if (!snapshot.fetchedAt) throw new Error('OCPI snapshot requires fetchedAt so source freshness can be assessed.');
   const tariffs = new Map();
   for (const tariff of snapshot.tariffs) {
     if (!tariff || typeof tariff.id !== 'string' || !tariff.id.trim()) throw new Error('Every OCPI tariff requires a non-empty id.');
     if (tariffs.has(tariff.id)) throw new Error('Duplicate OCPI tariff id: ' + tariff.id);
     if (!Array.isArray(tariff.elements) || tariff.elements.length === 0) throw new Error('OCPI tariff ' + tariff.id + ' has no elements.');
     if (typeof tariff.currency !== 'string' || !ISO_CURRENCY.test(tariff.currency)) throw new Error('Invalid OCPI tariff currency.');
-    if (!tariff.last_updated) throw new Error('OCPI tariff ' + tariff.id + ' requires last_updated.');\n    if (tariff.tax_included != null && typeof tariff.tax_included !== 'boolean') throw new Error('OCPI tariff ' + tariff.id + ' has invalid tax_included.');
+    if (!tariff.last_updated) throw new Error('OCPI tariff ' + tariff.id + ' requires last_updated.');
+    if (tariff.tax_included != null && typeof tariff.tax_included !== 'boolean') throw new Error('OCPI tariff ' + tariff.id + ' has invalid tax_included.');
     const startDateTime = asDate(tariff.start_date_time, 'start_date_time');
     const endDateTime = asDate(tariff.end_date_time, 'end_date_time');
     if (startDateTime && endDateTime && Date.parse(endDateTime) <= Date.parse(startDateTime)) throw new Error('OCPI tariff ' + tariff.id + ' has an invalid effective date range.');
