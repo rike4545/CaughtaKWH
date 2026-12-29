@@ -20,8 +20,21 @@ function comparisonPrice(predictions, rateType) {
 }
 
 export function StationComparison({ stationIds, stationById, predictionsByStation, origin, onRemove, onOpen }) {
-  const [energyKwh, setEnergyKwh] = useState('45');
-  const [rateType, setRateType] = useState('member');
+  const [energyKwh, setEnergyKwh] = useState(() => {
+    const value = new URLSearchParams(window.location.search).get('kwh');
+    return value && Number(value) > 0 && Number(value) <= 150 ? value : '45';
+  });
+  const [rateType, setRateType] = useState(() => new URLSearchParams(window.location.search).get('rate') === 'non_member' ? 'non_member' : 'member');
+  const [shareUrl, setShareUrl] = useState('');
+  function shareComparison() {
+    const url = new URL(window.location.href);
+    url.searchParams.set('view', 'compare');
+    url.searchParams.set('stations', stationIds.join(','));
+    url.searchParams.set('kwh', energyKwh);
+    url.searchParams.set('rate', rateType);
+    setShareUrl(url.toString());
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url.toString()).catch(() => {});
+  }
   const rows = useMemo(() => stationIds
     .map(id => {
       const station = stationById.get(id);
@@ -43,6 +56,8 @@ export function StationComparison({ stationIds, stationById, predictionsByStatio
     <Card className="comparisonIntro">
       <div className="sectionTitle"><div><p>Charger comparison</p><h2>Compare the stops that actually fit your session</h2></div><span className="badge">{rows.length}/4 selected</span></div>
       <p className="muted">Compare up to four chargers using the selected rate type, distance, charging power, stall count, and data freshness. Price estimates are planning aids — verify Tesla before plugging in.</p>
+      <button type="button" className="compareOpenButton" disabled={!rows.length} onClick={shareComparison}>Share comparison</button>
+      {shareUrl && <label>Comparison link (copy to share)<input readOnly value={shareUrl} onFocus={event => event.target.select()} /></label>}
       <label className="comparisonEnergy">Rate type
         <select value={rateType} onChange={event => setRateType(event.target.value)}>
           <option value="member">Tesla / member</option>
