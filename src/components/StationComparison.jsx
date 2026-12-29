@@ -50,6 +50,7 @@ export function StationComparison({ stationIds, stationById, predictionsByStatio
 
   const cheapest = rows.filter(row => row.sessionCost != null).sort((a, b) => a.sessionCost - b.sessionCost)[0]?.station.id;
   const nearest = rows.filter(row => typeof row.station.distanceMiles === 'number').sort((a, b) => a.station.distanceMiles - b.station.distanceMiles)[0]?.station.id;
+  const baseline = rows.find(row => row.station.id === nearest);
   const fastest = [...rows].sort((a, b) => Number(b.station.maxKw || 0) - Number(a.station.maxKw || 0))[0]?.station.id;
 
   return <section className="comparisonView">
@@ -85,6 +86,11 @@ export function StationComparison({ stationIds, stationById, predictionsByStatio
         <div className="comparisonMetric"><span><MapPin size={14}/> Distance</span><strong>{distance(station.distanceMiles) || '—'}</strong></div>
         <div className="comparisonMetric"><span><Zap size={14}/> Max power</span><strong>{station.maxKw ? `${station.maxKw} kW` : '—'}</strong></div>
         <div className="comparisonMetric"><span><Scale size={14}/> Stalls</span><strong>{station.stalls || '—'}</strong></div>
+        {baseline && baseline.station.id !== station.id && sessionCost != null && baseline.sessionCost != null && typeof station.distanceMiles === 'number' && <div className="comparisonMetric">
+          <span>Versus nearest</span>
+          <strong>{money(Math.abs(baseline.sessionCost - sessionCost))} {baseline.sessionCost >= sessionCost ? 'saved' : 'more'}</strong>
+          <small>{Math.max(0, station.distanceMiles - baseline.station.distanceMiles).toFixed(1)} mi farther from origin (straight line)</small>
+        </div>}
         <div className="comparisonMetric"><span>Price freshness</span><strong>{predictionsByStation.get(station.id)?.[rateType]?.latestObservedAt ? freshnessLabel(predictionsByStation.get(station.id)[rateType].latestObservedAt) : 'No observation'}</strong></div>
         <button type="button" className="compareOpenButton" onClick={() => onOpen(station.id)}>Open charger</button>
       </Card>)}
