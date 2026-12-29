@@ -44,3 +44,23 @@ const summary = summarizeTransport([{ retryCount: 1, requestAttempts: [{ duratio
 assert.deepEqual(summary, { candidateAttempts: 1, requestAttempts: 2, retries: 1, averageRequestMs: 200 });
 
 console.log('Scrape transport tests passed.');
+
+// A transient response may request a longer pause; never retry earlier than that.
+let waits = [];
+calls = 0;
+const paced = await fetchHtmlWithRetry('https://example.test', {
+  fetchImpl: async () => ++calls === 1 ? response(503, '', { 'retry-after': '5' }) : response(200),
+  sleepImpl: async ms => { waits.push(ms); },
+  maxAttempts: 2
+});
+assert.equal(paced.status, 200);
+assert.deepEqual(waits, [5000]);
+
+calls = 0;
+const deferred = await fetchHtmlWithRetry('https://example.test', {
+  fetchImpl: async () => { calls++; return response(503, '', { 'retry-after': '120' }); },
+  sleepImpl: async () => { throw new Error('Long server delay must not be shortened'); },
+  maxAttempts: 2
+});
+assert.equal(calls, 1);
+assert.equal(deferred.status, 503);
