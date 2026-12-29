@@ -25,6 +25,10 @@ assert.equal(normalized.tariffs[4].comparableAsUnconditionalEnergyOnlyRate, fals
 assert.equal(normalized.connectorLinks[2].tariffKnown, false);
 assert.equal(normalized.safeguards.providerPublishedNotIndependentlyObserved, true);
 assert.throws(() => normalizeOcpiSnapshot({ ...snapshot, provider: { countryCode: 'USA', partyId: 'ABC' } }), /provider.countryCode/);
+assert.throws(() => normalizeOcpiSnapshot({ ...snapshot, ocpiVersion: '2.2.1' }), /Only OCPI 2.3.0/);
+assert.throws(() => normalizeOcpiSnapshot({ ...snapshot, sourceEndpoint: 'http://provider.example/ocpi' }), /must use HTTPS/);
+assert.throws(() => normalizeOcpiSnapshot({ ...snapshot, sourceEndpoint: 'https://user:pass@provider.example/ocpi' }), /must not embed credentials/);
+assert.equal(normalized.sourceEndpoint, 'https://provider.example/ocpi/2.3.0');
 assert.throws(() => normalizeOcpiSnapshot({ ...snapshot, tariffs: [{ id: 'bad', currency: 'USD', elements: [{ price_components: [{ type: 'ENERGY', price: -1, step_size: 1 }] }] }] }), /non-negative/);
 assert.throws(() => normalizeOcpiSnapshot({ ...snapshot, tariffs: [{ id: 'bad', currency: 'US', elements: [{ price_components: [{ type: 'ENERGY', price: 0.4, step_size: 1 }] }] }] }), /currency/);
 assert.throws(() => normalizeOcpiSnapshot({ ...snapshot, tariffs: [{ id: 'bad', currency: 'USD', elements: [{ price_components: [{ type: 'UNKNOWN', price: 0.4, step_size: 1 }] }] }] }), /Unsupported/);
