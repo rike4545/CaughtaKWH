@@ -10,7 +10,7 @@ const read = file => {
 };
 const health = buildSourceHealth({
   scrape: read('scrape-health.json'),
-  listedPrices: read('listed-prices.json')
+  listedPrices: read('listed-prices.json'),\n  ocpi: read('ocpi-tariffs.json')
 });
 const output = path.join(root, 'data', 'source-health.json');
 const temporary = `${output}.tmp`;
