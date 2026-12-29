@@ -34,3 +34,6 @@ assert(TESLA_BATTERY_PRESETS.every(p => p.id && p.label), 'presets need id+label
 assert(TESLA_BATTERY_PRESETS.find(p => p.id === 'other')?.usableKwh === null, 'other preset should have null kWh');
 
 console.log('Charge cost calculator tests passed.');
+
+assert(clampPct('') === null && clampPct(null) === null, 'empty percentages are unknown');
+assert(energyAddedKwh({ usableKwh: 75, arrivalPct: '', targetPct: 80 }) === null, 'empty arrival is unknown');
