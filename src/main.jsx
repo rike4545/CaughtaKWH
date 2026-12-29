@@ -95,6 +95,13 @@ function App() {
   const favorites = usePersistentList('caughtakwh:favorites', { maxItems: 20 });
   const recents = usePersistentList('caughtakwh:recents', { maxItems: 8 });
   const comparison = usePersistentList('caughtakwh:comparison', { maxItems: 4 });
+  // Shared comparisons take precedence only when explicitly supplied in a URL.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('view') !== 'compare' || !url.searchParams.has('stations')) return;
+    const ids = [...new Set((url.searchParams.get('stations') || '').split(',').filter(Boolean))].slice(0, 4);
+    if (ids.length) comparison.setItems(ids);
+  }, [comparison.setItems]);
   const detailRef = useRef(null);
 
   // Keep the major dashboard views addressable and make browser Back/Forward restore them.
