@@ -141,6 +141,9 @@ jobs:
             console.log('::warning::Tesla pages loaded, but no new observations were saved. Check whether pages contained current pricing or availability.');
           }
           NODE
+      - name: Build source provenance snapshot
+        if: always()
+        run: node scripts/buildSourceHealth.mjs
       - name: Rebuild predictions and public data
         run: |
           npm run predict
