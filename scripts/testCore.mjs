@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { clampPct, energyAddedKwh, estimateChargeCost } from '../src/chargeCost.js';
 import { milesBetween, nearestStations } from '../src/zipSearch.js';
-import { isCurrentPrediction, pricingStats } from '../src/kpis.js';
+import { isCurrentPrediction, pricingStats, currentPricingStats } from '../src/kpis.js';
 
 assert.equal(clampPct(-5), 0);
 assert.equal(clampPct(105), 100);
@@ -21,8 +21,15 @@ const nearest = nearestStations([
 ], { lat: 40.7128, lng: -74.0060 }, 1);
 assert.equal(nearest[0].id, 'near');
 
-assert.equal(isCurrentPrediction({ latestObservationAgeHours: 1.99 }), true);
-assert.equal(isCurrentPrediction({ latestObservationAgeHours: 2.01 }), false);
+const now = Date.now();
+const observed = hours => ({ latestObservedAt: new Date(now - hours * 3600000).toISOString(), membershipType: 'member', expectedPrice: 0.4 });
+assert.equal(isCurrentPrediction(observed(1.99), now), true);
+assert.equal(isCurrentPrediction(observed(2.01), now), false);
+assert.equal(isCurrentPrediction(observed(-1), now), false);
+assert.equal(isCurrentPrediction({ latestObservedAt: 'invalid' }, now), false);
+assert.equal(isCurrentPrediction({}, now), false);
+// Array.filter supplies an index as its second argument; it is not a timestamp.
+assert.equal(currentPricingStats([observed(1), observed(3)]).count, 1);
 assert.deepEqual(pricingStats([]), { count: 0, low: null, median: null, high: null, avg: null });
 
 console.log('Core regression tests passed.');
