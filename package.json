@@ -57,7 +57,8 @@
     "review:prices": "node scripts/reviewPriceQuality.mjs",
     "test:source-health": "node scripts/testSourceHealth.mjs",
     "import:ocpi": "node scripts/importOcpiSnapshot.mjs",
-    "test:ocpi": "node scripts/testOcpiTariffs.mjs"
+    "sync:ocpi": "node scripts/syncOcpiProvider.mjs",
+    "test:ocpi": "node scripts/testOcpiTariffs.mjs && node scripts/testOcpiProvider.mjs"
   },
   "dependencies": {
     "@playwright/test": "^1.66.0",
