@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { rotatedStateWindow } from './stateRotation.mjs';
 import { needsPriceHistory, observationAgeHours } from './priceFreshness.mjs';
 import { fetchWithScrapling, closeScraplingWorker, transport } from './scraplingClient.mjs';
 import { ProxyAgent, setGlobalDispatcher } from 'undici';
@@ -141,17 +142,9 @@ async function geocodeZip(zip) {
   return { label: `${cleaned} ${place['place name']}, ${place['state abbreviation']}`, lat: Number(place.latitude), lng: Number(place.longitude) };
 }
 
-function dayOfYear(date) {
-  const start = Date.UTC(date.getUTCFullYear(), 0, 0);
-  const today = Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
-  return Math.floor((today - start) / 86400000);
-}
-
 function rotatedStatesForToday(allStations, date) {
-  const states = [...new Set(allStations.map(station => station.state).filter(Boolean).map(String))].sort((a, b) => a.localeCompare(b));
-  if (!states.length) return [];
-  const start = dayOfYear(date) % states.length;
-  return Array.from({ length: Math.min(SCRAPE_ROTATION_COUNT, states.length) }, (_, offset) => states[(start + offset) % states.length]);
+  const states = allStations.map(station => station.state).filter(Boolean);
+  return rotatedStateWindow(states, date, { rotationCount: SCRAPE_ROTATION_COUNT, runsPerDay: 4 });
 }
 
 async function scrapeScope() {
