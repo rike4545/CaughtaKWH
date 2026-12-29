@@ -229,10 +229,10 @@ function App() {
   }), [prediction]);
 
   const memberPreds = predictions.filter(item => item.membershipType === 'member');
-  const currentPreds = memberPreds.filter(isCurrentPrediction);
+  const currentPreds = memberPreds.filter(p => isCurrentPrediction(p));
   const cheapest = [...currentPreds].sort((a, b) => a.expectedPrice - b.expectedPrice)[0];
   const pricedStations = new Set(predictions.map(item => item.stationId)).size;
-  const currentStations = new Set(predictions.filter(isCurrentPrediction).map(item => item.stationId)).size;
+  const currentStations = new Set(predictions.filter(p => isCurrentPrediction(p)).map(item => item.stationId)).size;
   const coverage = coverageKpis(stations, predictions);
   const priceSummary = pricingStats(predictions);
   const currentPriceSummary = currentPricingStats(predictions);
