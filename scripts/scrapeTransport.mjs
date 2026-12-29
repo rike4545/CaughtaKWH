@@ -1,3 +1,5 @@
+import { parseRetryAfterHours } from './scrapePolicy.mjs';
+
 const TRANSIENT_STATUSES = new Set([408, 425, 500, 502, 503, 504]);
 
 export function isTransientStatus(status) {
@@ -23,7 +25,8 @@ export async function fetchHtmlWithRetry(url, {
   sleepImpl = ms => new Promise(resolve => setTimeout(resolve, ms)),
   timeoutMs = 18000,
   maxAttempts = 2,
-  retryDelayMs = 750
+  retryDelayMs = 750,
+  maxRetryWaitMs = 30000
 } = {}) {
   let lastResult = null;
   const requestAttempts = [];
@@ -62,7 +65,12 @@ export async function fetchHtmlWithRetry(url, {
     } finally {
       clearTimeout(timer);
     }
-    await sleepImpl(retryDelayMs * attempt);
+    // Respect server pacing on transient failures. If the requested wait exceeds
+    // the per-request budget, leave the retry to a later scheduled run.
+    const retryAfterHours = parseRetryAfterHours(lastResult?.retryAfter);
+    const waitMs = Math.max(retryDelayMs * attempt, (retryAfterHours ?? 0) * 3600000);
+    if (waitMs > maxRetryWaitMs) break;
+    await sleepImpl(waitMs);
   }
 
   return { ...lastResult, requestAttempts, retryCount: Math.max(0, requestAttempts.length - 1) };
