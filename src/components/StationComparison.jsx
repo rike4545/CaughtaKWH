@@ -46,7 +46,7 @@ export function StationComparison({ stationIds, stationById, predictionsByStatio
       <label className="comparisonEnergy">Rate type
         <select value={rateType} onChange={event => setRateType(event.target.value)}>
           <option value="member">Tesla / member</option>
-          <option value="nonMember">Non-Tesla</option>
+          <option value="non_member">Non-Tesla</option>
         </select>
       </label>
       <label className="comparisonEnergy">Energy needed this session
