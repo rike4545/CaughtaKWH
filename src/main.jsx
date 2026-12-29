@@ -18,6 +18,8 @@ import { PriceTruthNotice, manualCheckFromCurrentData, priceState, stationCountT
 import { ListedPriceNotice } from './components/ListedPrice.jsx';
 import { StationComparison } from './components/StationComparison.jsx';
 import { ageText, cents, coords, distance, freshnessLabel, money, percent, shortDate, signedCents, slotLabel, titleCase } from './utils/formatters.js';
+import { QualitySummary, PriceHeatmap } from './components/PriceQuality.jsx';
+import './quality.css';
 import './styles.css';
 import './gui-refresh.css';
 import './sprouty-theme.css';
@@ -593,6 +595,7 @@ function App() {
           </>;
         })()}</Card>
 
+        <Card><PriceHeatmap prediction={prediction} /></Card>
         <ChargeCostCalculator
           currentPrice={calcCurrentRate}
           cheapestPrice={calcCheapestRate}
@@ -711,6 +714,7 @@ function App() {
     </section>}
 
     {activeView === 'health' && <section className="healthView">
+      <Card><QualitySummary predictions={predictions} /></Card>
       <Card className="dashboardPulse">
         <div className="sectionTitle"><div><p>Dashboard pulse</p><h2>The system is learning in public</h2></div><span className="badge">{dashboardHealth?.generatedAt ? `Updated ${shortDate(dashboardHealth.generatedAt)}` : 'Building feed'}</span></div>
         <div className="pulseGrid">
