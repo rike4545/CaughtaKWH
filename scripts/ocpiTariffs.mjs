@@ -6,6 +6,13 @@ function asDate(value, field) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(value) || Number.isNaN(Date.parse(value))) throw new Error('Invalid OCPI ' + field + ': expected an ISO-8601 date-time.');
   return new Date(value).toISOString();
 }
+function safeSourceEndpoint(value) {
+  if (value == null) return null;
+  let parsed;
+  try { parsed = new URL(value); } catch { throw new Error('Invalid OCPI sourceEndpoint URL.'); }
+  if (parsed.protocol !== 'https:' || parsed.username || parsed.password) throw new Error('OCPI sourceEndpoint must use HTTPS and must not embed credentials.');
+  return parsed.origin + parsed.pathname;
+}
 function finiteNonNegative(value, field) {
   if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) throw new Error('Invalid OCPI ' + field + ': expected a finite non-negative number.');
   return value;
@@ -28,6 +35,7 @@ function normalizeElement(element, index) {
 
 export function normalizeOcpiSnapshot(snapshot, { importedAt = new Date().toISOString() } = {}) {
   if (!snapshot || typeof snapshot !== 'object' || Array.isArray(snapshot)) throw new Error('OCPI snapshot must be an object.');
+  if (snapshot.ocpiVersion !== '2.3.0') throw new Error('Only OCPI 2.3.0 snapshots are currently supported.');
   const provider = snapshot.provider;
   if (!provider || typeof provider !== 'object' || !/^[A-Z]{2}$/.test(provider.countryCode ?? '') || !/^[A-Z0-9]{3}$/.test(provider.partyId ?? '')) throw new Error('OCPI snapshot requires provider.countryCode and provider.partyId.');
   if (!Array.isArray(snapshot.tariffs) || !Array.isArray(snapshot.locations)) throw new Error('OCPI snapshot requires tariffs and locations arrays.');
@@ -71,7 +79,7 @@ export function normalizeOcpiSnapshot(snapshot, { importedAt = new Date().toISOS
     schemaVersion: 1, standard: 'OCPI', ocpiVersion: snapshot.ocpiVersion ?? '2.3.0',
     provider: { countryCode: provider.countryCode, partyId: provider.partyId, name: provider.name ?? null },
     importedAt: new Date(importedAt).toISOString(), sourceFetchedAt: asDate(snapshot.fetchedAt, 'fetchedAt'),
-    sourceEndpoint: typeof snapshot.sourceEndpoint === 'string' ? snapshot.sourceEndpoint : null,
+    sourceEndpoint: safeSourceEndpoint(snapshot.sourceEndpoint),
     tariffCount: tariffs.size, connectorLinkCount: connectorLinks.length,
     tariffs: [...tariffs.values()], connectorLinks,
     safeguards: {
