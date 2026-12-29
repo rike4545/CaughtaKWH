@@ -77,7 +77,7 @@ The Tesla production collector remains standard HTTP and fail-closed: access den
 
 ## OCPI provider-published tariffs
 
-CaughtaKWH now includes an OCPI 2.3.0 snapshot importer for charging providers that explicitly authorize access. It normalizes tariffs and connector references while preserving currency, tax treatment, effective dates, source timestamps, and time-of-use restrictions. OCPI rates remain provider-published terms—not independent Tesla observations—and are never automatically matched to Tesla stations. The importer currently consumes an authorized snapshot; it does not discover public endpoints or authenticate to providers. See [OCPI integration and import instructions](docs/ocpi-integration.md).
+CaughtaKWH now includes an OCPI 2.3.0 snapshot importer for charging providers that explicitly authorize access. It normalizes tariffs and connector references while preserving currency, tax treatment, effective dates, source timestamps, and time-of-use restrictions. OCPI rates remain provider-published terms—not independent Tesla observations—and are never automatically matched to Tesla stations. The provider adapter discovers authorized OCPI 2.3.0 endpoints, authenticates with the provider-issued credentials token, and imports paginated Locations and Tariffs. See [OCPI integration and import instructions](docs/ocpi-integration.md).
 
 ## Predict Cheaper Charging Windows
 
