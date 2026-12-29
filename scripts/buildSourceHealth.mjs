@@ -10,10 +10,11 @@ const read = file => {
 };
 const health = buildSourceHealth({
   scrape: read('scrape-health.json'),
-  listedPrices: read('listed-prices.json'),\n  ocpi: read('ocpi-tariffs.json')
+  listedPrices: read('listed-prices.json'),
+  ocpi: read('ocpi-tariffs.json')
 });
 const output = path.join(root, 'data', 'source-health.json');
-const temporary = `${output}.tmp`;
-fs.writeFileSync(temporary, `${JSON.stringify(health, null, 2)}\n`);
+const temporary = output + '.tmp';
+fs.writeFileSync(temporary, JSON.stringify(health, null, 2) + '\n');
 fs.renameSync(temporary, output);
-console.log(`Source health written: Tesla=${health.summary.status}; AFDC listed references=${health.sources.afdcListedPrices.listedStationCount}.`);
+console.log('Source health written: Tesla=' + health.summary.status + '; AFDC listed references=' + health.sources.afdcListedPrices.listedStationCount + '; OCPI tariffs=' + health.sources.ocpiPublishedTariffs.tariffCount + '.');
