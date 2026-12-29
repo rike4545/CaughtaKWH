@@ -45,15 +45,20 @@ assert.ok(calls.every(call => call.options.redirect === 'error'));
 assert.ok(calls.every(call => call.options.signal instanceof AbortSignal));
 assert.equal(new Set(calls.map(call => call.options.headers['X-Request-ID'])).size, calls.length);
 assert.equal(new Set(calls.map(call => call.options.headers['X-Correlation-ID'])).size, 1);
-assert.throws(() => fetchOcpiProviderSnapshot({
+await assert.rejects(() => fetchOcpiProviderSnapshot({
   versionsUrl: 'http://provider.example/versions', token: 'example-token',
   providerCountryCode: 'US', providerPartyId: 'ABC', fetchImpl
 }), /HTTPS/);
-assert.throws(() => fetchOcpiProviderSnapshot({
+await assert.rejects(() => fetchOcpiProviderSnapshot({
   versionsUrl: 'https://provider.example/versions', token: 'example-token',
   providerCountryCode: 'USA', providerPartyId: 'ABC', fetchImpl
 }), /provider CPO identity/);
-const hostileFetch = async (url, options) => {
+const oldVersionFetch = async () => makeResponse([{ version: '2.2.1', url: 'https://provider.example/ocpi/2.2.1' }]);
+await assert.rejects(() => fetchOcpiProviderSnapshot({
+  versionsUrl: 'https://provider.example/versions', token: 'example-token',
+  providerCountryCode: 'US', providerPartyId: 'ABC', fetchImpl: oldVersionFetch
+}), /does not advertise OCPI 2.3.0/);
+const hostileFetch = async url => {
   const parsed = new URL(url);
   if (parsed.pathname === '/versions') return makeResponse([{ version: '2.3.0', url: 'https://provider.example/ocpi/2.3.0' }]);
   if (parsed.pathname === '/ocpi/2.3.0') return makeResponse({ version: '2.3.0', endpoints: [
