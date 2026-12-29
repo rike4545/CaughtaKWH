@@ -58,6 +58,7 @@ function normalizeLocation(location, index) {
     throw new Error('OCPI location ' + location.id + ' requires country_code and party_id.');
   }
   if (!location.publish) return null;
+  if (!location.last_updated) throw new Error('OCPI location ' + location.id + ' requires last_updated.');
   const evses = Array.isArray(location.evses) ? location.evses : [];
   return {
     id: location.id, countryCode: location.country_code, partyId: location.party_id,
@@ -99,6 +100,7 @@ export function normalizeOcpiSnapshot(snapshot, { importedAt = new Date().toISOS
     if (!Array.isArray(tariff.elements) || tariff.elements.length === 0) throw new Error('OCPI tariff ' + tariff.id + ' has no elements.');
     if (typeof tariff.currency !== 'string' || !ISO_CURRENCY.test(tariff.currency)) throw new Error('Invalid OCPI tariff currency.');
     if (typeof tariff.tax_included !== 'boolean') throw new Error('OCPI tariff ' + tariff.id + ' requires tax_included.');
+    if (!tariff.last_updated) throw new Error('OCPI tariff ' + tariff.id + ' requires last_updated.');
     const startDateTime = asDate(tariff.start_date_time, 'start_date_time');
     const endDateTime = asDate(tariff.end_date_time, 'end_date_time');
     if (startDateTime && endDateTime && Date.parse(endDateTime) <= Date.parse(startDateTime)) throw new Error('OCPI tariff ' + tariff.id + ' has an invalid effective date range.');
