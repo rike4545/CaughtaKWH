@@ -1,5 +1,11 @@
 export function pct(value,total){return total?Math.round(value/total*100):0}
-export function isCurrentPrediction(prediction){return prediction?.isCurrentPrice===true||typeof prediction?.latestObservationAgeHours==='number'&&prediction.latestObservationAgeHours<=2}
+// Published age flags are frozen at build time; recompute against the viewer's clock.
+export function isCurrentPrediction(prediction, now = Date.now()) {
+  if (!prediction?.latestObservedAt) return false;
+  const observed = Date.parse(prediction.latestObservedAt);
+  const age = now - observed;
+  return Number.isFinite(observed) && age >= 0 && age <= 2 * 60 * 60 * 1000;
+}
 export function successfulScrapeAt(station){return station?.lastSuccessfulScrapeAt||(!station?.lastScrapeBlocked&&station?.lastScrapedAt)||null}
 export function stateCounts(stations){const map=new Map();for(const s of stations||[]){const key=s.state||'Unknown';map.set(key,(map.get(key)||0)+1)}return[...map.entries()].map(([state,count])=>({state,count})).sort((a,b)=>b.count-a.count)}
 export function coverageKpis(stations,predictions){const total=stations.length;const priced=new Set((predictions||[]).map(p=>p.stationId)).size;const coords=stations.filter(s=>typeof s.lat==='number'&&typeof s.lng==='number').length;const teslaUrls=stations.filter(s=>String(s.url||'').includes('tesla.com/findus')).length;const checked=stations.filter(successfulScrapeAt).length;const withPrice=stations.filter(s=>s.lastScrapeHadPrice&&!s.lastScrapeBlocked).length;return{total,priced,pricedPct:pct(priced,total),coords,coordsPct:pct(coords,total),teslaUrls,teslaUrlPct:pct(teslaUrls,total),scraped:checked,scrapedPct:pct(checked,total),checked,checkedPct:pct(checked,total),withPrice,withPricePct:pct(withPrice,total)}}
