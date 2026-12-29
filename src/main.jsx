@@ -264,6 +264,7 @@ function App() {
   const rateCongestion = latestHistory?.congestionFeePerMinuteMax ?? null;
   const bestWindowSlot = prediction?.bestHour != null ? prediction.bestHour * 2 + (prediction.bestMinute >= 30 ? 1 : 0) : null;
   const bestWindowLabel = bestWindowSlot != null ? slotLabel(bestWindowSlot) : '—';
+  // Never substitute a different membership tier when the selected rate is missing.
   const calcCurrentRate = (rateType === 'member' ? rateMemberOff : rateNonOff)
     ?? (pricingFresh ? prediction?.latestObservedPrice : null)
     ?? prediction?.averageObservedPrice ?? null;
