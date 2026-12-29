@@ -6,6 +6,7 @@
   "description": "CaughtaKWH tracks Tesla Supercharger kWh pricing by station and recommends cheaper charging windows with 95% confidence intervals.",
   "scripts": {
     "test:price-freshness": "node scripts/testPriceFreshness.mjs",
+    "test:state-rotation": "node scripts/testStateRotation.mjs",
     "dev": "vite --host 0.0.0.0",
     "build": "npm run sync:public && vite build",
     "preview": "vite preview --host 0.0.0.0",
@@ -46,7 +47,7 @@
     "ingest:sheet": "node scripts/ingestSheet.mjs",
     "test:core": "node scripts/testCore.mjs",
     "test:station-search": "node scripts/testStationSearch.mjs",
-    "test": "npm run test:price-freshness && npm run test:core && npm run test:station-search && npm run test:scrape-policy && npm run test:scrape-transport && npm run test:scrape-health && npm run test:scrape-parser && npm run test:scrape-syntax && npm run test:afdc && npm run test:price-reports && npm run test:scrapling && npm run test:data-quality",
+    "test": "npm run test:price-freshness && npm run test:state-rotation && npm run test:core && npm run test:station-search && npm run test:scrape-policy && npm run test:scrape-transport && npm run test:scrape-health && npm run test:scrape-parser && npm run test:scrape-syntax && npm run test:afdc && npm run test:price-reports && npm run test:scrapling && npm run test:data-quality",
     "test:e2e": "playwright test",
     "test:scrape-parser": "node scripts/testTeslaPricingParser.mjs",
     "test:scrape-syntax": "node --check scripts/scrapePrices.mjs",
