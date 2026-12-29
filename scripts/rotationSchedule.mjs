@@ -1,13 +1,9 @@
-// Prints which states the scheduled scraper rotates through, today and upcoming.
-//
-// Mirrors the rotation in scripts/scrapePrices.mjs (rotatedStatesForToday + dayOfYear):
-// the window is SCRAPE_ROTATION_COUNT wide and slides one state/day through the alphabetical
-// list of distinct states in data/stations.json, using day-of-year in UTC. This is a read-only
-// display helper — the scraper remains the source of truth.
+// Prints the four six-hour state batches used by the scheduled scraper.
+// The shared stateRotation helper is the source of truth.
 //
 // Usage: node scripts/rotationSchedule.mjs [days] [rotationCount]
 //   days           how many days to list (default 7)
-//   rotationCount  override states/day (default: read from price-refresh.yml, else 8)
+//   rotationCount  override states per six-hour run (default: read from price-refresh.yml, else 8)
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -28,26 +24,19 @@ function rotationCountFromWorkflow() {
 const days = Math.max(1, Number(process.argv[2]) || 7);
 const rotationCount = Math.max(1, Number(process.argv[3]) || rotationCountFromWorkflow() || 8);
 
-const dayOfYear = date => {
-  const start = Date.UTC(date.getUTCFullYear(), 0, 0);
-  const today = Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
-  return Math.floor((today - start) / 86400000);
-};
+import { rotatedStateWindow } from './stateRotation.mjs';
 
-const states = [...new Set(stations.map(s => s.state).filter(Boolean).map(String))].sort((a, b) => a.localeCompare(b));
+const states = [...new Set(stations.map(s => s.state).filter(Boolean).map(String))];
 const N = states.length;
-const forDate = date => {
-  const start = dayOfYear(date) % N;
-  return Array.from({ length: Math.min(rotationCount, N) }, (_, o) => states[(start + o) % N]);
-};
-
 const now = new Date();
-console.log(`Scrape rotation — ${rotationCount} states/day over ${N} regions (${days}-day view)`);
-console.log(`Sweep period is fixed at ${N} days; each state gets a ${rotationCount}-day coverage burst per cycle.\n`);
+console.log(`Scrape rotation — ${rotationCount} states per six-hour run over ${N} regions (${days}-day view)`);
+console.log(`Four runs/day advance by one full batch; a complete sweep takes about ${Math.ceil(N / rotationCount)} runs.\\n`);
 for (let i = 0; i < days; i++) {
-  const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + i));
-  const iso = d.toISOString().slice(0, 10);
-  const dow = d.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
-  const marker = i === 0 ? '  <- today' : '';
-  console.log(`  ${iso} (${dow}): ${forDate(d).join(', ')}${marker}`);
+  const date = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + i));
+  const dow = date.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
+  for (const hour of [0, 6, 12, 18]) {
+    const runAt = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate(), hour, 37));
+    const marker = i === 0 && hour === Math.floor(now.getUTCHours() / 6) * 6 ? '  <- current slot' : '';
+    console.log(`  ${runAt.toISOString().slice(0, 16)}Z (${dow}): ${rotatedStateWindow(states, runAt, { rotationCount }).join(', ')}${marker}`);
+  }
 }
