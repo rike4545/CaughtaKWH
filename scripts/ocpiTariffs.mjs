@@ -3,7 +3,7 @@ const PRICE_COMPONENT_TYPES = new Set(['ENERGY', 'FLAT', 'PARKING_TIME', 'TIME']
 
 function asDate(value, field) {
   if (value == null) return null;
-  if (typeof value !== 'string' || !/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$/.test(value) || Number.isNaN(Date.parse(value))) throw new Error('Invalid OCPI ' + field + ': expected an ISO-8601 date-time.');
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(value) || Number.isNaN(Date.parse(value))) throw new Error('Invalid OCPI ' + field + ': expected an ISO-8601 date-time.');
   return new Date(value).toISOString();
 }
 function finiteNonNegative(value, field) {
