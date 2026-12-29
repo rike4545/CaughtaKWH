@@ -1,5 +1,5 @@
 // Build an explicit inventory of price sources without conflating unlike evidence.
-export function buildSourceHealth({ scrape = {}, listedPrices = {}, generatedAt = new Date().toISOString() } = {}) {
+export function buildSourceHealth({ scrape = {}, listedPrices = {}, ocpi = {}, generatedAt = new Date().toISOString() } = {}) {
   const number = key => Number.isFinite(Number(scrape?.[key])) ? Number(scrape[key]) : 0;
   const attempted = number('attempted');
   const validPages = number('validPages');
@@ -50,7 +50,7 @@ export function buildSourceHealth({ scrape = {}, listedPrices = {}, generatedAt 
         eligibleForLivePriceDisplay: false,
         note: 'AFDC-listed prices are not live Tesla quotes and may not distinguish member from non-member rates.'
       },
-      teslaFleetApi: {
+      ocpiPublishedTariffs: {\n        kind: 'provider_published_tariff',\n        status: ocpiConfigured ? (ocpiTariffCount > 0 ? 'snapshot_available' : 'snapshot_empty') : 'not_configured',\n        provider: ocpiConfigured ? ocpi.provider : null,\n        sourceFetchedAt: ocpi?.sourceFetchedAt ?? null,\n        importedAt: ocpi?.importedAt ?? null,\n        tariffCount: ocpiTariffCount,\n        connectorLinkCount: ocpiConnectorLinkCount,\n        eligibleForPublishedTariffDisplay: ocpiConfigured && ocpiTariffCount > 0,\n        eligibleForCurrentPriceDisplay: false,\n        note: 'OCPI tariffs are provider-published terms, not independent Tesla observations. Current-price display requires a fresh authorized fetch, station identity mapping, and tariff applicability evaluation.'\n      },\n      teslaFleetApi: {
         kind: 'authorized_account_session_history',
         status: 'not_configured',
         eligibleForNetworkWideLivePriceDisplay: false,
@@ -58,7 +58,7 @@ export function buildSourceHealth({ scrape = {}, listedPrices = {}, generatedAt 
       }
     },
     safeguards: {
-      neverPromoteListedPricesToObservations: true,
+      neverPromoteListedPricesToObservations: true,\n      neverPromoteOcpiTariffsToIndependentObservations: true,
       neverPromotePredictionsToObservedPrices: true,
       retainHistoricalObservationsWhenSourcesFail: true,
       showSourceAndTimestampWithEveryObservation: true
