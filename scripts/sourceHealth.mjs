@@ -5,8 +5,10 @@ export function buildSourceHealth({ scrape = {}, listedPrices = {}, ocpi = {}, g
   const validPages = number('validPages');
   const savedHeadlinePrices = number('savedHeadlinePrices');
   const blocked = number('blocked');
-  const listed = listedPrices?.prices && typeof listedPrices.prices === 'object'
-    ? Object.keys(listedPrices.prices).length : 0;
+  const listed = listedPrices?.prices && typeof listedPrices.prices === 'object' ? Object.keys(listedPrices.prices).length : 0;
+  const ocpiTariffCount = Number.isInteger(ocpi?.tariffCount) && ocpi.tariffCount >= 0 ? ocpi.tariffCount : 0;
+  const ocpiConnectorLinkCount = Number.isInteger(ocpi?.connectorLinkCount) && ocpi.connectorLinkCount >= 0 ? ocpi.connectorLinkCount : 0;
+  const ocpiConfigured = Boolean(ocpi?.provider?.countryCode && ocpi?.provider?.partyId);
 
   let teslaStatus = 'not_attempted';
   if (attempted > 0 && blocked > 0 && validPages === 0) teslaStatus = 'blocked';
@@ -17,48 +19,46 @@ export function buildSourceHealth({ scrape = {}, listedPrices = {}, ocpi = {}, g
   return {
     schemaVersion: 1,
     generatedAt,
-    summary: {
-      status: teslaStatus,
-      liveTeslaPricesCaptured: savedHeadlinePrices,
-      attemptedStations: attempted,
-      validTeslaPages: validPages
-    },
+    summary: { status: teslaStatus, liveTeslaPricesCaptured: savedHeadlinePrices, attemptedStations: attempted, validTeslaPages: validPages },
     sources: {
       teslaPublicPages: {
-        kind: 'live_station_observation',
-        status: teslaStatus,
-        lastCheckedAt: scrape?.generatedAt ?? null,
-        attemptedStations: attempted,
-        validPages,
-        savedObservations: number('savedObservations'),
-        savedHeadlinePrices,
-        blockedStations: blocked,
-        eligibleForLivePriceDisplay: true
+        kind: 'live_station_observation', status: teslaStatus, lastCheckedAt: scrape?.generatedAt ?? null,
+        attemptedStations: attempted, validPages, savedObservations: number('savedObservations'),
+        savedHeadlinePrices, blockedStations: blocked, eligibleForLivePriceDisplay: true
       },
       communityReports: {
-        kind: 'human_submitted_observation',
-        status: 'enabled_pending_review_pipeline',
+        kind: 'human_submitted_observation', status: 'enabled_pending_review_pipeline',
         workflow: '.github/workflows/ingest-price-report.yml',
         eligibleForLivePriceDisplay: 'only_after_validation_and_approval',
         note: 'Community reports are observations with reporter and review provenance; never silently treated as automated Tesla captures.'
       },
       afdcListedPrices: {
-        kind: 'directory_listed_reference',
-        status: listed > 0 ? 'available_reference_only' : 'not_available',
-        listedStationCount: listed,
-        sourceGeneratedAt: listedPrices?.generatedAt ?? null,
+        kind: 'directory_listed_reference', status: listed > 0 ? 'available_reference_only' : 'not_available',
+        listedStationCount: listed, sourceGeneratedAt: listedPrices?.generatedAt ?? null,
         eligibleForLivePriceDisplay: false,
         note: 'AFDC-listed prices are not live Tesla quotes and may not distinguish member from non-member rates.'
       },
-      ocpiPublishedTariffs: {\n        kind: 'provider_published_tariff',\n        status: ocpiConfigured ? (ocpiTariffCount > 0 ? 'snapshot_available' : 'snapshot_empty') : 'not_configured',\n        provider: ocpiConfigured ? ocpi.provider : null,\n        sourceFetchedAt: ocpi?.sourceFetchedAt ?? null,\n        importedAt: ocpi?.importedAt ?? null,\n        tariffCount: ocpiTariffCount,\n        connectorLinkCount: ocpiConnectorLinkCount,\n        eligibleForPublishedTariffDisplay: ocpiConfigured && ocpiTariffCount > 0,\n        eligibleForCurrentPriceDisplay: false,\n        note: 'OCPI tariffs are provider-published terms, not independent Tesla observations. Current-price display requires a fresh authorized fetch, station identity mapping, and tariff applicability evaluation.'\n      },\n      teslaFleetApi: {
-        kind: 'authorized_account_session_history',
-        status: 'not_configured',
+      ocpiPublishedTariffs: {
+        kind: 'provider_published_tariff',
+        status: ocpiConfigured ? (ocpiTariffCount > 0 ? 'snapshot_available' : 'snapshot_empty') : 'not_configured',
+        provider: ocpiConfigured ? ocpi.provider : null,
+        sourceFetchedAt: ocpi?.sourceFetchedAt ?? null,
+        importedAt: ocpi?.importedAt ?? null,
+        tariffCount: ocpiTariffCount,
+        connectorLinkCount: ocpiConnectorLinkCount,
+        eligibleForPublishedTariffDisplay: ocpiConfigured && ocpiTariffCount > 0,
+        eligibleForCurrentPriceDisplay: false,
+        note: 'OCPI tariffs are provider-published terms, not independent Tesla observations. Current-price display requires a fresh authorized fetch, station identity mapping, and tariff applicability evaluation.'
+      },
+      teslaFleetApi: {
+        kind: 'authorized_account_session_history', status: 'not_configured',
         eligibleForNetworkWideLivePriceDisplay: false,
         note: 'Tesla documents charging-session pricing for business accounts that own a vehicle fleet; this is not a public network-wide station tariff feed.'
       }
     },
     safeguards: {
-      neverPromoteListedPricesToObservations: true,\n      neverPromoteOcpiTariffsToIndependentObservations: true,
+      neverPromoteListedPricesToObservations: true,
+      neverPromoteOcpiTariffsToIndependentObservations: true,
       neverPromotePredictionsToObservedPrices: true,
       retainHistoricalObservationsWhenSourcesFail: true,
       showSourceAndTimestampWithEveryObservation: true
