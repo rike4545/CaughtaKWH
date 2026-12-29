@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import { needsPriceHistory, observationAgeHours } from './priceFreshness.mjs';
+const now = new Date('2026-12-29T12:00:00Z');
+const p = { sampleCount: 5, latestObservedAt: '2026-12-27T11:00:00Z', latestObservationAgeHours: 1 };
+assert.equal(needsPriceHistory([p], now), true, 'stale even when cached age was fresh');
+assert.equal(needsPriceHistory([{ ...p, latestObservedAt: '2026-12-29T11:00:00Z' }], now), false);
+assert.equal(needsPriceHistory([{ ...p, sampleCount: 2, latestObservedAt: now.toISOString() }], now), true);
+assert.equal(needsPriceHistory([], now), true);
+assert.equal(observationAgeHours('2026-12-30T00:00:00Z', now), Infinity);
+assert.equal(observationAgeHours('invalid', now), Infinity);
+assert.equal(observationAgeHours(null, now), Infinity);
+assert.equal(needsPriceHistory([{ ...p, latestObservedAt: '2026-12-27T12:00:00Z' }], now), false);
+console.log('Price freshness tests passed.');
