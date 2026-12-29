@@ -52,7 +52,20 @@ For an operator-supplied export or offline fixture:
 OCPI_INPUT=/secure/path/provider-snapshot.json npm run import:ocpi
 ```
 
-The snapshot envelope contains `ocpiVersion`, `provider`, `fetchedAt`, `locations`, and `tariffs`. The optional `sourceEndpoint` is stored as an HTTPS origin/path only; query strings and fragments are discarded. The default normalized output is `data/ocpi-tariffs.json`.
+The snapshot envelope contains `ocpiVersion`, `provider`, `fetchedAt`, `locations`, and `tariffs`. The default input path is `data/ocpi/provider-snapshot.json`; the default normalized output is `data/ocpi-tariffs.json`. The optional `sourceEndpoint` is stored as an HTTPS origin/path only; query strings and fragments are discarded.
+
+A minimal valid snapshot has explicit CPO ownership, publication status, and source timestamps:
+
+```json
+{
+  "ocpiVersion": "2.3.0",
+  "provider": { "countryCode": "US", "partyId": "ABC", "name": "Example CPO" },
+  "fetchedAt": "2026-12-29T14:00:00Z",
+  "sourceEndpoint": "https://provider.example/ocpi/2.3.0",
+  "locations": [{ "id": "location-1", "country_code": "US", "party_id": "ABC", "publish": true, "last_updated": "2026-12-29T13:00:00Z", "evses": [{ "uid": "evse-1", "connectors": [{ "id": "connector-1", "tariff_ids": ["tariff-1"] }] }] }],
+  "tariffs": [{ "id": "tariff-1", "country_code": "US", "party_id": "ABC", "currency": "USD", "tax_included": true, "last_updated": "2026-12-29T13:00:00Z", "elements": [{ "price_components": [{ "type": "ENERGY", "price": 0.42, "step_size": 1 }] }] }]
+}
+```
 
 ## Pricing interpretation safeguards
 

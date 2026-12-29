@@ -10,8 +10,22 @@ function httpsUrl(value, label) {
   let url;
   try { url = new URL(value); } catch { throw new Error(label + ' must be a valid HTTPS URL.'); }
   if (url.protocol !== 'https:' || url.username || url.password) throw new Error(label + ' must use HTTPS and must not embed credentials.');
-  if (url.hostname === 'localhost' || url.hostname.endsWith('.localhost') || url.hostname.endsWith('.local')
-    || /^(127\.|10\.|192\.168\.|169\.254\.|0\.)/.test(url.hostname) || url.hostname === '::1') {
+  const host = url.hostname.toLowerCase().replace(/^\[|\]$/g, '');
+  const octets = host.split('.').map(Number);
+  const isIpv4 = octets.length === 4 && octets.every(value => Number.isInteger(value) && value >= 0 && value <= 255);
+  const privateIpv4 = isIpv4 && (
+    octets[0] === 0 || octets[0] === 10 || octets[0] === 127
+    || (octets[0] === 100 && octets[1] >= 64 && octets[1] <= 127)
+    || (octets[0] === 169 && octets[1] === 254)
+    || (octets[0] === 172 && octets[1] >= 16 && octets[1] <= 31)
+    || (octets[0] === 192 && octets[1] === 168)
+  );
+  const privateIpv6 = host.includes(':') && (host === '::' || host === '::1' || host.startsWith('fc') || host.startsWith('fd')
+    || host.startsWith('fe80:') || host.startsWith('ff') || host.startsWith('::ffff:127.')
+    || host.startsWith('::ffff:10.') || host.startsWith('::ffff:192.168.'));
+  if (host === 'localhost' || host.endsWith('.localhost') || host.endsWith('.local')
+    || host.endsWith('.internal') || host.endsWith('.intranet') || host.endsWith('.home.arpa')
+    || privateIpv4 || privateIpv6) {
     throw new Error(label + ' must not target a local or private host.');
   }
   return url;
