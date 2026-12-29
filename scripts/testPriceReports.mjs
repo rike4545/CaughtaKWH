@@ -87,3 +87,9 @@ assert.deepEqual([back.memberPricePerKwh, back.nonMemberPricePerKwh, back.conges
   [0.43, null, 0.5, '2026-12-22T10:00:00.000Z', 'community_form', 'anonymous (Google Form)']);
 
 console.log('Price report tests passed.');
+
+// Malformed input must not be silently converted into a valid positive price.
+for (const value of ['-0.43', '0.43abc', '0.4.3', '4e-1', '$-0.43']) {
+  assert.equal(evaluateReport(report({ 'Tesla / member price ($/kWh)': value }), stations, now).status, 'error', value);
+}
+assert.equal(evaluateReport(report({ 'Tesla / member price ($/kWh)': '.43' }), stations, now).status, 'success');
