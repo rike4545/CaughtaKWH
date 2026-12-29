@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { normalizeOcpiSnapshot } from './ocpiTariffs.mjs';
 const snapshot = {
-  ocpiVersion: '2.3.0', provider: { countryCode: 'US', partyId: 'ABC', name: 'Example CPO' }, fetchedAt: '2026-12-29T14:00:00Z',
+  ocpiVersion: '2.3.0', provider: { countryCode: 'US', partyId: 'ABC', name: 'Example CPO' }, fetchedAt: '2026-12-29T14:00:00Z', sourceEndpoint: 'https://provider.example/ocpi/2.3.0',
   tariffs: [
     { id: 'energy-taxed', currency: 'USD', tax_included: true, last_updated: '2026-12-29T13:00:00Z', elements: [{ price_components: [{ type: 'ENERGY', price: 0.42, step_size: 1 }] }] },
     { id: 'time-of-use', currency: 'USD', tax_included: true, last_updated: '2026-12-29T13:00:00Z', elements: [{ price_components: [{ type: 'ENERGY', price: 0.32, step_size: 1 }], restrictions: [{ start_time: '00:00', end_time: '06:00' }] }, { price_components: [{ type: 'ENERGY', price: 0.48, step_size: 1 }] }] },
