@@ -1,8 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { buildSourceHealth } from './sourceHealth.mjs';
 
-const root = path.dirname(path.dirname(new URL(import.meta.url).pathname));
+const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const read = file => {
   try { return JSON.parse(fs.readFileSync(path.join(root, 'data', file), 'utf8')); }
   catch { return {}; }
