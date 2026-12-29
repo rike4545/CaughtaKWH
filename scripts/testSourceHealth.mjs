@@ -26,6 +26,6 @@ assert.equal(reachableWithoutPrices.summary.status, 'pages_reachable_no_price');
 
 const idle = buildSourceHealth({});
 assert.equal(idle.summary.status, 'not_attempted');
-assert.equal(idle.sources.afdcListedPrices.listedStationCount, 0);
+assert.equal(idle.sources.afdcListedPrices.listedStationCount, 0);\nassert.equal(idle.sources.ocpiPublishedTariffs.status, 'not_configured');\nassert.equal(idle.sources.ocpiPublishedTariffs.eligibleForCurrentPriceDisplay, false);\n\nconst ocpi = buildSourceHealth({ ocpi: { provider: { countryCode: 'US', partyId: 'ABC' }, tariffCount: 12, connectorLinkCount: 80, sourceFetchedAt: '2026-12-29T14:00:00Z', importedAt: '2026-12-29T14:02:00Z' } });\nassert.equal(ocpi.sources.ocpiPublishedTariffs.status, 'snapshot_available');\nassert.equal(ocpi.sources.ocpiPublishedTariffs.tariffCount, 12);\nassert.equal(ocpi.sources.ocpiPublishedTariffs.eligibleForPublishedTariffDisplay, true);\nassert.equal(ocpi.sources.ocpiPublishedTariffs.eligibleForCurrentPriceDisplay, false);\nassert.equal(ocpi.safeguards.neverPromoteOcpiTariffsToIndependentObservations, true);
 
 console.log('Source provenance and fail-safe health tests passed.');
