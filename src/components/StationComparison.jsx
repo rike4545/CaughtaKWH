@@ -65,6 +65,9 @@ export function StationComparison({ stationIds, stationById, predictionsByStatio
           <option value="non_member">Non-Tesla</option>
         </select>
       </label>
+      <div className="toolbar" aria-label="Quick session energy">
+        {[20, 40, 60].map(kwh => <button key={kwh} type="button" aria-pressed={Number(energyKwh) === kwh} onClick={() => setEnergyKwh(String(kwh))}>{kwh} kWh</button>)}
+      </div>
       <label className="comparisonEnergy">Energy needed this session
         <span><input aria-label="Energy needed this session" type="number" min="1" max="150" step="1" value={energyKwh} onChange={event => setEnergyKwh(event.target.value)} /> kWh</span>
       </label>
@@ -82,6 +85,7 @@ export function StationComparison({ stationIds, stationById, predictionsByStatio
           {station.id === nearest && <span>Nearest</span>}
           {station.id === fastest && <span>Highest power</span>}
         </div>
+        {!pricing.fresh && <p className="muted">Stale or unavailable observation — verify before charging.</p>}
         <div className="comparisonMetric primary"><span>Estimated session</span><strong>{sessionCost != null ? money(sessionCost) : '—'}</strong><small>{pricing.price != null ? `${money(pricing.price)}/kWh · ${pricing.label}` : 'No usable public price'}</small></div>
         <div className="comparisonMetric"><span><MapPin size={14}/> Distance</span><strong>{distance(station.distanceMiles) || '—'}</strong></div>
         <div className="comparisonMetric"><span><Zap size={14}/> Max power</span><strong>{station.maxKw ? `${station.maxKw} kW` : '—'}</strong></div>
